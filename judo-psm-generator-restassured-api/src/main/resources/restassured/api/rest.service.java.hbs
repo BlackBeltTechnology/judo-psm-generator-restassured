@@ -1,0 +1,17 @@
+// TODO: add header
+
+package {{ namedElementApiRestPackageName self }};
+
+@javax.ws.rs.Path("/")
+public interface {{ self.className }} {
+    {{> restassured/api/rest.service.constants.fragment.hbs }};
+
+    public void __bindDispatcher(hu.blackbelt.judo.dispatcher.api.Dispatcher dispatcher);
+
+    public void __unbindDispatcher(hu.blackbelt.judo.dispatcher.api.Dispatcher dispatcher);
+    {{# each self.operations as | operation | }}
+
+    {{> restassured/api/rest.service.operation.fragment.hbs }};
+    {{/ each }}
+
+}

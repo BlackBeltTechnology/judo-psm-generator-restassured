@@ -1,0 +1,8 @@
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+.idea/
+**/*.iml
+transaction-logs/
+.flattened-pom.xml
+.DS_Store
