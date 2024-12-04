@@ -1,0 +1,11 @@
+{{> fragment.header.hbs }}
+
+package {{ apiHelpersPackageName model }};
+
+import io.restassured.response.Response;
+
+import java.util.function.Function;
+
+public interface Oper {
+    <T> T execute(T handler);
+}

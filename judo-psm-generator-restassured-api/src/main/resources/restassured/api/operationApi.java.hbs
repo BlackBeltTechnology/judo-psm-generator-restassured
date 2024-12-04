@@ -1,0 +1,108 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementApiRestAssuredPackageName self }};
+
+//import {{ apiDefaultPackageName model }}.Oper;
+import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.actiongrouptest.helpers.DefaultApi;
+import io.restassured.RestAssured;
+import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.builder.ResponseSpecBuilder;
+import io.restassured.http.Method;
+import io.restassured.response.Response;
+
+import static io.restassured.http.Method.*;
+
+public class {{ self.className }} {
+    DefaultApi defaultApi;
+
+    public {{ self.className }}(DefaultApi defaultApi) {
+        this.defaultApi = defaultApi;
+    }
+
+{{# each self.operations as | operation | }}
+    public {{ createClassNameFromOperationName operation }} {{ operation.name }}() {
+        return new {{ createClassNameFromOperationName operation }}(defaultApi.createReqSpec());
+    }
+
+{{/ each }}
+
+{{# each self.operations as | operation | }}
+    public static class {{ createClassNameFromOperationName operation }} {
+
+        {{# if operation.isStatelessAndHasNoInputParameter }}
+        public static final Method REQ_METHOD = GET;
+        {{ else }}
+        public static final Method REQ_METHOD = POST;
+        {{/ if }}
+        public static final String REQ_URI = "/{{ toJAXRSPath operation model }}";
+        public static final String X_JUDO_COUNT_RECORDS_HEADER = "X-Judo-CountRecords";
+        public static final String X_JUDO_MASK_HEADER = "X-Judo-Mask";
+        public static final String X_JUDO_SIGNED_IDENTIFIER_HEADER = "X-Judo-SignedIdentifier";
+
+        private RequestSpecBuilder reqSpec;
+        private ResponseSpecBuilder respSpec;
+
+        public {{ createClassNameFromOperationName operation }}(RequestSpecBuilder reqSpec) {
+            this.reqSpec = reqSpec;
+            reqSpec.setContentType("application/json");
+            reqSpec.setAccept("application/json");
+            this.respSpec = new ResponseSpecBuilder();
+        }
+
+        {{# if operation.output }}
+        {{# if operation.output.isMany }}
+        public java.util.List<{{ getOperationOutputFQNameForResponse operation }}> execute(java.util.function.Function<Response, java.util.List<{{ getOperationOutputFQNameForResponse operation }}>> handler) {
+            return handler.apply(RestAssured.given().spec(reqSpec.build()).expect().spec(respSpec.build()).when().request(REQ_METHOD, REQ_URI));
+        }
+        {{ else }}
+        public {{ getOperationOutputFQNameForResponse operation }} execute(java.util.function.Function<Response, {{ getOperationOutputFQNameForResponse operation }}> handler) {
+            return handler.apply(RestAssured.given().spec(reqSpec.build()).expect().spec(respSpec.build()).when().request(REQ_METHOD, REQ_URI));
+        }
+        {{/ if }}
+        {{ else }}
+        public void execute(java.util.function.Consumer<Response> handler) {
+            handler.accept(RestAssured.given().spec(reqSpec.build()).expect().spec(respSpec.build()).when().request(REQ_METHOD, REQ_URI));
+        }
+        {{/ if }}
+
+        {{# if operation.input }}
+        {{# if operation.isCreateOperation }}
+        public {{ createClassNameFromOperationName operation }} body({{# if operation.input.isMany }}java.util.List<{{/if}}{{ getOperationInputFQNameForCreateRequest operation }}{{# if operation.input.isMany }}>{{/ if }} requestBody) {
+            reqSpec.setBody(requestBody);
+            return this;
+        }
+        {{ else }}
+        public {{ createClassNameFromOperationName operation }} body({{# if operation.input.isMany }}java.util.List<{{/ if }}{{ getOperationInputFQNameForRequest operation }}{{# if operation.input.isMany }}>{{/ if }} requestBody) {
+            reqSpec.setBody(requestBody);
+            return this;
+        }
+        {{/ if }}
+        {{/ if }}
+
+        public {{ createClassNameFromOperationName operation }} xJudoCountRecordsHeader(String xJudoCountRecords) {
+            reqSpec.addHeader(X_JUDO_COUNT_RECORDS_HEADER, xJudoCountRecords);
+            return this;
+        }
+
+        public {{ createClassNameFromOperationName operation }} xJudoMaskHeader(String xJudoMask) {
+            reqSpec.addHeader(X_JUDO_MASK_HEADER, xJudoMask);
+            return this;
+        }
+
+        public {{ createClassNameFromOperationName operation }} xJudoSignedIdentifierHeader(String xJudoSignedIdentifier) {
+            reqSpec.addHeader(X_JUDO_SIGNED_IDENTIFIER_HEADER, xJudoSignedIdentifier);
+            return this;
+        }
+
+        public {{ createClassNameFromOperationName operation }} reqSpec(java.util.function.Consumer<RequestSpecBuilder> reqSpecCustomizer) {
+            reqSpecCustomizer.accept(reqSpec);
+            return this;
+        }
+
+        public {{ createClassNameFromOperationName operation }} respSpec(java.util.function.Consumer<ResponseSpecBuilder> respSpecCustomizer) {
+            respSpecCustomizer.accept(respSpec);
+            return this;
+        }
+    }
+{{/each}}
+}

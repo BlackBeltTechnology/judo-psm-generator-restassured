@@ -28,6 +28,9 @@ import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.psm.namespace.Namespace;
 import hu.blackbelt.judo.meta.psm.service.*;
 
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 import static hu.blackbelt.judo.psm.generator.restassured.api.JavaApiHelper.className;
 import static hu.blackbelt.judo.psm.generator.restassured.api.JavaApiHelper.namedElementApiParentPath;
 import static hu.blackbelt.judo.psm.generator.restassured.api.JavaNamespaceHelper.*;
@@ -233,6 +236,10 @@ public class OperationHelper extends StaticMethodValueResolver {
     public static String getOperationTagName(TransferOperation transferOperation) {
         TransferObjectType transferObjectType = (TransferObjectType) transferOperation.eContainer();
         return logicalFullName(transferObjectType);
+    }
+
+    public static String createClassNameFromOperationName(TransferOperation transferOperation) {
+        return Stream.of(transferOperation.getName().split("_")).map(JavaApiHelper::firstToUpper).collect(Collectors.joining());
     }
 
 }

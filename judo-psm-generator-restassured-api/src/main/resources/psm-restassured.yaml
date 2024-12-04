@@ -1,16 +1,4 @@
 templates:
-  - name: application.config.java
-    pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #applicationClassName(#self) + '.java'"
-    templateName: restassured/api/application.config.java.hbs
-    factoryExpression: "#allAccessPointActor(#model)"
-    actorTypeBased: false
-
-  - name: rest.service.java
-    pathExpression: "'/' + #namedElementApiRestParentPath(#self) + '/' + #className(#self) + '.java'"
-    templateName: restassured/api/rest.service.java.hbs
-    factoryExpression: "#allExposedTransferObjectWithOperation(#model)"
-    actorTypeBased: false
-
   - name: dtoForCreateRequest.java
     pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #classNameForCreateRequest(#self) + '.java'"
     templateName: restassured/api/dtoForCreateRequest.java.hbs
@@ -35,26 +23,50 @@ templates:
     factoryExpression: "#allRange(#model)"
     actorTypeBased: false
 
-  - name: enum.java
-    pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #enumName(#self) + '.java'"
-    templateName: restassured/api/enum.java.hbs
-    factoryExpression: "#allEnumType(#model)"
-    actorTypeBased: false
-
   - name: querycustomizer.java
     pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #queryCustomizerName(#self) + '.java'"
     templateName: restassured/api/dtoForQueryCustomizer.java.hbs
     factoryExpression: "#allQueryCustomizer(#model)"
     actorTypeBased: false
 
-  - name: detail.java
-    pathExpression: "'/' + #apiDefaultPathName(#model) + '/Detail.java'"
-    templateName: restassured/api/detail.java.hbs
+  - name: enum.java
+    pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #enumName(#self) + '.java'"
+    templateName: restassured/api/enum.java.hbs
+    factoryExpression: "#allEnumType(#model)"
+    actorTypeBased: false
+    
+  - name: oper.java
+    pathExpression: "'/' + #apiHelpersPackageName(#model) + '/Oper.java'"
+    templateName: restassured/api/oper.java.hbs
     factoryExpression: "#model"
     actorTypeBased: false
 
-  - name: error.java
-    pathExpression: "'/' + #apiDefaultPathName(#model) + '/Error.java'"
-    templateName: restassured/api/error.java.hbs
+  - name: defaultApi.java
+    pathExpression: "'/' + #apiHelpersPackageName(#model) + '/DefaultApi.java'"
+    templateName: restassured/api/defaultApi.java.hbs
     factoryExpression: "#model"
+    actorTypeBased: false
+
+  - name: apiClient.java
+    pathExpression: "'/' + #apiHelpersPackageName(#model) + '/ApiClient.java'"
+    templateName: restassured/api/apiClient.java.hbs
+    factoryExpression: "#model"
+    actorTypeBased: false
+
+  - name: gsonObjectMapper.java
+    pathExpression: "'/' + #apiHelpersPackageName(#model) + '/GsonObjectMapper.java'"
+    templateName: restassured/api/gsonObjectMapper.java.hbs
+    factoryExpression: "#model"
+    actorTypeBased: false
+
+  - name: json.java
+    pathExpression: "'/' + #apiHelpersPackageName(#model) + '/JSON.java'"
+    templateName: restassured/api/json.java.hbs
+    factoryExpression: "#model"
+    actorTypeBased: false
+
+  - name: operationApi.java
+    pathExpression: "'/' + #namedElementApiRestAssuredParentPath(#self) + '/' + #className(#self) + '.java'"
+    templateName: restassured/api/operationApi.java.hbs
+    factoryExpression: "#allExposedTransferObjectWithOperation(#model)"
     actorTypeBased: false

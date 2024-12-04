@@ -1,0 +1,49 @@
+{{> fragment.header.hbs }}
+
+package {{ apiHelpersPackageName model }};
+
+import io.restassured.builder.RequestSpecBuilder;
+import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.actiongrouptest.helpers.DefaultApi;
+import java.util.function.Supplier;
+
+import static io.restassured.config.ObjectMapperConfig.objectMapperConfig;
+import static io.restassured.config.RestAssuredConfig.config;
+
+
+public class ApiClient {
+    public static final String BASE_URI = "https://tatami-tests.judo.technology/api/ActionGroupTest/God/God";
+
+    private final Config config;
+
+    private ApiClient(Config config) {
+        this.config = config;
+    }
+
+    public static ApiClient api(Config config) {
+        return new ApiClient(config);
+    }
+
+    public DefaultApi _default() {
+        return DefaultApi._default(config.reqSpecSupplier);
+    }
+
+    public static class Config {
+        private Supplier<RequestSpecBuilder> reqSpecSupplier = () -> new RequestSpecBuilder()
+                .setBaseUri(BASE_URI)
+                .setConfig(config().objectMapperConfig(objectMapperConfig().defaultObjectMapper(GsonObjectMapper.gson())));
+
+        /**
+         * Use common specification for all operations
+         * @param supplier supplier
+         * @return configuration
+         */
+        public Config reqSpecSupplier(Supplier<RequestSpecBuilder> supplier) {
+            this.reqSpecSupplier = supplier;
+            return this;
+        }
+
+        public static Config apiConfig() {
+            return new Config();
+        }
+    }
+}

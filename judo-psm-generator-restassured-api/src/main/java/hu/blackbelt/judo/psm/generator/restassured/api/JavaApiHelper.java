@@ -39,6 +39,8 @@ import static hu.blackbelt.judo.psm.generator.restassured.api.JavaNamespaceHelpe
 public class JavaApiHelper extends StaticMethodValueResolver {
 
     public static final String REST = "rest";
+    public static final String REST_ASSURED = "restassured";
+    public static final String HELPERS = "helpers";
 
     public static String namespaceElementApiFqPath(NamespaceElement namespaceElement) {
         return ((StoredVariableHelper.getApiPrefixLocal().equals("")
@@ -70,8 +72,16 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return apiPackageName() + REST + "." + namedElementPackageName(namedElement);
     }
 
+    public static String namedElementApiRestAssuredPackageName(NamedElement namedElement) {
+        return apiPackageName() + REST_ASSURED + "." + namedElementPackageName(namedElement);
+    }
+
     public static String namedElementApiRestParentPath(NamedElement namedElement) {
         return apiPackageName().replaceAll("\\.", "/" ) + REST + "/" + namedElementParentPath(namedElement);
+    }
+
+    public static String namedElementApiRestAssuredParentPath(NamedElement namedElement) {
+        return apiPackageName().replaceAll("\\.", "/" ) + REST_ASSURED + "/" + namedElementParentPath(namedElement);
     }
 
     public static String applicationClassName(NamedElement namedElement) {
@@ -85,6 +95,10 @@ public class JavaApiHelper extends StaticMethodValueResolver {
 
     public static String firstToLower(String input) {
         return StringUtils.uncapitalize(safeName(input));
+    }
+
+    public static String firstToUpper(String input) {
+        return StringUtils.capitalize(safeName(input));
     }
 
     public static String applicationFqName(NamedElement namedElement) {
@@ -179,5 +193,9 @@ public class JavaApiHelper extends StaticMethodValueResolver {
 
     public static String apiDefaultPackageName(Model model) {
         return StoredVariableHelper.getApiPrefixLocal() + "." + model.getName().toLowerCase();
+    }
+
+    public static String apiHelpersPackageName(Model model) {
+        return StoredVariableHelper.getApiPrefixLocal() + "." + REST_ASSURED + "." + model.getName().toLowerCase() + "." + HELPERS;
     }
 }
