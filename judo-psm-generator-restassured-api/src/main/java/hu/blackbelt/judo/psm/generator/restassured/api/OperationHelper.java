@@ -242,4 +242,8 @@ public class OperationHelper extends StaticMethodValueResolver {
         return Stream.of(transferOperation.getName().split("_")).map(JavaApiHelper::firstToUpper).collect(Collectors.joining());
     }
 
+    public static String getOperationMethodName(TransferOperation transferOperation) {
+        return Stream.of(transferOperation.getName().split("_")).collect(Collectors.joining());
+    }
+
 }

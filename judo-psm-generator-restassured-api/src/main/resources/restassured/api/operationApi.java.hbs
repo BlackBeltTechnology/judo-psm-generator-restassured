@@ -19,7 +19,7 @@ public class {{ self.className }} {
     }
 
 {{# each self.operations as | operation | }}
-    public {{ createClassNameFromOperationName operation }} {{ operation.name }}() {
+    public {{ createClassNameFromOperationName operation }} {{ getOperationMethodName operation }}() {
         return new {{ createClassNameFromOperationName operation }}(defaultApi.createReqSpec());
     }
 
