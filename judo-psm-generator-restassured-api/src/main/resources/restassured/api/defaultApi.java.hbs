@@ -1,0 +1,45 @@
+{{> fragment.header.hbs }}
+
+package {{ apiHelpersPackageName model }};
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import io.restassured.RestAssured;
+import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.builder.ResponseSpecBuilder;
+import io.restassured.http.Method;
+import io.restassured.response.Response;
+import io.swagger.annotations.*;
+
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import static io.restassured.http.Method.*;
+
+public class DefaultApi {
+    private Supplier<RequestSpecBuilder> reqSpecSupplier;
+    private Consumer<RequestSpecBuilder> reqSpecCustomizer;
+
+    public DefaultApi(Supplier<RequestSpecBuilder> reqSpecSupplier) {
+        this.reqSpecSupplier = reqSpecSupplier;
+    }
+
+    public DefaultApi reqSpec(Consumer<RequestSpecBuilder> reqSpecCustomizer) {
+        this.reqSpecCustomizer = reqSpecCustomizer;
+        return this;
+    }
+
+    public static DefaultApi _default(Supplier<RequestSpecBuilder> reqSpecSupplier) {
+        return new DefaultApi(reqSpecSupplier);
+    }
+
+    public RequestSpecBuilder createReqSpec() {
+        RequestSpecBuilder reqSpec = reqSpecSupplier.get();
+        if(reqSpecCustomizer != null) {
+            reqSpecCustomizer.accept(reqSpec);
+        }
+        return reqSpec;
+    }
+   
+}
