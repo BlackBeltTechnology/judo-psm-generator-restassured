@@ -34,12 +34,6 @@ templates:
     templateName: restassured/api/enum.java.hbs
     factoryExpression: "#allEnumType(#model)"
     actorTypeBased: false
-    
-  - name: oper.java
-    pathExpression: "'/' + #apiHelpersPackageName(#model) + '/Oper.java'"
-    templateName: restassured/api/oper.java.hbs
-    factoryExpression: "#model"
-    actorTypeBased: false
 
   - name: defaultApi.java
     pathExpression: "'/' + #apiHelpersPackageName(#model) + '/DefaultApi.java'"
