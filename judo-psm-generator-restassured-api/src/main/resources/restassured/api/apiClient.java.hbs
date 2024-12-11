@@ -32,11 +32,6 @@ public class ApiClient {
                 .setBaseUri(BASE_URI)
                 .setConfig(config().objectMapperConfig(objectMapperConfig().defaultObjectMapper(GsonObjectMapper.gson())));
 
-        /**
-         * Use common specification for all operations
-         * @param supplier supplier
-         * @return configuration
-         */
         public Config reqSpecSupplier(Supplier<RequestSpecBuilder> supplier) {
             this.reqSpecSupplier = supplier;
             return this;
