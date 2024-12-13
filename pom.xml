@@ -46,7 +46,7 @@
         <judo-dao-api-version>1.0.4.20241127_150110_f05e3ff8_develop</judo-dao-api-version>
         <judo-sdk-common-version>1.0.4.20241202_042423_0bcd40fc_develop</judo-sdk-common-version>
 
-        <judo-meta-psm-version>1.3.0.20241202_042213_d30645b4_develop</judo-meta-psm-version>
+        <judo-meta-psm-version>1.3.0-SNAPSHOT</judo-meta-psm-version>
         <judo-generator-commons-version>1.0.0.20241127_150150_30b65e30_develop</judo-generator-commons-version>
 
         <judo-dispatcher-api-version>1.0.3.20241127_150146_84f2988d_develop</judo-dispatcher-api-version>
@@ -148,31 +148,6 @@
 
     <dependencyManagement>
         <dependencies>
-            <!--
-            <dependency>
-                <groupId>hu.blackbelt.judo.generator</groupId>
-                <artifactId>judo-psm-generator-jaxrs-common</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>hu.blackbelt.judo.generator</groupId>
-                <artifactId>judo-psm-generator-jaxrs-api</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>hu.blackbelt.judo.generator</groupId>
-                <artifactId>judo-psm-generator-jaxrs-impl</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>hu.blackbelt.judo.generator</groupId>
-                <artifactId>judo-psm-generator-jaxrs-osgi</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            -->
 
             <dependency>
                 <groupId>hu.blackbelt.judo.generator</groupId>
@@ -414,12 +389,6 @@
                 </property>
             </activation>
             <modules>
-                <!--
-                <module>judo-psm-generator-jaxrs-common</module>
-                <module>judo-psm-generator-jaxrs-api</module>
-                <module>judo-psm-generator-jaxrs-impl</module>
-                <module>judo-psm-generator-jaxrs-osgi</module>
-                -->
                 <module>judo-psm-generator-restassured-api</module>
                 <module>judo-psm-generator-restassured-test</module>
             </modules>

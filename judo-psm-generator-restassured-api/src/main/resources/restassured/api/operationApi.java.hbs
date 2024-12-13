@@ -64,6 +64,10 @@ public class {{ self.className }} {
         }
         {{/ if }}
 
+        public Response execute() {
+            return RestAssured.given().spec(reqSpec.build()).expect().spec(respSpec.build()).when().request(REQ_METHOD, REQ_URI);
+        }
+
         {{# if operation.input }}
         {{# if operation.isCreateOperation }}
         public {{ createClassNameFromOperationName operation }} body({{# if operation.input.isMany }}java.util.List<{{/if}}{{ getOperationInputFQNameForCreateRequest operation }}{{# if operation.input.isMany }}>{{/ if }} requestBody) {

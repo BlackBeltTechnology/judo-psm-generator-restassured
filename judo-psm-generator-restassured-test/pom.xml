@@ -20,27 +20,6 @@
     <description>JUDO PSM Jakarta RESTful Web Services Generator Test API test</description>
 
     <dependencies>
-        <!--
-        <dependency>
-            <groupId>hu.blackbelt.judo.generator</groupId>
-            <artifactId>judo-psm-generator-jaxrs-common</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>hu.blackbelt.judo.generator</groupId>
-            <artifactId>judo-psm-generator-jaxrs-api</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>hu.blackbelt.judo.generator</groupId>
-            <artifactId>judo-psm-generator-jaxrs-impl</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>hu.blackbelt.judo.generator</groupId>
-            <artifactId>judo-psm-generator-jaxrs-osgi</artifactId>
-        </dependency>
-        -->
 
         <dependency>
             <groupId>hu.blackbelt.judo.generator</groupId>
@@ -53,6 +32,7 @@
             <version>${judo-generator-commons-version}</version>
         </dependency>
 
+        <!--
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-beans</artifactId>
@@ -126,6 +106,7 @@
             <artifactId>javax.servlet-api</artifactId>
             <version>3.1.0</version>
         </dependency>
+        -->
 
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -183,6 +164,12 @@
             <version>3.9.1</version>
         </dependency>
 
+        <dependency>
+            <groupId>org.codehaus.groovy</groupId>
+            <artifactId>groovy</artifactId>
+            <version>3.0.8</version>
+        </dependency>
+
     </dependencies>
     <build>
         <pluginManagement>
@@ -192,33 +179,21 @@
                     <artifactId>judo-psm-generator-maven-plugin</artifactId>
                     <configuration>
                         <uris>
-                            <!--
-                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-jaxrs-common:${project.version}</uri>
-                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-jaxrs-api:${project.version}</uri>
-                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-jaxrs-impl:${project.version}</uri>
-                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-jaxrs-osgi:${project.version}</uri>
-                            -->
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-restassured-api:${project.version}</uri>
                         </uris>
                         <type>psm-restassured</type>
                         <contextAccessor>hu.blackbelt.judo.psm.generator.restassured.api.StoredVariableHelper</contextAccessor>
                         <scanPackages>
                             hu.blackbelt.judo.generator.commons,
-                            <!--
-                            hu.blackbelt.judo.psm.generator.jaxrs
-                            -->
                             hu.blackbelt.judo.psm.generator.restassured
                         </scanPackages>
                         <templateParameters>
                             <debugPrint>true</debugPrint>
                             <apiPrefix>hu.blackbelt.judo.psm.generator.restassured.test.api</apiPrefix>
-                            <!--
-                            <implPrefix>hu.blackbelt.judo.psm.generator.jaxrs.test.impl</implPrefix>
-                            <osgiPrefix>hu.blackbelt.judo.psm.generator.jaxrs.test.osgi</osgiPrefix>
-                            -->
                             <generateOptionalTypes>false</generateOptionalTypes>
                             <generatePayloadValidator>true</generatePayloadValidator>
                             <generateOpenApiAnnotations>true</generateOpenApiAnnotations>
+                            <baseUri>http://localhost:8181/api/ActionGroupTest/God/God</baseUri>
                         </templateParameters>
                     </configuration>
                     <dependencies>
@@ -336,26 +311,6 @@
             </executions>
             </plugin>
 
-            <!--
-                                <plugin>
-                                    <groupId>org.apache.maven.plugins</groupId>
-                                    <artifactId>maven-verifier-plugin</artifactId>
-                                    <version>1.1</version>
-                                    <configuration>
-                                        <verificationFile>src/test/verifier/verification.xml</verificationFile>
-                                    </configuration>
-                                    <executions>
-                                        <execution>
-                                            <id>verify-files</id>
-                                            <phase>test</phase>
-                                            <goals>
-                                                <goal>verify</goal>
-                                            </goals>
-                                        </execution>
-                                    </executions>
-                                </plugin>
-            -->
-
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
@@ -381,30 +336,6 @@
                     </execution>
                 </executions>
             </plugin>
-            <!--
-            <plugin>
-                <groupId>io.swagger.core.v3</groupId>
-                <artifactId>swagger-maven-plugin</artifactId>
-                <version>2.2.19</version>
-                <executions>
-                    <execution>
-                        <configuration>
-                            <outputFileName>openapi</outputFileName>
-                            <outputPath>${project.build.directory}/generatedtest</outputPath>
-                            <outputFormat>JSONANDYAML</outputFormat>
-                            <resourcePackages>
-                                <package>hu.blackbelt.judo.psm.generator.jaxrs.test</package>
-                            </resourcePackages>
-                            <prettyPrint>TRUE</prettyPrint>
-                        </configuration>
-                        <phase>compile</phase>
-                        <goals>
-                            <goal>resolve</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            -->
         </plugins>
     </build>
 </project>
