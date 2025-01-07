@@ -2,16 +2,21 @@
 
 package {{ apiHelpersPackageName model }};
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonParseException;
-import com.google.gson.TypeAdapter;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.type.TypeFactory;
+import com.fasterxml.jackson.datatype.guava.GuavaModule;
+import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.fasterxml.jackson.datatype.jsr353.JSR353Module;
+import com.fasterxml.jackson.module.paramnames.ParameterNamesModule;
+import com.google.gson.*;
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.google.gson.JsonElement;
 import io.gsonfire.GsonFireBuilder;
-
 import okio.ByteString;
 
 import java.io.IOException;
@@ -29,6 +34,7 @@ import java.util.Map;
 
 public class JSON {
     private Gson gson;
+    private ObjectMapper objectMapper;
     private boolean isLenientOnJson = false;
     private DateTypeAdapter dateTypeAdapter = new DateTypeAdapter();
     private SqlDateTypeAdapter sqlDateTypeAdapter = new SqlDateTypeAdapter();
@@ -66,6 +72,17 @@ public class JSON {
             .registerTypeAdapter(LocalDate.class, localDateTypeAdapter)
             .registerTypeAdapter(byte[].class, byteArrayAdapter)
             .create();
+
+        objectMapper = new ObjectMapper()
+                .findAndRegisterModules()
+                .registerModule(new ParameterNamesModule())
+                .registerModule(new Jdk8Module())
+                .registerModule(new JavaTimeModule())
+                .registerModule(new GuavaModule())
+                // TODO: Ask Robi if this is module really necessary?
+                .registerModule(new JSR353Module())
+                .setSerializationInclusion(JsonInclude.Include.NON_NULL)
+                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     }
 
     public Gson getGson() {
@@ -80,6 +97,22 @@ public class JSON {
     public JSON setLenientOnJson(boolean lenientOnJson) {
         isLenientOnJson = lenientOnJson;
         return this;
+    }
+
+    public String serializeJackson(Object object) {
+        try {
+            return objectMapper.writeValueAsString(object);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public <T> T deserializeJackson(String body, Class<T> clazz) throws JsonProcessingException {
+        return objectMapper.readValue(body, clazz);
+    }
+
+    public <T> T deserializeJackson(String body, Type type) throws JsonProcessingException {
+        return objectMapper.readValue(body, TypeFactory.defaultInstance().constructType(type));
     }
 
     public String serialize(Object obj) {

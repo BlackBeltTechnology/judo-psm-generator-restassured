@@ -53,6 +53,12 @@ templates:
     factoryExpression: "#model"
     actorTypeBased: false
 
+  - name: jacksonObjectMapper.java
+    pathExpression: "'/' + #apiHelpersPackageName(#model) + '/JacksonObjectMapper.java'"
+    templateName: restassured/api/jacksonObjectMapper.java.hbs
+    factoryExpression: "#model"
+    actorTypeBased: false
+
   - name: json.java
     pathExpression: "'/' + #apiHelpersPackageName(#model) + '/JSON.java'"
     templateName: restassured/api/json.java.hbs

@@ -32,7 +32,7 @@ public class ApiClient {
         private Supplier<RequestSpecBuilder> reqSpecSupplier = () -> new RequestSpecBuilder()
                 .setBaseUri(BASE_URI)
                 .setUrlEncodingEnabled(false)
-                .setConfig(config().objectMapperConfig(objectMapperConfig().defaultObjectMapper(GsonObjectMapper.gson())));
+                .setConfig(config().objectMapperConfig(objectMapperConfig().defaultObjectMapper(JacksonObjectMapper.get())));
 
         public Config reqSpecSupplier(Supplier<RequestSpecBuilder> supplier) {
             this.reqSpecSupplier = supplier;
