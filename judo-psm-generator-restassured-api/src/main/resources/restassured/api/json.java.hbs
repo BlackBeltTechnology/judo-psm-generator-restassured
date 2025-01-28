@@ -79,7 +79,6 @@ public class JSON {
                 .registerModule(new Jdk8Module())
                 .registerModule(new JavaTimeModule())
                 .registerModule(new GuavaModule())
-                // TODO: Ask Robi if this is module really necessary?
                 .registerModule(new JSR353Module())
                 .setSerializationInclusion(JsonInclude.Include.NON_NULL)
                 .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);

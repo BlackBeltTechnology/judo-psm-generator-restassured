@@ -6,6 +6,7 @@ import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.actiongr
 import io.restassured.RestAssured;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
+import io.restassured.common.mapper.TypeRef;
 import io.restassured.http.Method;
 import io.restassured.response.Response;
 
@@ -51,22 +52,31 @@ public class {{ self.className }} {
         {{# if operation.output }}
         {{# if operation.output.isMany }}
         public java.util.List<{{ getOperationOutputFQNameForResponse operation }}> execute(java.util.function.Function<Response, java.util.List<{{ getOperationOutputFQNameForResponse operation }}>> handler) {
-            return handler.apply(RestAssured.given().spec(reqSpec.build()).expect().spec(respSpec.build()).when().request(REQ_METHOD, REQ_URI));
+            return handler.apply(executeAndReturnAsResponse());
+        }
+
+        public java.util.List<{{ getOperationOutputFQNameForResponse operation }}> execute() {
+            return executeAndReturnAsResponse().as(new TypeRef<java.util.List<{{ getOperationOutputFQNameForResponse operation }}>>() {});
         }
         {{ else }}
         public {{ getOperationOutputFQNameForResponse operation }} execute(java.util.function.Function<Response, {{ getOperationOutputFQNameForResponse operation }}> handler) {
-            return handler.apply(RestAssured.given().spec(reqSpec.build()).expect().spec(respSpec.build()).when().request(REQ_METHOD, REQ_URI));
+            return handler.apply(executeAndReturnAsResponse());
+        }
+
+        public {{ getOperationOutputFQNameForResponse operation }} execute() {
+            return executeAndReturnAsResponse().as({{ getOperationOutputFQNameForResponse operation }}.class);
         }
         {{/ if }}
+
+        public Response executeAndReturnAsResponse() {
+            return RestAssured.given().spec(reqSpec.build()).expect().spec(respSpec.build()).when().request(REQ_METHOD, REQ_URI);
+        }
+
         {{ else }}
         public void execute(java.util.function.Consumer<Response> handler) {
             handler.accept(RestAssured.given().spec(reqSpec.build()).expect().spec(respSpec.build()).when().request(REQ_METHOD, REQ_URI));
         }
         {{/ if }}
-
-        public Response execute() {
-            return RestAssured.given().spec(reqSpec.build()).expect().spec(respSpec.build()).when().request(REQ_METHOD, REQ_URI);
-        }
 
         {{# if operation.input }}
         {{# if operation.isCreateOperation }}
