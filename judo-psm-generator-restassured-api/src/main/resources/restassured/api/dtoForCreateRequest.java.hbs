@@ -6,14 +6,12 @@ package {{ namedElementApiPackageName self }};
  */
 {{/ if  }}
 @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
-@io.swagger.v3.oas.annotations.media.Schema(name = "{{ classNameLogicalFullNameForCreateRequest self }}")
 public class {{ classNameForCreateRequest self }} {
 
 {{# if (isMapped self) }}
 
     private String __referenceId;
 
-    @io.swagger.v3.oas.annotations.media.Schema(name = "__referenceId")
     public String get__referenceId() {
         return this.__referenceId;
     }
