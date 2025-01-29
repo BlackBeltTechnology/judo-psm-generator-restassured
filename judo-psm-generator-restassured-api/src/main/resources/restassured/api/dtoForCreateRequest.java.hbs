@@ -24,7 +24,6 @@ public class {{ classNameForCreateRequest self }} {
 {{/ if }}
 
     {{# each (allEmbeddedOrMappedRelationForCreate self) as | relation | }}
-    @io.swagger.v3.oas.annotations.media.Schema(name = "{{ relation.name }}"{{# if relation.required }}, required = true{{/ if }})
     {{# if (mappedRelationIsAssociation relation)}}
     private {{{ relationTargetTypeDefinitionForCreateRequest relation}}} {{ safeName relation.name }};
 
@@ -53,7 +52,6 @@ public class {{ classNameForCreateRequest self }} {
 
     private {{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }};
 
-    @io.swagger.v3.oas.annotations.media.Schema(name = "{{ attribute.name }}"{{# if attribute.required }}, required = true{{/ if }})
     public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}() {
         return this.{{ safeName attribute.name }};
     };
