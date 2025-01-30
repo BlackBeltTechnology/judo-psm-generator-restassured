@@ -164,7 +164,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String enumFqName(EnumerationType enumerationType) {
-        return enumPackageName(enumerationType) + "." + safeName(enumerationType.getName());
+        return enumPackageName(enumerationType) + "." + removeUnderscoreFromBeginningOfString(safeName(enumerationType.getName()));
     }
 
     public static String enumPackageName(EnumerationType enumerationType) {
@@ -172,7 +172,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String enumName(EnumerationType enumerationType) {
-        return safeName(enumerationType.getName());
+        return removeUnderscoreFromBeginningOfString(safeName(enumerationType.getName()));
     }
 
     public static String queryCustomizerPackageName(TransferObjectType transferObjectType) {
@@ -191,7 +191,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String queryCustomizerName(TransferObjectType transferObjectType) {
-        return StringUtils.capitalize(safeName(transferObjectType.getName()));
+        return removeUnderscoreFromBeginningOfString(StringUtils.capitalize(safeName(transferObjectType.getName())));
     }
 
     public static String apiDefaultPathName(Model model) {

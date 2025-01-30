@@ -22,8 +22,9 @@ public class {{ classNameForResponse self }} {
         return this.{{ safeName relation.name }};
     }
 
-    public void set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForResponse relation true }}} {{ safeName relation.name }}) {
+    public {{ classNameForResponse self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForResponse relation true }}} {{ safeName relation.name }}) {
         this.{{ safeName relation.name }} = {{ safeName relation.name }};
+        return this;
     }
     {{/ unless }}
     {{/ each }}
@@ -35,8 +36,9 @@ public class {{ classNameForResponse self }} {
     public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}() {
         return this.{{ safeName attribute.name }};
     };
-    public void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }}) {
+    public {{ classNameForResponse self }} set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }}) {
         this.{{ safeName attribute.name }} = {{ safeName attribute.name }};
+        return this;
     };
     {{/ unless }}
     {{/ each }}
@@ -49,8 +51,9 @@ public class {{ classNameForResponse self }} {
         return this.__deleteable;
     }
 
-    public void set__deleteable(boolean __deleteable) {
+    public {{ classNameForResponse self }} set__deleteable(boolean __deleteable) {
         this.__deleteable = __deleteable;
+        return this;
     }
 
     private Boolean __updateable;
@@ -59,8 +62,9 @@ public class {{ classNameForResponse self }} {
         return this.__updateable;
     }
 
-    public void set__updateable(boolean __updateable) {
+    public {{ classNameForResponse self }} set__updateable(boolean __updateable) {
         this.__updateable = __updateable;
+        return this;
     }
 
     private String __entityType;
@@ -69,8 +73,9 @@ public class {{ classNameForResponse self }} {
         return this.__entityType;
     }
 
-    public void set__entityType(String __entityType) {
+    public {{ classNameForResponse self }} set__entityType(String __entityType) {
         this.__entityType = __entityType;
+        return this;
     }
 
     private String __identifier;
@@ -79,8 +84,9 @@ public class {{ classNameForResponse self }} {
         return this.__identifier;
     }
 
-    public void set__identifier(String __identifier) {
+    public {{ classNameForResponse self }} set__identifier(String __identifier) {
         this.__identifier = __identifier;
+        return this;
     }
 
     private String __signedIdentifier;
@@ -89,8 +95,9 @@ public class {{ classNameForResponse self }} {
         return this.__signedIdentifier;
     }
 
-    public void set__signedIdentifier(String __signedIdentifier) {
+    public {{ classNameForResponse self }} set__signedIdentifier(String __signedIdentifier) {
         this.__signedIdentifier = __signedIdentifier;
+        return this;
     }
 
     private Integer __version;
@@ -99,8 +106,9 @@ public class {{ classNameForResponse self }} {
         return this.__version;
     }
 
-    public void set__version(Integer __version) {
+    public {{ classNameForResponse self }} set__version(Integer __version) {
         this.__version = __version;
+        return this;
     }
 
     private String __referenceId;
@@ -109,8 +117,9 @@ public class {{ classNameForResponse self }} {
         return this.__referenceId;
     }
 
-    public void set__referenceId(String __referenceId) {
+    public {{ classNameForResponse self }} set__referenceId(String __referenceId) {
         this.__referenceId = __referenceId;
+        return this;
     }
 
 {{/ if }}

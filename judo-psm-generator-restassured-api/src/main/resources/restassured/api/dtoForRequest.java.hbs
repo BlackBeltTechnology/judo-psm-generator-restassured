@@ -18,8 +18,9 @@ public class {{ classNameForRequest self }} {
         return this.{{ safeName relation.name }};
     }
 
-    public void set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForRequest relation }}} {{ safeName relation.name }}) {
+    public {{ classNameForRequest self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForRequest relation }}} {{ safeName relation.name }}) {
         this.{{ safeName relation.name }} = {{ safeName relation.name }};
+        return this;
     }
     {{/ unless }}
     {{/ each }}
@@ -32,8 +33,9 @@ public class {{ classNameForRequest self }} {
     public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}() {
         return this.{{ safeName attribute.name }};
     };
-    public void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }}) {
+    public {{ classNameForRequest self }} set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }}) {
         this.{{ safeName attribute.name }} = {{ safeName attribute.name }};
+        return this;
     };
 
     {{/ unless }}
@@ -48,8 +50,9 @@ public class {{ classNameForRequest self }} {
         return this.__identifier;
     }
 
-    public void set__identifier(String __identifier) {
+    public {{ classNameForRequest self }} set__identifier(String __identifier) {
         this.__identifier = __identifier;
+        return this;
     }
 
     private String __signedIdentifier;
@@ -58,8 +61,9 @@ public class {{ classNameForRequest self }} {
         return this.__signedIdentifier;
     }
 
-    public void set__signedIdentifier(String __signedIdentifier) {
+    public {{ classNameForRequest self }} set__signedIdentifier(String __signedIdentifier) {
         this.__signedIdentifier = __signedIdentifier;
+        return this;
     }
 
     private String __referenceId;
@@ -68,8 +72,9 @@ public class {{ classNameForRequest self }} {
         return this.__referenceId;
     }
 
-    public void set__referenceId(String __referenceId) {
+    public {{ classNameForRequest self }} set__referenceId(String __referenceId) {
         this.__referenceId = __referenceId;
+        return this;
     }
 
 {{/ if }}

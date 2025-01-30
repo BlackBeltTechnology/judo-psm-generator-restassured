@@ -37,8 +37,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
 
-import static hu.blackbelt.judo.psm.generator.restassured.api.JavaNamespaceHelper.logicalFullName;
-import static hu.blackbelt.judo.psm.generator.restassured.api.JavaNamespaceHelper.safeName;
+import static hu.blackbelt.judo.psm.generator.restassured.api.JavaNamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.restassured.api.ModelHelper.getSpecifiedContainer;
 import static hu.blackbelt.judo.psm.generator.restassured.api.ModelHelper.modelWrapper;
 
@@ -161,7 +160,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
     public static String classNameForCreateRequest(TransferObjectType transferObjectType) {
-        return StringUtils.capitalize(safeName(transferObjectType.getName()) + classNameForCreateRequestPostfix(transferObjectType));
+        return removeUnderscoreFromBeginningOfString(StringUtils.capitalize(safeName(transferObjectType.getName()) + classNameForCreateRequestPostfix(transferObjectType)));
     }
 
     public static String classNameForRangeRequest(TransferObjectType transferObjectType) {
@@ -169,7 +168,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
     public static String classNameForRequest(TransferObjectType transferObjectType) {
-        return StringUtils.capitalize(safeName(transferObjectType.getName() + classNameForRequestPostfix(transferObjectType)));
+        return removeUnderscoreFromBeginningOfString(StringUtils.capitalize(safeName(transferObjectType.getName() + classNameForRequestPostfix(transferObjectType))));
     }
 
     public static String classNameForResponse(TransferObjectType transferObjectType) {

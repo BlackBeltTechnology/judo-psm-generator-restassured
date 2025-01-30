@@ -16,8 +16,9 @@ public class {{ classNameForCreateRequest self }} {
         return this.__referenceId;
     }
 
-    public void set__referenceId(String __referenceId) {
+    public {{ classNameForCreateRequest self }} set__referenceId(String __referenceId) {
         this.__referenceId = __referenceId;
+        return this;
     }
 {{/ if }}
 
@@ -29,8 +30,9 @@ public class {{ classNameForCreateRequest self }} {
         return this.{{ safeName relation.name }};
     }
 
-    public void set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForCreateRequest relation }}} {{ safeName relation.name }}) {
+    public {{ classNameForCreateRequest self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForCreateRequest relation }}} {{ safeName relation.name }}) {
         this.{{ safeName relation.name }} = {{ safeName relation.name }};
+        return this;
     }
     {{ else }}
     private {{{ relationTargetTypeDefinitionForRequest relation }}} {{ safeName relation.name }};
@@ -39,8 +41,9 @@ public class {{ classNameForCreateRequest self }} {
         return this.{{ safeName relation.name }};
     }
 
-    public void set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForRequest relation  }}} {{ safeName relation.name }}) {
+    public {{ classNameForCreateRequest self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForRequest relation  }}} {{ safeName relation.name }}) {
         this.{{ safeName relation.name }} = {{ safeName relation.name }};
+        return this;
     }
     {{/ if }}
     {{/ each }}
@@ -53,8 +56,9 @@ public class {{ classNameForCreateRequest self }} {
     public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}() {
         return this.{{ safeName attribute.name }};
     };
-    public void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }}) {
+    public {{ classNameForCreateRequest self }} set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }}) {
         this.{{ safeName attribute.name }} = {{ safeName attribute.name }};
+        return this;
     };
 
     {{/ unless }}

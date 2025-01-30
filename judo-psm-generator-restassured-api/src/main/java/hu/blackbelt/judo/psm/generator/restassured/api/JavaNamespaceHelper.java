@@ -146,7 +146,7 @@ public class JavaNamespaceHelper extends StaticMethodValueResolver {
     }
 
     public static String safeNamedElementOriginalNameForClassNames(NamedElement namedElement) {
-        return Arrays.stream(namedElementOriginalName(namedElement).split("::")).map(s -> StringUtils.capitalize(safeName(s))).collect(Collectors.joining(""));
+        return removeUnderscoreFromBeginningOfString(Arrays.stream(namedElementOriginalName(namedElement).split("::")).map(s -> StringUtils.capitalize(safeName(s))).collect(Collectors.joining("")));
     }
 
     public static String namedElementPackageName(NamedElement namedElement) {
@@ -232,6 +232,14 @@ public class JavaNamespaceHelper extends StaticMethodValueResolver {
             namedElement = getEntity(transferObjectType);
         }
         return fqName((Namespace) namedElement.eContainer(), ".", false) + '.' + namedElement.getName() + "#" + transferAttribute.getName();
+    }
+
+    public static String removeUnderscoreFromBeginningOfString(String str) {
+        if (str != null && !str.isBlank() && str.charAt(0) == '_') {
+            return str.replaceFirst("_", "");
+        }
+
+        return str;
     }
 
 }

@@ -39,8 +39,8 @@ public class {{ self.className }} {
         public static final String X_JUDO_MASK_HEADER = "X-Judo-Mask";
         public static final String X_JUDO_SIGNED_IDENTIFIER_HEADER = "X-Judo-SignedIdentifier";
 
-        private RequestSpecBuilder reqSpec;
-        private ResponseSpecBuilder respSpec;
+        public RequestSpecBuilder reqSpec;
+        public ResponseSpecBuilder respSpec;
 
         public {{ createClassNameFromOperationName operation }}(RequestSpecBuilder reqSpec) {
             this.reqSpec = reqSpec;

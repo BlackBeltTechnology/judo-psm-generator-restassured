@@ -46,7 +46,8 @@ public class ApiClient {
 
     {{# each (allAccessPointActor model) as |actor| }}
     public DefaultApi _default{{ actor.name.firstToUpper }}() {
-        config.reqSpecSupplier = () -> config.reqSpecSupplier.get().setBaseUri(BASE_URL_{{ actor.name.camelCaseToConstantCase.toUpperCase }});
+        RequestSpecBuilder requestSpecBuilder = config.reqSpecSupplier.get();
+        config.reqSpecSupplier = () -> requestSpecBuilder.setBaseUri(BASE_URL_{{ actor.name.camelCaseToConstantCase.toUpperCase }});
         return DefaultApi._default(config.reqSpecSupplier);
     }
 
