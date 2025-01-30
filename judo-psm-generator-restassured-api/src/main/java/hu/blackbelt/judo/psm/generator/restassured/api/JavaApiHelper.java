@@ -24,14 +24,13 @@ import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.measure.MeasuredType;
-import hu.blackbelt.judo.meta.psm.namespace.Annotation;
-import hu.blackbelt.judo.meta.psm.namespace.Model;
-import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
-import hu.blackbelt.judo.meta.psm.namespace.NamespaceElement;
+import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.type.*;
 
+import java.util.Arrays;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.restassured.api.JavaNamespaceHelper.*;
 
@@ -99,6 +98,14 @@ public class JavaApiHelper extends StaticMethodValueResolver {
 
     public static String firstToUpper(String input) {
         return StringUtils.capitalize(safeName(input));
+    }
+
+    public static String toUpperCase(String input) {
+        return safeName(input).toUpperCase();
+    }
+
+    public static String camelCaseToConstantCase(String input) {
+        return Arrays.stream(safeName(input).split("(?=[A-Z])")).collect(Collectors.joining("_"));
     }
 
     public static String applicationFqName(NamedElement namedElement) {
@@ -197,5 +204,9 @@ public class JavaApiHelper extends StaticMethodValueResolver {
 
     public static String apiHelpersPackageName(Model model) {
         return StoredVariableHelper.getApiPrefixLocal() + "." + REST_ASSURED + "." + model.getName().toLowerCase() + "." + HELPERS;
+    }
+
+    public static String namedElementRestPath(NamedElement namedElement) {
+        return Arrays.stream(fqName((Namespace) namedElement.eContainer(), "/", false).split("/")).filter(name -> !DEFAULT_TRANSFER_OBJECT_TYPES.equals(name)).collect(Collectors.joining("/"));
     }
 }

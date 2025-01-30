@@ -138,6 +138,10 @@ public class ModelHelper extends StaticMethodValueResolver {
         return modelWrapper(model).getStreamOfPsmAccesspointAbstractActorType().toList();
     }
 
+    public static boolean modelHasMultipleActor(Model model) {
+        return modelWrapper(model).getStreamOfPsmAccesspointAbstractActorType().count() > 1;
+    }
+
     public static List<AbstractActorType> allAccessPointActorWithRealm(Model model) {
         return modelWrapper(model)
                 .getStreamOfPsmAccesspointAbstractActorType()

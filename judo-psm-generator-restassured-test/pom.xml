@@ -244,7 +244,8 @@
                             <generateOptionalTypes>false</generateOptionalTypes>
                             <generatePayloadValidator>true</generatePayloadValidator>
                             <generateOpenApiAnnotations>true</generateOpenApiAnnotations>
-                            <baseUri>http://localhost:8181/api/ActionGroupTest/God/God</baseUri>
+                            <baseUrl>http://localhost:8181</baseUrl>
+                            <authenticationBaseUrl>http://localhost:8080</authenticationBaseUrl>
                         </templateParameters>
                     </configuration>
                     <dependencies>
@@ -262,6 +263,20 @@
                 <groupId>hu.blackbelt.judo.meta</groupId>
                 <artifactId>judo-psm-generator-maven-plugin</artifactId>
                 <executions>
+                    <execution>
+                        <id>execute-psm-test-model-from-artifact-ApplicationSelectionTest</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <psm>
+                                ${basedir}/src/test/resources/model/ApplicationSelectionTest-psm.model
+                            </psm>
+                            <destination>${basedir}/target/generated-sources/psm/restassured/ApplicationSelectionTest</destination>
+                        </configuration>
+                    </execution>
+
                     <execution>
                         <id>execute-psm-test-model-from-artifact-northwind</id>
                         <phase>generate-sources</phase>
@@ -382,6 +397,7 @@
                                 <source>${basedir}/target/generated-sources/psm/restassured/DebateTest</source>
                                 <source>${basedir}/target/generated-sources/psm/restassured/OperationParametersTest</source>
                                 <source>${basedir}/target/generated-sources/psm/restassured/RelationTest</source>
+                                <source>${basedir}/target/generated-sources/psm/restassured/ApplicationSelectiontest</source>
                             </sources>
                         </configuration>
                     </execution>
