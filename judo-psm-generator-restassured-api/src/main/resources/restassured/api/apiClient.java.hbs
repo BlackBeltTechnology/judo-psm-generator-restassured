@@ -11,7 +11,6 @@ import static io.restassured.config.ObjectMapperConfig.objectMapperConfig;
 import static io.restassured.config.RestAssuredConfig.config;
 import static io.restassured.RestAssured.given;
 
-
 public class ApiClient {
 
     public static final String CLIENT_ID = "client_id";
@@ -38,19 +37,7 @@ public class ApiClient {
         return new ApiClient(config);
     }
 
-    public DefaultApi _default(final String baseUrl) {
-        RequestSpecBuilder requestSpecBuilder = config.reqSpecSupplier.get();
-        config.reqSpecSupplier = () -> requestSpecBuilder.setBaseUri(baseUrl);
-        return DefaultApi._default(config.reqSpecSupplier);
-    }
-
     {{# each (allAccessPointActor model) as |actor| }}
-    public DefaultApi _default{{ actor.name.firstToUpper }}() {
-        RequestSpecBuilder requestSpecBuilder = config.reqSpecSupplier.get();
-        config.reqSpecSupplier = () -> requestSpecBuilder.setBaseUri(BASE_URL_{{ actor.name.camelCaseToConstantCase.toUpperCase }});
-        return DefaultApi._default(config.reqSpecSupplier);
-    }
-
 
         {{# if actor.getRealm }}
     public void authTo{{ actor.name.firstToUpper }}(
@@ -74,6 +61,17 @@ public class ApiClient {
     }
         {{/ if }}
     {{/ each }}
+
+    {{# each (allExposedTransferObjectWithOperation model) as |transfer| }}
+        public {{ namedElementApiRestAssuredPackageName transfer }}.{{ transfer.className }} {{ transfer.namedElementLogicalNameWithoutSeparators.firstToLower }}() {
+            {{# with (getAccessPointOfTransferObject model transfer) as |actor| }}
+            RequestSpecBuilder requestSpecBuilder = config.reqSpecSupplier.get();
+            config.reqSpecSupplier = () -> requestSpecBuilder.setBaseUri(BASE_URL_{{ actor.name.camelCaseToConstantCase.toUpperCase }});
+            {{/with}}
+            return {{ namedElementApiRestAssuredPackageName transfer }}.{{ transfer.className }}.{{ transfer.className.firstToLower }}(config.reqSpecSupplier);
+        }
+
+    {{/each}}
 
 
     public static class Config {

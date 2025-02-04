@@ -2,7 +2,7 @@
 
 package {{ namedElementApiRestAssuredPackageName self }};
 
-import {{ apiHelpersPackageName model }}.DefaultApi;
+import hu.blackbelt.judo.psm.generator.restassured.test.api.applicationselectiontest.UserForAnon1Response;
 import io.restassured.RestAssured;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
@@ -10,18 +10,41 @@ import io.restassured.common.mapper.TypeRef;
 import io.restassured.http.Method;
 import io.restassured.response.Response;
 
-import static io.restassured.http.Method.*;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+
+import static io.restassured.http.Method.GET;
+import static io.restassured.http.Method.POST;
 
 public class {{ self.className }} {
-    DefaultApi defaultApi;
+    private Supplier<RequestSpecBuilder> reqSpecSupplier;
+    private Consumer<RequestSpecBuilder> reqSpecCustomizer;
 
-    public {{ self.className }}(DefaultApi defaultApi) {
-        this.defaultApi = defaultApi;
+    private {{ self.className }}(Supplier<RequestSpecBuilder> reqSpecSupplier) {
+        this.reqSpecSupplier = reqSpecSupplier;
+    }
+
+    public static {{ self.className }} {{ self.className.firstToLower }}(Supplier<RequestSpecBuilder> reqSpecSupplier) {
+        return new {{ self.className }}(reqSpecSupplier);
+    }
+
+    private RequestSpecBuilder createReqSpec() {
+        RequestSpecBuilder reqSpec = reqSpecSupplier.get();
+        if(reqSpecCustomizer != null) {
+            reqSpecCustomizer.accept(reqSpec);
+        }
+        return reqSpec;
+    }
+
+    public {{ self.className }} reqSpec(Consumer<RequestSpecBuilder> reqSpecCustomizer) {
+        this.reqSpecCustomizer = reqSpecCustomizer;
+        return this;
     }
 
 {{# each self.operations as | operation | }}
     public {{ createClassNameFromOperationName operation }} {{ getOperationMethodName operation }}() {
-        return new {{ createClassNameFromOperationName operation }}(defaultApi.createReqSpec());
+        return new {{ createClassNameFromOperationName operation }}(createReqSpec());
     }
 
 {{/ each }}

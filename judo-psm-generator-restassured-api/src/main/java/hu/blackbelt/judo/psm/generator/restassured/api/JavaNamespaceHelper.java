@@ -162,6 +162,11 @@ public class JavaNamespaceHelper extends StaticMethodValueResolver {
                 PsmUtils.NAMESPACE_SEPARATOR + namedElement.getName();
     }
 
+    public static String namedElementLogicalNameWithoutSeparators(NamedElement namedElement) {
+        return Arrays.stream(namedElementLogicalName(namedElement).split("::|_"))
+                .map(StringUtils::capitalize).collect(Collectors.joining());
+    }
+
     public static String namedElementAsmName(NamedElement namedElement) {
         String name = namedElement.getName();
         if ((namedElement instanceof StaticData) | (namedElement instanceof StaticNavigation)) {

@@ -29,6 +29,7 @@ import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
 import hu.blackbelt.judo.meta.psm.data.EntityType;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
+import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.service.TransferOperationBehaviourType;
 
@@ -36,10 +37,10 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
+import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.restassured.api.JavaNamespaceHelper.*;
-import static hu.blackbelt.judo.psm.generator.restassured.api.ModelHelper.getSpecifiedContainer;
-import static hu.blackbelt.judo.psm.generator.restassured.api.ModelHelper.modelWrapper;
+import static hu.blackbelt.judo.psm.generator.restassured.api.ModelHelper.*;
 
 @TemplateHelper
 public class ObjectTypeHelper extends StaticMethodValueResolver {
@@ -189,6 +190,21 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static String classNameLogicalFullNameForResponse(TransferObjectType transferObjectType) {
         return logicalFullName(transferObjectType) + classNameForResponsePostfix(transferObjectType);
+    }
+
+    public static AbstractActorType getAccessPointOfTransferObject(Model model, TransferObjectType transferObjectType) {
+        Map<AbstractActorType, Set<TransferObjectType>> map = modelWrapper(model).getStreamOfPsmAccesspointAbstractActorType()
+                .collect(Collectors.toMap(
+                        accessPoint -> accessPoint,
+                        ModelHelper::getAllExposedTransferObjectTypesFromAccessPoint
+                ));
+        for (Map.Entry<AbstractActorType, Set<TransferObjectType>> entry : map.entrySet()) {
+            if (entry.getValue().contains(transferObjectType)) {
+                return entry.getKey();
+            }
+        }
+
+        return null;
     }
 
 }

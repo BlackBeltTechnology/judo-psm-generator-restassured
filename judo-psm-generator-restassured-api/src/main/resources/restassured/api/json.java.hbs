@@ -84,10 +84,42 @@ public class JSON {
                 .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     }
 
+
+    /**
+     * Get ObjectMapper.
+     *
+     * @return ObjectMapper
+     */
+    public ObjectMapper getJacksonObjectMapper() {
+        return objectMapper;
+    }
+
+    /**
+     * Set ObjectMapper.
+     *
+     * @param objectMapper ObjectMapper
+     * @return JSON
+     */
+    public JSON setJacksonObjectMapper(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+        return this;
+    }
+
+    /**
+     * Get Gson.
+     *
+     * @return Gson
+     */
     public Gson getGson() {
         return gson;
     }
 
+    /**
+     * Set Gson.
+     *
+     * @param gson Gson
+     * @return JSON
+     */
     public JSON setGson(Gson gson) {
         this.gson = gson;
         return this;
@@ -98,6 +130,12 @@ public class JSON {
         return this;
     }
 
+    /**
+     * Serializes an object into a JSON string using Jackson.
+     *
+     * @param object The object to serialize
+     * @return {@link java.lang.String } A JSON string representation of the object
+     */
     public String serializeJackson(Object object) {
         try {
             return objectMapper.writeValueAsString(object);
@@ -106,18 +144,50 @@ public class JSON {
         }
     }
 
+    /**
+     * Deserializes a JSON string into an object of the specified class using Jackson.
+     *
+     * @param  body  the JSON {@link java.lang.String } to deserialize
+     * @param  clazz the target class type
+     * @return An instance of {@code T} populated with data from the JSON string
+     * @param <T> The type of the object to be deserialized
+     * @throws JsonProcessingException if there is an error during deserialization
+     */
     public <T> T deserializeJackson(String body, Class<T> clazz) throws JsonProcessingException {
         return objectMapper.readValue(body, clazz);
     }
 
+    /**
+     * Deserializes a JSON string into an object of the specified type using Jackson.
+     *
+     * @param body The JSON string to deserialize
+     * @param type {@link java.lang.reflect.Type } The target type, which can be a parameterized type
+     * @return An instance of {@code T} populated with data from the JSON string
+     * @param <T> The type of the object to be deserialized
+     * @throws JsonProcessingException if there is an error during deserialization
+     */
     public <T> T deserializeJackson(String body, Type type) throws JsonProcessingException {
         return objectMapper.readValue(body, TypeFactory.defaultInstance().constructType(type));
     }
 
+    /**
+     * Serialize the given Java object into JSON string.
+     *
+     * @param obj Object
+     * @return String representation of the JSON
+     */
     public String serialize(Object obj) {
         return gson.toJson(obj);
     }
 
+    /**
+     * Deserialize the given JSON string to Java object.
+     *
+     * @param <T>        Type
+     * @param body       The JSON string
+     * @param returnType The type to deserialize into
+     * @return The deserialized Java object
+     */
     @SuppressWarnings("unchecked")
     public <T> T deserialize(String body, Type returnType) {
         try {
@@ -137,6 +207,9 @@ public class JSON {
         }
     }
 
+    /**
+     * Gson TypeAdapter for Byte Array type
+     */
     public class ByteArrayAdapter extends TypeAdapter<byte[]> {
 
         @Override
@@ -162,6 +235,9 @@ public class JSON {
         }
     }
 
+    /**
+     * Gson TypeAdapter for JSR310 OffsetDateTime type
+     */
     public static class OffsetDateTimeTypeAdapter extends TypeAdapter<OffsetDateTime> {
 
         private DateTimeFormatter formatter;
@@ -203,6 +279,9 @@ public class JSON {
         }
     }
 
+    /**
+     * Gson TypeAdapter for JSR310 LocalDate type
+     */
     public class LocalDateTypeAdapter extends TypeAdapter<LocalDate> {
 
         private DateTimeFormatter formatter;
@@ -251,6 +330,11 @@ public class JSON {
         return this;
     }
 
+    /**
+     * Gson TypeAdapter for java.sql.Date type
+     * If the dateFormat is null, a simple "yyyy-MM-dd" format will be used
+     * (more efficient than SimpleDateFormat).
+     */
     public static class SqlDateTypeAdapter extends TypeAdapter<java.sql.Date> {
 
         private DateFormat dateFormat;
@@ -300,6 +384,10 @@ public class JSON {
         }
     }
 
+    /**
+     * Gson TypeAdapter for java.util.Date type
+     * If the dateFormat is null, ISO8601Utils will be used.
+     */
     public static class DateTypeAdapter extends TypeAdapter<Date> {
 
         private DateFormat dateFormat;

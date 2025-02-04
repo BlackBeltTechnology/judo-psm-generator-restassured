@@ -35,11 +35,11 @@ templates:
     factoryExpression: "#allEnumType(#model)"
     actorTypeBased: false
 
-  - name: defaultApi.java
-    pathExpression: "'/' + #apiHelpersPackageName(#model) + '/DefaultApi.java'"
-    templateName: restassured/api/defaultApi.java.hbs
-    factoryExpression: "#model"
-    actorTypeBased: false
+  #- name: defaultApi.java
+  #  pathExpression: "'/' + #apiHelpersPackageName(#model) + '/DefaultApi.java'"
+  #  templateName: restassured/api/defaultApi.java.hbs
+  #  factoryExpression: "#model"
+  #  actorTypeBased: false
 
   - name: apiClient.java
     pathExpression: "'/' + #apiHelpersPackageName(#model) + '/ApiClient.java'"
