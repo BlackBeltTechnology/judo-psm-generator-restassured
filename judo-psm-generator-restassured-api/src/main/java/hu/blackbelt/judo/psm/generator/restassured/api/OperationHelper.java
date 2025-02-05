@@ -34,6 +34,7 @@ import java.util.stream.Stream;
 import static hu.blackbelt.judo.psm.generator.restassured.api.JavaApiHelper.className;
 import static hu.blackbelt.judo.psm.generator.restassured.api.JavaApiHelper.namedElementApiParentPath;
 import static hu.blackbelt.judo.psm.generator.restassured.api.JavaNamespaceHelper.*;
+import static hu.blackbelt.judo.psm.generator.restassured.api.JavaNamespaceHelper.removeUnderscoreFromBeginningOfString;
 import static hu.blackbelt.judo.psm.generator.restassured.api.ObjectTypeHelper.*;
 
 @TemplateHelper
@@ -190,6 +191,20 @@ public class OperationHelper extends StaticMethodValueResolver {
         return fqName.replaceAll("/", ".");
     }
 
+    public static String getOperationInputFQName(TransferOperation transferOperation) {
+        if (transferOperation.getBehaviour() != null && transferOperation.getBehaviour().getBehaviourType().equals(TransferOperationBehaviourType.GET_RANGE)) {
+            return getOperationInputFQNameForRangeRequest(transferOperation);
+        }
+        TransferObjectType transferObjectType = transferOperation.getInput().getType();
+        String className = className(transferObjectType);
+        if (!transferObjectType.isQueryCustomizer()){
+            className = classNameForResponse(transferObjectType);
+        }
+        className = removeUnderscoreFromBeginningOfString(className);
+        String fqName = namedElementApiParentPath(transferObjectType) + "." + className;
+        return fqName.replaceAll("/", ".");
+    }
+
     public static String getOperationInputFQNameForRangeRequest(TransferOperation transferOperation) {
         TransferObjectType transferObjectType = transferOperation.getInput().getType();
         String className = classNameForRangeRequest(transferObjectType);
@@ -230,7 +245,7 @@ public class OperationHelper extends StaticMethodValueResolver {
 
     public static String getOperationOutputLogicalFullName(TransferOperation transferOperation) {
         TransferObjectType transferObjectType = transferOperation.getOutput().getType();
-        return logicalFullName(transferObjectType) + classNameForResponsePostfix(transferObjectType);
+        return logicalFullName(transferObjectType);
     }
 
     public static String getOperationTagName(TransferOperation transferOperation) {

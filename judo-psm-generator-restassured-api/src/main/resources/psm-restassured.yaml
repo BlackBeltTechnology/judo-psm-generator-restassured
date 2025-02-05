@@ -11,12 +11,6 @@ templates:
     factoryExpression: "#allTransferObject(#model)"
     actorTypeBased: false
 
-  - name: dtoForRequest.java
-    pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #classNameForRequest(#self) + '.java'"
-    templateName: restassured/api/dtoForRequest.java.hbs
-    factoryExpression: "#allTransferObject(#model)"
-    actorTypeBased: false
-
   - name: range.java
     pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #classNameForRangeRequest(#self) + '.java'"
     templateName: restassured/api/dtoForRangeRequest.java.hbs

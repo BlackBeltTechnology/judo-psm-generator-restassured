@@ -1,3 +1,5 @@
+{{> fragment.header.hbs }}
+
 package {{ namedElementApiPackageName self }};
 
 {{# if (hasDocumentation self) }}
@@ -9,13 +11,13 @@ package {{ namedElementApiPackageName self }};
 public class {{ classNameForRangeRequest self }} {
 
     {{# each self.relations as | relation | }}
-    private {{{ relationTargetTypeDefinitionForRequest relation }}} {{ safeName relation.name }};
+    private {{{ relationTargetTypeDefinitionForResponse relation }}} {{ safeName relation.name }};
 
-    public {{{ relationTargetTypeDefinitionForRequest relation  }}} get{{ relation.name.firstToUpperCase }}() {
+    public {{{ relationTargetTypeDefinitionForResponse relation  }}} get{{ relation.name.firstToUpperCase }}() {
         return this.{{ safeName relation.name }};
     }
 
-    public {{ classNameForRangeRequest self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForRequest relation }}} {{ safeName relation.name }}) {
+    public {{ classNameForRangeRequest self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForResponse relation }}} {{ safeName relation.name }}) {
         this.{{ safeName relation.name }} = {{ safeName relation.name }};
         return this;
     }
@@ -28,6 +30,7 @@ public class {{ classNameForRangeRequest self }} {
     public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}() {
         return this.{{ safeName attribute.name }};
     };
+
     public {{ classNameForRangeRequest self }} set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }}) {
         this.{{ safeName attribute.name }} = {{ safeName attribute.name }};
         return this;

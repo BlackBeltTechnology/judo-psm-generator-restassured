@@ -1,23 +1,13 @@
 package hu.blackbelt.judo.generator.psm.jaxrs.test;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import hu.blackbelt.judo.psm.generator.restassured.test.api.actiongrouptest.types.MatterType;
-import hu.blackbelt.judo.psm.generator.restassured.test.api.actiongrouptest.view.GalaxyCreateRequest;
-import hu.blackbelt.judo.psm.generator.restassured.test.api.actiongrouptest.view.GalaxyResponse;
-import hu.blackbelt.judo.psm.generator.restassured.test.api.actiongrouptest.view.MatterCreateRequest;
-import hu.blackbelt.judo.psm.generator.restassured.test.api.actiongrouptest.view.StarRequest;
-import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest.*;
+import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest.TransferObjectA;
+import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest.TransferObjectACreateRequest;
+import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest.TransferObjectC;
+import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest.TransferObjectECreateRequest;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest._extension.QueryCustomizerTransferObjectA;
-import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.actiongrouptest.god.God;
-import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.actiongrouptest.helpers.JSON;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.relationtest.Actor;
-import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.relationtest.TransferObjectA;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.relationtest.helpers.ApiClient;
-import io.restassured.response.Response;
-import org.junit.jupiter.api.Disabled;
 
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -127,8 +117,8 @@ public class Test {
     public void testRelationTest() {
         ApiClient apiClient = ApiClient.api(ApiClient.Config.apiConfig());
         Actor actor = apiClient.relationTestActor();
-        List<TransferObjectAResponse> transferObjectAS = actor.listTransferObjectA().execute();
-        for (TransferObjectAResponse response : transferObjectAS) {
+        List<TransferObjectA> transferObjectAS = actor.listTransferObjectA().execute();
+        for (TransferObjectA response : transferObjectAS) {
             System.out.println("========================================================================");
             System.out.println(response.getField());
         }
@@ -136,13 +126,13 @@ public class Test {
         Actor.CreateInstanceTransferObjectA createInstanceTransferObjectA = actor.createInstanceTransferObjectA();
         TransferObjectACreateRequest body = new TransferObjectACreateRequest()
                 .setField("New Transfer A")
-                .setManyAggregationAssociation(Optional.of(List.of(new TransferObjectCRequest().setField("C many"))))
+                .setManyAggregationAssociation(Optional.of(List.of(new TransferObjectC().setField("C many"))))
                 .setManyAggregationComposition(Optional.of(List.of(new TransferObjectECreateRequest().setField("E many"))))
-                .setSingleAggregationAssociation(new TransferObjectCRequest().setField("C single"))
+                .setSingleAggregationAssociation(new TransferObjectC().setField("C single"))
                 .setSingleAggregationComposition(new TransferObjectECreateRequest().setField("E single"));
 
         createInstanceTransferObjectA.body(body);
-        TransferObjectAResponse transferObjectAResponse = createInstanceTransferObjectA.execute();
+        TransferObjectA transferObjectAResponse = createInstanceTransferObjectA.execute();
         System.out.println("========================================================================");
         System.out.println(transferObjectAResponse.getField());
         System.out.println(transferObjectAResponse.getManyAggregationAssociation().get().get(0).getField());
@@ -150,8 +140,8 @@ public class Test {
         System.out.println(transferObjectAResponse.getSingleAggregationAssociation().getField());
         System.out.println(transferObjectAResponse.getSingleAggregationComposition().getField());
 
-        TransferObjectA transferObjectA = apiClient.relationTestTransferObjectA();
-        TransferObjectA.RefreshInstanceRelationTestTransferObjectA transferA = transferObjectA.refreshInstanceRelationTestTransferObjectA();
+        hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.relationtest.TransferObjectA transferObjectA = apiClient.relationTestTransferObjectA();
+        hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.relationtest.TransferObjectA.RefreshInstanceRelationTestTransferObjectA transferA = transferObjectA.refreshInstanceRelationTestTransferObjectA();
         transferA.xJudoSignedIdentifierHeader(transferObjectAResponse.get__signedIdentifier());
         QueryCustomizerTransferObjectA queryCustomizerTransferObjectA = new QueryCustomizerTransferObjectA()
                 .set_mask("{field,manyAggregationAssociation{field},manyAggregationComposition{field},singleAggregationAssociation{field},singleAggregationComposition{field}}");
@@ -165,12 +155,23 @@ public class Test {
         System.out.println(transferObjectAResponse.getSingleAggregationAssociation().getField());
         System.out.println(transferObjectAResponse.getSingleAggregationComposition().getField());
 
-//        body = new TransferObjectACreateRequest()
-//                .setField("New Transfer B")
-//                .setManyAggregationAssociation(Optional.of(List.of(transferObjectAResponse.getManyAggregationAssociation().get().get(0))))
-//                .setManyAggregationComposition(Optional.of(List.of(new TransferObjectECreateRequest().setField("E many"))))
-//                .setSingleAggregationAssociation(new TransferObjectCRequest().setField("C single"))
-//                .setSingleAggregationComposition(new TransferObjectECreateRequest().setField("E single"));
+        body = new TransferObjectACreateRequest()
+                .setField("New Transfer B")
+                .setManyAggregationAssociation(Optional.of(List.of(transferObjectAResponse.getManyAggregationAssociation().get().get(0))))
+                .setManyAggregationComposition(Optional.of(List.of(new TransferObjectECreateRequest().setField("E many"))))
+                .setSingleAggregationAssociation(transferObjectAResponse.getSingleAggregationAssociation())
+                .setSingleAggregationComposition(new TransferObjectECreateRequest().setField("E single"));
+
+        createInstanceTransferObjectA.body(body);
+        transferObjectAResponse = createInstanceTransferObjectA.execute();
+
+        System.out.println("========================================================================");
+        System.out.println(transferObjectAResponse.getField());
+        System.out.println(transferObjectAResponse.getManyAggregationAssociation().get().get(0).getField());
+        System.out.println(transferObjectAResponse.getManyAggregationComposition().get().get(0).getField());
+        System.out.println(transferObjectAResponse.getSingleAggregationAssociation().getField());
+        System.out.println(transferObjectAResponse.getSingleAggregationComposition().getField());
+
     }
 
 }

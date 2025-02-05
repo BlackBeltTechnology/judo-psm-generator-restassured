@@ -91,7 +91,6 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return StringUtils.capitalize(safeName(namedElement.getName()));
     }
 
-
     public static String firstToLower(String input) {
         return StringUtils.uncapitalize(safeName(input));
     }

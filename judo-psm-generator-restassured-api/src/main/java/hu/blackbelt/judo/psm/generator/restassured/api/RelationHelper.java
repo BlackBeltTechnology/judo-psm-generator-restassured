@@ -42,7 +42,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     public static String relationTargetTypeDefinitionForRequest(TransferObjectRelation transferObjectRelation) {
         String relatedType = relationTargetBareTypeDefinition(transferObjectRelation);
         if (!transferObjectRelation.getTarget().isQueryCustomizer()) {
-            relatedType = relatedType + "Request";
+            relatedType = relatedType;
         }
         return decorateWrapperType(transferObjectRelation, relatedType);
     }
@@ -63,7 +63,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
     public static String relationTargetTypeDefinitionForResponse(TransferObjectRelation transferObjectRelation) {
-        String relatedType = relationTargetBareTypeDefinition(transferObjectRelation) + "Response";
+        String relatedType = relationTargetBareTypeDefinition(transferObjectRelation);
         return decorateWrapperType(transferObjectRelation, relatedType);
     }
 

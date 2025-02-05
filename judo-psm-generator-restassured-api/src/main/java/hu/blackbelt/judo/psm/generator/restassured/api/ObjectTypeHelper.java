@@ -151,13 +151,9 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static String classNameForRequestPostfix(TransferObjectType transferObjectType) {
         if (!transferObjectType.isQueryCustomizer()) {
-            return  "Request";
+            return "Request";
         }
         return "";
-    }
-
-    public static String classNameForResponsePostfix(TransferObjectType transferObjectType) {
-        return  "Response";
     }
 
     public static String classNameForCreateRequest(TransferObjectType transferObjectType) {
@@ -173,7 +169,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
     public static String classNameForResponse(TransferObjectType transferObjectType) {
-        return StringUtils.capitalize(safeName(transferObjectType.getName() + classNameForResponsePostfix(transferObjectType)));
+        return StringUtils.capitalize(safeName(transferObjectType.getName()));
     }
 
     public static String classNameLogicalFullNameForRangeRequest(TransferObjectType transferObjectType) {
@@ -189,7 +185,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
     public static String classNameLogicalFullNameForResponse(TransferObjectType transferObjectType) {
-        return logicalFullName(transferObjectType) + classNameForResponsePostfix(transferObjectType);
+        return logicalFullName(transferObjectType);
     }
 
     public static AbstractActorType getAccessPointOfTransferObject(Model model, TransferObjectType transferObjectType) {

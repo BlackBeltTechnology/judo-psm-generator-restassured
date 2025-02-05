@@ -35,13 +35,13 @@ public class {{ classNameForCreateRequest self }} {
         return this;
     }
     {{ else }}
-    private {{{ relationTargetTypeDefinitionForRequest relation }}} {{ safeName relation.name }};
+    private {{{ relationTargetTypeDefinitionForResponse relation }}} {{ safeName relation.name }};
 
-    public {{{ relationTargetTypeDefinitionForRequest relation }}} get{{ relation.name.firstToUpperCase }}() {
+    public {{{ relationTargetTypeDefinitionForResponse relation }}} get{{ relation.name.firstToUpperCase }}() {
         return this.{{ safeName relation.name }};
     }
 
-    public {{ classNameForCreateRequest self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForRequest relation  }}} {{ safeName relation.name }}) {
+    public {{ classNameForCreateRequest self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForResponse relation  }}} {{ safeName relation.name }}) {
         this.{{ safeName relation.name }} = {{ safeName relation.name }};
         return this;
     }

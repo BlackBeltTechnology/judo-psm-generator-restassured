@@ -107,7 +107,7 @@ public class {{ self.className }} {
             return this;
         }
         {{ else }}
-        public {{ createClassNameFromOperationName operation }} body({{# if operation.input.isMany }}java.util.List<{{/ if }}{{ getOperationInputFQNameForRequest operation }}{{# if operation.input.isMany }}>{{/ if }} requestBody) {
+        public {{ createClassNameFromOperationName operation }} body({{# if operation.input.isMany }}java.util.List<{{/ if }}{{ getOperationInputFQName operation }}{{# if operation.input.isMany }}>{{/ if }} requestBody) {
             reqSpec.setBody(requestBody);
             return this;
         }
