@@ -20,14 +20,32 @@ public class {{ self.className }} {
     private Supplier<RequestSpecBuilder> reqSpecSupplier;
     private Consumer<RequestSpecBuilder> reqSpecCustomizer;
 
+    /**
+    * Constructs an {@link {{ self.className }} } instance with the given {@code reqSpecSupplier}.
+    *
+    * @param reqSpecSupplier A {@link java.util.function.Supplier } of {@link io.restassured.builder.RequestSpecBuilder }
+    */
     private {{ self.className }}(Supplier<RequestSpecBuilder> reqSpecSupplier) {
         this.reqSpecSupplier = reqSpecSupplier;
     }
 
+    /**
+    * Factory method for creating a new instance of {@link {{ self.className }} } with the provided
+    * request specification supplier.
+    *
+    * @param reqSpecSupplier A {@link java.util.function.Supplier } of {@link io.restassured.builder.RequestSpecBuilder }
+    * @return a new instance of {@link {{ self.className }} }
+    */
     public static {{ self.className }} {{ self.className.firstToLower }}(Supplier<RequestSpecBuilder> reqSpecSupplier) {
         return new {{ self.className }}(reqSpecSupplier);
     }
 
+    /**
+    * Creates and returns a new {@link io.restassured.builder.RequestSpecBuilder } instance.
+    * If a {@code reqSpecCustomizer} is provided, it is applied to the request specification.
+    *
+    * @return a newly created {@link io.restassured.builder.RequestSpecBuilder } instance
+    */
     private RequestSpecBuilder createReqSpec() {
         RequestSpecBuilder reqSpec = reqSpecSupplier.get();
         if(reqSpecCustomizer != null) {
