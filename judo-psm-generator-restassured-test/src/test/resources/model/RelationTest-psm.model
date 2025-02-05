@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/psm/accesspoint" xmlns:data="http://blackbelt.hu/judo/meta/psm/data" xmlns:measure="http://blackbelt.hu/judo/meta/psm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/psm/namespace" xmlns:service="http://blackbelt.hu/judo/meta/psm/service" xmlns:type="http://blackbelt.hu/judo/meta/psm/type" xsi:schemaLocation="http://blackbelt.hu/judo/meta/psm/accesspoint http://blackbelt.hu/judo/meta/psm#//accesspoint http://blackbelt.hu/judo/meta/psm/data http://blackbelt.hu/judo/meta/psm#//data http://blackbelt.hu/judo/meta/psm/measure http://blackbelt.hu/judo/meta/psm#//measure http://blackbelt.hu/judo/meta/psm/namespace http://blackbelt.hu/judo/meta/psm#//namespace http://blackbelt.hu/judo/meta/psm/service http://blackbelt.hu/judo/meta/psm#//service http://blackbelt.hu/judo/meta/psm/type http://blackbelt.hu/judo/meta/psm#//type" xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/Model" name="RelationTest" version="1.0.0.20240815_124812_SNAPSHOT">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/psm/accesspoint" xmlns:data="http://blackbelt.hu/judo/meta/psm/data" xmlns:measure="http://blackbelt.hu/judo/meta/psm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/psm/namespace" xmlns:service="http://blackbelt.hu/judo/meta/psm/service" xmlns:type="http://blackbelt.hu/judo/meta/psm/type" xsi:schemaLocation="http://blackbelt.hu/judo/meta/psm/accesspoint http://blackbelt.hu/judo/meta/psm#//accesspoint http://blackbelt.hu/judo/meta/psm/data http://blackbelt.hu/judo/meta/psm#//data http://blackbelt.hu/judo/meta/psm/measure http://blackbelt.hu/judo/meta/psm#//measure http://blackbelt.hu/judo/meta/psm/namespace http://blackbelt.hu/judo/meta/psm#//namespace http://blackbelt.hu/judo/meta/psm/service http://blackbelt.hu/judo/meta/psm#//service http://blackbelt.hu/judo/meta/psm/type http://blackbelt.hu/judo/meta/psm#//type" xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/Model" name="RelationTest" documentation="" version="1.0.0.20250205_110104_SNAPSHOT">
   <elements xsi:type="data:EntityType" xmi:id="(esm/_Dyq5sM7uEe27c5LD4UmIwA)/EntityType" name="EntityA" defaultRepresentation="(esm/_Dyq5sM7uEe27c5LD4UmIwA)/DefaultMappedTransferObjectTypeForEntity">
     <attributes xmi:id="(esm/_S6raoM7uEe27c5LD4UmIwA)/Attribute" name="field" dataType="(esm/_ANosss7uEe27c5LD4UmIwA)/StringType"/>
     <relations xsi:type="data:AssociationEnd" xmi:id="(esm/_J7AJ4M7uEe27c5LD4UmIwA)/AssociationEndWithoutPartner" name="manyAssociationB" target="(esm/_HiVpYM7uEe27c5LD4UmIwA)/EntityType">
@@ -48,6 +48,34 @@
     <navigationProperties xmi:id="(esm/_5Q4xYOW0Ee2fyNZAmtRpSw)/NavigationPropertyForTransferObjectRelationRange" name="_manyAssociationAssociationInline_range_RelationTest_TransferObjectA" target="(esm/_ToWp0OW0Ee2fyNZAmtRpSw)/EntityType">
       <cardinality xmi:id="(esm/_5Q4xYOW0Ee2fyNZAmtRpSw)/CardinalityForTransferObjectRelationRange" upper="-1"/>
       <getterExpression xmi:id="(esm/_5Q4xYOW0Ee2fyNZAmtRpSw)/GetterExpressionForTransferObjectRelationAnyRange" expression="RelationTest::EntityF"/>
+    </navigationProperties>
+    <navigationProperties xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationRange" name="_manyAggregationAssociation_range_RelationTest_TagContainerTransfer" target="(esm/_0Wl7UM7vEe27c5LD4UmIwA)/EntityType">
+      <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/CardinalityForTransferObjectRelationRange" upper="-1"/>
+      <getterExpression xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/GetterExpressionForTransferObjectRelationAnyRange" expression="RelationTest::EntityC"/>
+    </navigationProperties>
+    <navigationProperties xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationRange" name="_manyAssociationAssociation_range_RelationTest_TagContainerTransfer" target="(esm/_HiVpYM7uEe27c5LD4UmIwA)/EntityType">
+      <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CardinalityForTransferObjectRelationRange" upper="-1"/>
+      <getterExpression xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/GetterExpressionForTransferObjectRelationAnyRange" expression="RelationTest::EntityB"/>
+    </navigationProperties>
+    <navigationProperties xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationRange" name="_manyTransient_range_RelationTest_TagContainerTransfer" target="(esm/_7McY0M7vEe27c5LD4UmIwA)/EntityType">
+      <cardinality xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/CardinalityForTransferObjectRelationRange" upper="-1"/>
+      <getterExpression xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/GetterExpressionForTransferObjectRelationDerivedRange" expression="RelationTest::EntityE!filter(e | e.field!like('%TEST%'))"/>
+    </navigationProperties>
+    <navigationProperties xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationBinding" name="_manyDerivedAssociationAssociation_RelationTest_TagContainerTransfer" target="(esm/_HiVpYM7uEe27c5LD4UmIwA)/EntityType">
+      <cardinality xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/CardinalityForTransferObjectRelationBinding" upper="-1"/>
+      <getterExpression xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/GetterExpressionForTransferObjectRelationBinding" expression="self.manyAssociationB"/>
+    </navigationProperties>
+    <navigationProperties xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationBinding" name="_manyDerivedAggregationAssociation_RelationTest_TagContainerTransfer" target="(esm/_0Wl7UM7vEe27c5LD4UmIwA)/EntityType">
+      <cardinality xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/CardinalityForTransferObjectRelationBinding" upper="-1"/>
+      <getterExpression xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/GetterExpressionForTransferObjectRelationBinding" expression="self.manyAssociationC"/>
+    </navigationProperties>
+    <navigationProperties xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationBinding" name="_manyDerivedAssociationComposition_RelationTest_TagContainerTransfer" target="(esm/_37PGwM7vEe27c5LD4UmIwA)/EntityType">
+      <cardinality xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/CardinalityForTransferObjectRelationBinding" upper="-1"/>
+      <getterExpression xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/GetterExpressionForTransferObjectRelationBinding" expression="self.manyCompostionD"/>
+    </navigationProperties>
+    <navigationProperties xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationBinding" name="_manyDerivedAggregationCompostion_RelationTest_TagContainerTransfer" target="(esm/_7McY0M7vEe27c5LD4UmIwA)/EntityType">
+      <cardinality xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/CardinalityForTransferObjectRelationBinding" upper="-1"/>
+      <getterExpression xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/GetterExpressionForTransferObjectRelationBinding" expression="self.manyCompositionE"/>
     </navigationProperties>
     <operations xmi:id="(esm/_J7AJ4M7uEe27c5LD4UmIwA)/ListOperationForRelation" name="_listManyAssociationBForRelationTest_EntityA" instanceRepresentation="(esm/_Dyq5sM7uEe27c5LD4UmIwA)/DefaultMappedTransferObjectTypeForEntity">
       <output xmi:id="(esm/_J7AJ4M7uEe27c5LD4UmIwA)/ListOperationForRelation/Output" name="output" type="(esm/_HiVpYM7uEe27c5LD4UmIwA)/DefaultMappedTransferObjectTypeForEntity">
@@ -193,6 +221,70 @@
         <cardinality xmi:id="(esm/_5Q4xYOW0Ee2fyNZAmtRpSw)/ListOperationForRelation/Input/Cardinality"/>
       </input>
     </operations>
+    <operations xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ListOperationForRelation" name="_listManyAssociationCompositionForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ListOperationForRelation/Output" name="output" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ListOperationForRelation/Input" name="input" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ListOperationForRelation" name="_listManyAggregationCompostionForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ListOperationForRelation/Output" name="output" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ListOperationForRelation/Input" name="input" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/ListOperationForRelation" name="_listManyAggregationAssociationForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/ListOperationForRelation/Output" name="output" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/ListOperationForRelation/Input" name="input" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ListOperationForRelation" name="_listManyAssociationAssociationForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ListOperationForRelation/Output" name="output" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ListOperationForRelation/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/ListOperationForRelation" name="_listManyDerivedAssociationAssociationForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/ListOperationForRelation/Output" name="output" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/ListOperationForRelation/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ListOperationForRelation" name="_listManyDerivedAggregationAssociationForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ListOperationForRelation/Output" name="output" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ListOperationForRelation/Input" name="input" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/ListOperationForRelation" name="_listManyDerivedAssociationCompositionForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/ListOperationForRelation/Output" name="output" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/ListOperationForRelation/Input" name="input" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/ListOperationForRelation" name="_listManyDerivedAggregationCompostionForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/ListOperationForRelation/Output" name="output" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/ListOperationForRelation/Input" name="input" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
     <operations xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/CreateOperationForRelationFeature" name="_createInstanceManyAssociationAssociationForRelationTest_TransferObjectA" instanceRepresentation="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType">
       <output xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/CreateOperationForRelationFeature/Output" name="output" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
         <cardinality xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/CreateOperationForRelationFeature/Output/Cardinality" lower="1"/>
@@ -263,6 +355,30 @@
       </output>
       <input xmi:id="(esm/_5Q4xYOW0Ee2fyNZAmtRpSw)/CreateOperationForRelationFeature/Input" name="input" type="(esm/_fETvwOW0Ee2fyNZAmtRpSw)/MappedTransferObjectType">
         <cardinality xmi:id="(esm/_5Q4xYOW0Ee2fyNZAmtRpSw)/CreateOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/CreateOperationForRelationFeature" name="_createInstanceManyAssociationCompositionForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/CreateOperationForRelationFeature/Output" name="output" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/CreateOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/CreateOperationForRelationFeature/Input" name="input" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/CreateOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/CreateOperationForRelationFeature" name="_createInstanceManyAggregationCompostionForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/CreateOperationForRelationFeature/Output" name="output" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/CreateOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/CreateOperationForRelationFeature/Input" name="input" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/CreateOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CreateOperationForRelationFeature" name="_createInstanceManyAssociationAssociationForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CreateOperationForRelationFeature/Output" name="output" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CreateOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CreateOperationForRelationFeature/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CreateOperationForRelationFeature/Input/Cardinality" lower="1"/>
       </input>
     </operations>
     <operations xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/ValidateCreateOperationForRelationFeature" name="_validateCreateInstanceManyAssociationAssociationForRelationTest_TransferObjectA" instanceRepresentation="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType">
@@ -337,6 +453,30 @@
         <cardinality xmi:id="(esm/_5Q4xYOW0Ee2fyNZAmtRpSw)/ValidateCreateOperationForRelationFeature/Input/Cardinality" lower="1"/>
       </input>
     </operations>
+    <operations xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature" name="_validateCreateInstanceManyAssociationCompositionForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature/Output" name="output" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature/Input" name="input" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature" name="_validateCreateInstanceManyAggregationCompostionForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature/Output" name="output" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature/Input" name="input" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature" name="_validateCreateInstanceManyAssociationAssociationForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature/Output" name="output" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
     <operations xmi:id="(esm/_Dyq5sM7uEe27c5LD4UmIwA)/RefreshOperationForTransferObjectType" name="_refreshInstanceForRelationTest_EntityA" instanceRepresentation="(esm/_Dyq5sM7uEe27c5LD4UmIwA)/DefaultMappedTransferObjectTypeForEntity">
       <output xmi:id="(esm/_Dyq5sM7uEe27c5LD4UmIwA)/RefreshOperationForTransferObjectType/Output" name="output" type="(esm/_Dyq5sM7uEe27c5LD4UmIwA)/DefaultMappedTransferObjectTypeForEntity">
         <cardinality xmi:id="(esm/_Dyq5sM7uEe27c5LD4UmIwA)/RefreshOperationForTransferObjectType/Output/Cardinality" lower="1"/>
@@ -353,12 +493,28 @@
         <cardinality xmi:id="(esm/_WfVNIM7uEe27c5LD4UmIwA)/RefreshOperationForTransferObjectType/Input/Cardinality"/>
       </input>
     </operations>
+    <operations xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/RefreshOperationForTransferObjectType" name="_refreshInstanceForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/RefreshOperationForTransferObjectType/Output" name="output" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/RefreshOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/RefreshOperationForTransferObjectType/Input" name="input" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/RefreshOperationForTransferObjectType/Input/Cardinality"/>
+      </input>
+    </operations>
     <operations xmi:id="(esm/_WfVNIM7uEe27c5LD4UmIwA)/UpdateOperationForTransferObjectType" name="_updateInstanceForRelationTest_TransferObjectA" instanceRepresentation="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType">
       <output xmi:id="(esm/_WfVNIM7uEe27c5LD4UmIwA)/UpdateOperationForTransferObjectType/Output" name="output" type="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType">
         <cardinality xmi:id="(esm/_WfVNIM7uEe27c5LD4UmIwA)/UpdateOperationForTransferObjectType/Output/Cardinality" lower="1"/>
       </output>
       <input xmi:id="(esm/_WfVNIM7uEe27c5LD4UmIwA)/UpdateOperationForTransferObjectType/Input" name="input" type="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType">
         <cardinality xmi:id="(esm/_WfVNIM7uEe27c5LD4UmIwA)/UpdateOperationForTransferObjectType/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/UpdateOperationForTransferObjectType" name="_updateInstanceForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/UpdateOperationForTransferObjectType/Output" name="output" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/UpdateOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/UpdateOperationForTransferObjectType/Input" name="input" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/UpdateOperationForTransferObjectType/Input/Cardinality" lower="1"/>
       </input>
     </operations>
     <operations xmi:id="(esm/_WfVNIM7uEe27c5LD4UmIwA)/ValidateUpdateOperationForTransferObjectType" name="_validateUpdateInstanceForRelationTest_TransferObjectA" instanceRepresentation="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType">
@@ -369,7 +525,16 @@
         <cardinality xmi:id="(esm/_WfVNIM7uEe27c5LD4UmIwA)/ValidateUpdateOperationForTransferObjectType/Input/Cardinality" lower="1"/>
       </input>
     </operations>
+    <operations xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/ValidateUpdateOperationForTransferObjectType" name="_validateUpdateInstanceForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/ValidateUpdateOperationForTransferObjectType/Output" name="output" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/ValidateUpdateOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/ValidateUpdateOperationForTransferObjectType/Input" name="input" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/ValidateUpdateOperationForTransferObjectType/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
     <operations xmi:id="(esm/_WfVNIM7uEe27c5LD4UmIwA)/DeleteOperationForTransferObjectType" name="_deleteInstanceForRelationTest_TransferObjectA" instanceRepresentation="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType"/>
+    <operations xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/DeleteOperationForTransferObjectType" name="_deleteInstanceForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType"/>
     <operations xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/SetReferenceOperationForRelationFeature" name="_setReferenceManyAssociationAssociationForRelationTest_TransferObjectA" instanceRepresentation="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType">
       <input xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/SetReferenceOperationForRelationFeature/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
         <cardinality xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/ValidateUpdateTransferOperationForTransferObjectType/Input/Cardinality" upper="-1"/>
@@ -395,6 +560,16 @@
         <cardinality xmi:id="(esm/_5Q4xYOW0Ee2fyNZAmtRpSw)/ValidateUpdateTransferOperationForTransferObjectType/Input/Cardinality" upper="-1"/>
       </input>
     </operations>
+    <operations xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/SetReferenceOperationForRelationFeature" name="_setReferenceManyAggregationAssociationForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <input xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/SetReferenceOperationForRelationFeature/Input" name="input" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/ValidateUpdateTransferOperationForTransferObjectType/Input/Cardinality" upper="-1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/SetReferenceOperationForRelationFeature" name="_setReferenceManyAssociationAssociationForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <input xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/SetReferenceOperationForRelationFeature/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ValidateUpdateTransferOperationForTransferObjectType/Input/Cardinality" upper="-1"/>
+      </input>
+    </operations>
     <operations xmi:id="(esm/_nIYaEM-eEe27c5LD4UmIwA)/UnsetReferenceOperationForRelationFeature" name="_unsetReferenceSingleAssociationAssociationForRelationTest_TransferObjectA" instanceRepresentation="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType"/>
     <operations xmi:id="(esm/_snfHEM-eEe27c5LD4UmIwA)/UnsetReferenceOperationForRelationFeature" name="_unsetReferenceSingleAggregationAssociationForRelationTest_TransferObjectA" instanceRepresentation="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType"/>
     <operations xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/AddReferenceOperationForRelationFeature" name="_addReferenceManyAssociationAssociationForRelationTest_TransferObjectA" instanceRepresentation="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType">
@@ -412,6 +587,16 @@
         <cardinality xmi:id="(esm/_5Q4xYOW0Ee2fyNZAmtRpSw)/AddReferenceOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
       </input>
     </operations>
+    <operations xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/AddReferenceOperationForRelationFeature" name="_addReferenceManyAggregationAssociationForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <input xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/AddReferenceOperationForRelationFeature/Input" name="input" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/AddReferenceOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/AddReferenceOperationForRelationFeature" name="_addReferenceManyAssociationAssociationForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <input xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/AddReferenceOperationForRelationFeature/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/AddReferenceOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
+      </input>
+    </operations>
     <operations xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/RemoveReferenceOperationForRelationFeature" name="_removeReferenceManyAssociationAssociationForRelationTest_TransferObjectA" instanceRepresentation="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType">
       <input xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/RemoveReferenceOperationForRelationFeature/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
         <cardinality xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/RemoveReferenceOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
@@ -425,6 +610,24 @@
     <operations xmi:id="(esm/_5Q4xYOW0Ee2fyNZAmtRpSw)/RemoveReferenceOperationForRelationFeature" name="_removeReferenceManyAssociationAssociationInlineForRelationTest_TransferObjectA" instanceRepresentation="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType">
       <input xmi:id="(esm/_5Q4xYOW0Ee2fyNZAmtRpSw)/RemoveReferenceOperationForRelationFeature/Input" name="input" type="(esm/_fETvwOW0Ee2fyNZAmtRpSw)/MappedTransferObjectType">
         <cardinality xmi:id="(esm/_5Q4xYOW0Ee2fyNZAmtRpSw)/RemoveReferenceOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/RemoveReferenceOperationForRelationFeature" name="_removeReferenceManyAggregationAssociationForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <input xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/RemoveReferenceOperationForRelationFeature/Input" name="input" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/RemoveReferenceOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/RemoveReferenceOperationForRelationFeature" name="_removeReferenceManyAssociationAssociationForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <input xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/RemoveReferenceOperationForRelationFeature/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/RemoveReferenceOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ExportOperationForRelation" name="_exportManyDerivedAggregationAssociationForRelationTest_TagContainerTransfer" instanceRepresentation="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+      <output xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ExportOperationForRelation/Output" name="output" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ExportOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ExportOperationForRelation/Input" name="input" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ExportOperationForRelation/Input/Cardinality"/>
       </input>
     </operations>
   </elements>
@@ -873,6 +1076,227 @@
       </input>
     </operations>
     <operations xmi:id="(esm/_bGzm8BRFEe-4Zs34hN9s0A)/UnsetReferenceOperationForRelationFeature" name="_unsetReferenceSingleOpAssAssBForRelationTest_InlineSingleAssociations" instanceRepresentation="(esm/_MrqzEBRFEe-4Zs34hN9s0A)/MappedTransferObjectType"/>
+  </elements>
+  <elements xsi:type="data:EntityType" xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/EntityType" name="EntityH" defaultRepresentation="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+    <attributes xmi:id="(esm/__i3CYISVEe-3StqmnLiKDQ)/Attribute" name="booleanAttr" dataType="(esm/_ANost87uEe27c5LD4UmIwA)/BooleanType"/>
+    <attributes xmi:id="(esm/_HK-DQISWEe-3StqmnLiKDQ)/Attribute" name="dateAttr" dataType="(esm/_ANosuM7uEe27c5LD4UmIwA)/DateType" required="true"/>
+    <attributes xmi:id="(esm/_zNg2UISVEe-3StqmnLiKDQ)/Attribute" name="doubleAttr" dataType="(esm/_ANostc7uEe27c5LD4UmIwA)/NumericType" required="true"/>
+    <attributes xmi:id="(esm/_Do0LIISWEe-3StqmnLiKDQ)/Attribute" name="emailAttr" dataType="(esm/_ANosvs7uEe27c5LD4UmIwA)/StringType" required="true"/>
+    <attributes xmi:id="(esm/_u5mKEISVEe-3StqmnLiKDQ)/Attribute" name="intAttr" dataType="(esm/_ANostM7uEe27c5LD4UmIwA)/NumericType"/>
+    <attributes xmi:id="(esm/_7ljfUISVEe-3StqmnLiKDQ)/Attribute" name="stringAttr" dataType="(esm/_ANosss7uEe27c5LD4UmIwA)/StringType"/>
+    <attributes xmi:id="(esm/_MvCv0ISWEe-3StqmnLiKDQ)/Attribute" name="timeStamp" dataType="(esm/_ANosuc7uEe27c5LD4UmIwA)/TimestampType" required="true"/>
+    <attributes xmi:id="(esm/_Fgmb8KENEe-A9Ltfy2xjyA)/Attribute" name="grade" dataType="(esm/_QjbFoKEMEe-A9Ltfy2xjyA)/EnumerationType"/>
+    <dataProperties xmi:id="(esm/_Fgmb8KENEe-A9Ltfy2xjyA)/DataPropertyForTransferAttributeDefaultValue" name="_grade_default_RelationTest_EntityH" dataType="(esm/_QjbFoKEMEe-A9Ltfy2xjyA)/EnumerationType">
+      <getterExpression xmi:id="(esm/_Fgmb8KENEe-A9Ltfy2xjyA)/GetterExpressionForTransferAttributeDefaultValue" expression="RelationTest::Grade#A"/>
+    </dataProperties>
+    <dataProperties xmi:id="(esm/_ifBRAISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" name="_booleanAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANost87uEe27c5LD4UmIwA)/BooleanType">
+      <getterExpression xmi:id="(esm/_ifBRAISbEe-FwPSSWSnNlQ)/GetterExpressionForTransferAttributeDefaultValue" expression="true"/>
+    </dataProperties>
+    <dataProperties xmi:id="(esm/_ifHXoISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" name="_dateAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANosuM7uEe27c5LD4UmIwA)/DateType">
+      <getterExpression xmi:id="(esm/_ifHXoISbEe-FwPSSWSnNlQ)/GetterExpressionForTransferAttributeDefaultValue" expression="`2024-11-04`"/>
+    </dataProperties>
+    <dataProperties xmi:id="(esm/_ifLpEISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" name="_doubleAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANostc7uEe27c5LD4UmIwA)/NumericType">
+      <getterExpression xmi:id="(esm/_ifLpEISbEe-FwPSSWSnNlQ)/GetterExpressionForTransferAttributeDefaultValue" expression="1.1"/>
+    </dataProperties>
+    <dataProperties xmi:id="(esm/_ifP6gISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" name="_emailAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANosvs7uEe27c5LD4UmIwA)/StringType">
+      <getterExpression xmi:id="(esm/_ifP6gISbEe-FwPSSWSnNlQ)/GetterExpressionForTransferAttributeDefaultValue" expression="&quot;judo@esm.com&quot;"/>
+    </dataProperties>
+    <dataProperties xmi:id="(esm/_ifTk4ISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" name="_intAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANostM7uEe27c5LD4UmIwA)/NumericType">
+      <getterExpression xmi:id="(esm/_ifTk4ISbEe-FwPSSWSnNlQ)/GetterExpressionForTransferAttributeDefaultValue" expression="1"/>
+    </dataProperties>
+    <dataProperties xmi:id="(esm/_ifXPQISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" name="_stringAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANosss7uEe27c5LD4UmIwA)/StringType">
+      <getterExpression xmi:id="(esm/_ifXPQISbEe-FwPSSWSnNlQ)/GetterExpressionForTransferAttributeDefaultValue" expression="&quot;Hello&quot;"/>
+    </dataProperties>
+    <dataProperties xmi:id="(esm/_ifaSkISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" name="_timestampAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANosuc7uEe27c5LD4UmIwA)/TimestampType">
+      <getterExpression xmi:id="(esm/_ifaSkISbEe-FwPSSWSnNlQ)/GetterExpressionForTransferAttributeDefaultValue" expression="`2024-11-03T13:31:00`"/>
+    </dataProperties>
+    <operations xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/RefreshOperationForTransferObjectType" name="_refreshInstanceForRelationTest_EntityH" instanceRepresentation="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+      <output xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/RefreshOperationForTransferObjectType/Output" name="output" type="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+        <cardinality xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/RefreshOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/RefreshOperationForTransferObjectType/Input" name="input" type="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/RefreshOperationForTransferObjectType/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/RefreshOperationForTransferObjectType" name="_refreshInstanceForRelationTest_TransferObjectH" instanceRepresentation="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/RefreshOperationForTransferObjectType/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/RefreshOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/RefreshOperationForTransferObjectType/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/RefreshOperationForTransferObjectType/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/UpdateOperationForTransferObjectType" name="_updateInstanceForRelationTest_TransferObjectH" instanceRepresentation="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/UpdateOperationForTransferObjectType/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/UpdateOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/UpdateOperationForTransferObjectType/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/UpdateOperationForTransferObjectType/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/ValidateUpdateOperationForTransferObjectType" name="_validateUpdateInstanceForRelationTest_TransferObjectH" instanceRepresentation="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/ValidateUpdateOperationForTransferObjectType/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/ValidateUpdateOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/ValidateUpdateOperationForTransferObjectType/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/ValidateUpdateOperationForTransferObjectType/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/DeleteOperationForTransferObjectType" name="_deleteInstanceForRelationTest_TransferObjectH" instanceRepresentation="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType"/>
+  </elements>
+  <elements xsi:type="data:EntityType" xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/EntityType" name="EntityI" defaultRepresentation="(esm/_DMnesISTEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+    <attributes xmi:id="(esm/_gTK2wISWEe-3StqmnLiKDQ)/Attribute" name="field" dataType="(esm/_ANosss7uEe27c5LD4UmIwA)/StringType"/>
+    <relations xsi:type="data:AssociationEnd" xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/AssociationEndWithoutPartner" name="manyAssociationH" target="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/EntityType">
+      <cardinality xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xsi:type="data:Containment" xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/Containment" name="manyCompositionH" target="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/EntityType">
+      <cardinality xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <navigationProperties xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/NavigationPropertyForTransferObjectRelationRange" name="_manyAggregationAssociation_range_RelationTest_InlineEditTransfer" target="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/EntityType">
+      <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CardinalityForTransferObjectRelationRange" upper="-1"/>
+      <getterExpression xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/GetterExpressionForTransferObjectRelationAnyRange" expression="RelationTest::EntityH"/>
+    </navigationProperties>
+    <navigationProperties xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/NavigationPropertyForTransferObjectRelationBinding" name="_manyDerivedAggregationAssociation_RelationTest_InlineEditTransfer" target="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/EntityType">
+      <cardinality xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/CardinalityForTransferObjectRelationBinding" upper="-1"/>
+      <getterExpression xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/GetterExpressionForTransferObjectRelationBinding" expression="self.manyAssociationH"/>
+    </navigationProperties>
+    <navigationProperties xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/NavigationPropertyForTransferObjectRelationBinding" name="_manyDerivedAggregationComposition_RelationTest_InlineEditTransfer" target="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/EntityType">
+      <cardinality xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/CardinalityForTransferObjectRelationBinding" upper="-1"/>
+      <getterExpression xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/GetterExpressionForTransferObjectRelationBinding" expression="self.manyCompositionH"/>
+    </navigationProperties>
+    <operations xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/ListOperationForRelation" name="_listManyCompositionHForRelationTest_EntityI" instanceRepresentation="(esm/_DMnesISTEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+      <output xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/ListOperationForRelation/Output" name="output" type="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+        <cardinality xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/ListOperationForRelation/Input" name="input" type="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/ListOperationForRelation" name="_listManyAssociationHForRelationTest_EntityI" instanceRepresentation="(esm/_DMnesISTEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+      <output xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/ListOperationForRelation/Output" name="output" type="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+        <cardinality xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/ListOperationForRelation/Input" name="input" type="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ListOperationForRelation" name="_listManyAggregationAssociationForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ListOperationForRelation/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ListOperationForRelation/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ListOperationForRelation" name="_listManyAggregationCompositionForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ListOperationForRelation/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ListOperationForRelation/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/ListOperationForRelation" name="_listManyDerivedAggregationAssociationForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/ListOperationForRelation/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/ListOperationForRelation/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/ListOperationForRelation" name="_listManyDerivedAggregationCompositionForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/ListOperationForRelation/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/ListOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/ListOperationForRelation/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/ListOperationForRelation/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CreateOperationForRelationFeature" name="_createInstanceManyAggregationAssociationForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CreateOperationForRelationFeature/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CreateOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CreateOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CreateOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/CreateOperationForRelationFeature" name="_createInstanceManyAggregationCompositionForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/CreateOperationForRelationFeature/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/CreateOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/CreateOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/CreateOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ValidateCreateOperationForRelationFeature" name="_validateCreateInstanceManyAggregationAssociationForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ValidateCreateOperationForRelationFeature/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ValidateCreateOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ValidateCreateOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ValidateCreateOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ValidateCreateOperationForRelationFeature" name="_validateCreateInstanceManyAggregationCompositionForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ValidateCreateOperationForRelationFeature/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ValidateCreateOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ValidateCreateOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ValidateCreateOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/RefreshOperationForTransferObjectType" name="_refreshInstanceForRelationTest_EntityI" instanceRepresentation="(esm/_DMnesISTEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+      <output xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/RefreshOperationForTransferObjectType/Output" name="output" type="(esm/_DMnesISTEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+        <cardinality xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/RefreshOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/RefreshOperationForTransferObjectType/Input" name="input" type="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/RefreshOperationForTransferObjectType/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/RefreshOperationForTransferObjectType" name="_refreshInstanceForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/RefreshOperationForTransferObjectType/Output" name="output" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/RefreshOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/RefreshOperationForTransferObjectType/Input" name="input" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/RefreshOperationForTransferObjectType/Input/Cardinality"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/UpdateOperationForTransferObjectType" name="_updateInstanceForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/UpdateOperationForTransferObjectType/Output" name="output" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/UpdateOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/UpdateOperationForTransferObjectType/Input" name="input" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/UpdateOperationForTransferObjectType/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/ValidateUpdateOperationForTransferObjectType" name="_validateUpdateInstanceForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <output xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/ValidateUpdateOperationForTransferObjectType/Output" name="output" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/ValidateUpdateOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/ValidateUpdateOperationForTransferObjectType/Input" name="input" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/ValidateUpdateOperationForTransferObjectType/Input/Cardinality" lower="1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/DeleteOperationForTransferObjectType" name="_deleteInstanceForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType"/>
+    <operations xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/SetReferenceOperationForRelationFeature" name="_setReferenceManyAggregationAssociationForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <input xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/SetReferenceOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ValidateUpdateTransferOperationForTransferObjectType/Input/Cardinality" upper="-1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/AddReferenceOperationForRelationFeature" name="_addReferenceManyAggregationAssociationForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <input xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/AddReferenceOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/AddReferenceOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
+      </input>
+    </operations>
+    <operations xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/RemoveReferenceOperationForRelationFeature" name="_removeReferenceManyAggregationAssociationForRelationTest_InlineEditTransfer" instanceRepresentation="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <input xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/RemoveReferenceOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/RemoveReferenceOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
+      </input>
+    </operations>
+  </elements>
+  <elements xsi:type="type:EnumerationType" xmi:id="(esm/_QjbFoKEMEe-A9Ltfy2xjyA)/EnumerationType" name="Grade">
+    <members xmi:id="(esm/_aLE8YKEMEe-A9Ltfy2xjyA)/EnumerationMember" name="A" ordinal="1"/>
+    <members xmi:id="(esm/_bTNCEKEMEe-A9Ltfy2xjyA)/EnumerationMember" name="B" ordinal="2"/>
+    <members xmi:id="(esm/_c0aWIKEMEe-A9Ltfy2xjyA)/EnumerationMember" name="C" ordinal="3"/>
   </elements>
   <elements xsi:type="service:MappedTransferObjectType" xmi:id="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType" name="TransferObjectA" entityType="(esm/_Dyq5sM7uEe27c5LD4UmIwA)/EntityType">
     <relations xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/RangeTransferObjectRelation" name="_manyAssociationAssociation_range_RelationTest_TransferObjectA" binding="(esm/_fK52IM7uEe27c5LD4UmIwA)/NavigationPropertyForTransferObjectRelationRange" target="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
@@ -1702,6 +2126,485 @@
       <behaviour xmi:id="(esm/_MrqzEBRFEe-4Zs34hN9s0A)/GetTemplateTransferOperation/Behaviour" owner="(esm/_MrqzEBRFEe-4Zs34hN9s0A)/MappedTransferObjectType"/>
     </operations>
   </elements>
+  <elements xsi:type="service:MappedTransferObjectType" xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType" name="TagContainerTransfer" entityType="(esm/_Dyq5sM7uEe27c5LD4UmIwA)/EntityType">
+    <relations xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/RangeTransferObjectRelation" name="_manyAggregationAssociation_range_RelationTest_TagContainerTransfer" binding="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationRange" target="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+      <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/RangeTransferObjectRelation/Cardinality" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/RangeTransferObjectRelation" name="_manyAssociationAssociation_range_RelationTest_TagContainerTransfer" binding="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationRange" target="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+      <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/RangeTransferObjectRelation/Cardinality" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/RangeTransferObjectRelation" name="_manyTransient_range_RelationTest_TagContainerTransfer" binding="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationRange" target="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+      <cardinality xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/RangeTransferObjectRelation/Cardinality" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromRelationOrProperty" name="manyTransient" range="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationRange" target="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType" embedded="true">
+      <cardinality xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/TransferObjectRelationFromRelationOrProperty" name="manyDerivedAssociationAssociation" binding="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationBinding" target="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType" embeddedUpdate="true" embeddedDelete="true">
+      <cardinality xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/TransferObjectRelationFromRelationOrProperty" name="manyDerivedAggregationAssociation" binding="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationBinding" target="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType" embedded="true" embeddedUpdate="true" embeddedDelete="true">
+      <cardinality xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/TransferObjectRelationFromRelationOrProperty" name="manyDerivedAssociationComposition" binding="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationBinding" target="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType" embeddedUpdate="true" embeddedDelete="true">
+      <cardinality xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/TransferObjectRelationFromRelationOrProperty" name="manyDerivedAggregationCompostion" binding="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationBinding" target="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType" embedded="true" embeddedUpdate="true" embeddedDelete="true">
+      <cardinality xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember" name="manyAssociationComposition" binding="(esm/_PBLHkM7wEe27c5LD4UmIwA)/Containment" target="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true">
+      <cardinality xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember" name="manyAggregationCompostion" binding="(esm/_TDBMYM7wEe27c5LD4UmIwA)/Containment" target="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType" embedded="true" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true">
+      <cardinality xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember" name="manyAggregationAssociation" binding="(esm/_PIBoYM7uEe27c5LD4UmIwA)/AssociationEndWithoutPartner" range="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationRange" target="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType" embedded="true">
+      <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember" name="manyAssociationAssociation" binding="(esm/_J7AJ4M7uEe27c5LD4UmIwA)/AssociationEndWithoutPartner" range="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/NavigationPropertyForTransferObjectRelationRange" target="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true">
+      <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <attributes xmi:id="(esm/_shav0IF2Ee-M3fhNedgt-g)/TransferAttributeFromBound" name="field" dataType="(esm/_ANosss7uEe27c5LD4UmIwA)/StringType" binding="(esm/_S6raoM7uEe27c5LD4UmIwA)/Attribute"/>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ListTransferOperationForRelation" name="_listManyAssociationComposition" deleteOnResult="true" updateOnResult="true" binding="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ListOperationForRelation">
+      <output xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output" name="output" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input" name="input" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation" name="_listManyAggregationCompostion" deleteOnResult="true" updateOnResult="true" binding="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ListOperationForRelation">
+      <output xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output" name="output" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input" name="input" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation" name="_listManyAggregationAssociation" binding="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/ListOperationForRelation">
+      <output xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output" name="output" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input" name="input" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation" name="_listManyAssociationAssociation" deleteOnResult="true" updateOnResult="true" binding="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ListOperationForRelation">
+      <output xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output" name="output" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation" name="_listManyDerivedAssociationAssociation" deleteOnResult="true" updateOnResult="true" binding="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/ListOperationForRelation">
+      <output xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output" name="output" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_CPAoMIF4Ee-M3fhNedgt-g)/TransferObjectRelationFromRelationOrProperty"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation" name="_listManyDerivedAggregationAssociation" deleteOnResult="true" updateOnResult="true" binding="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ListOperationForRelation">
+      <output xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output" name="output" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input" name="input" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/TransferObjectRelationFromRelationOrProperty"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation" name="_listManyDerivedAssociationComposition" deleteOnResult="true" updateOnResult="true" binding="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/ListOperationForRelation">
+      <output xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output" name="output" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input" name="input" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_g6Jf0IF4Ee-M3fhNedgt-g)/TransferObjectRelationFromRelationOrProperty"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation" name="_listManyDerivedAggregationCompostion" deleteOnResult="true" updateOnResult="true" binding="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/ListOperationForRelation">
+      <output xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output" name="output" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input" name="input" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_pP_JYIF4Ee-M3fhNedgt-g)/TransferObjectRelationFromRelationOrProperty"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature" name="_createInstanceManyAssociationComposition" deleteOnResult="true" updateOnResult="true" binding="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/CreateOperationForRelationFeature">
+      <output xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Output" name="output" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Input" name="input" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Behaviour" behaviourType="CREATE_INSTANCE" owner="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature" name="_createInstanceManyAggregationCompostion" deleteOnResult="true" updateOnResult="true" binding="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/CreateOperationForRelationFeature">
+      <output xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Output" name="output" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Input" name="input" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Behaviour" behaviourType="CREATE_INSTANCE" owner="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature" name="_createInstanceManyAssociationAssociation" deleteOnResult="true" updateOnResult="true" binding="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CreateOperationForRelationFeature">
+      <output xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Output" name="output" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/CreateTransferOperationForRelationFeature/Behaviour" behaviourType="CREATE_INSTANCE" owner="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature" name="_validateCreateInstanceManyAssociationComposition" binding="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature">
+      <output xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Output" name="output" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Input" name="input" type="(esm/_kcGYEM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Behaviour" behaviourType="VALIDATE_CREATE" owner="(esm/_-2UqkIF2Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature" name="_validateCreateInstanceManyAggregationCompostion" binding="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature">
+      <output xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Output" name="output" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Input" name="input" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Behaviour" behaviourType="VALIDATE_CREATE" owner="(esm/_XxaPIIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature" name="_validateCreateInstanceManyAssociationAssociation" binding="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ValidateCreateOperationForRelationFeature">
+      <output xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Output" name="output" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/ValidateCreateTransferOperationForRelationFeature/Behaviour" behaviourType="VALIDATE_CREATE" owner="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/RefreshTransferOperationForTransferObjectType" name="_refreshInstanceRelationTest_TagContainerTransfer" binding="(esm/_irwSQIF2Ee-M3fhNedgt-g)/RefreshOperationForTransferObjectType">
+      <output xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/RefreshTransferOperationForTransferObjectType/Output" name="output" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/RefreshTransferOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/RefreshTransferOperationForTransferObjectType/Input" name="input" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/RefreshTransferOperationForTransferObjectType/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/RefreshTransferOperationForTransferObjectType/Behaviour" behaviourType="REFRESH" owner="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/UpdateTransferOperationForTransferObjectType" name="_updateInstanceRelationTest_TagContainerTransfer" binding="(esm/_irwSQIF2Ee-M3fhNedgt-g)/UpdateOperationForTransferObjectType">
+      <output xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/UpdateTransferOperationForTransferObjectType/Output" name="output" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/UpdateTransferOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/UpdateTransferOperationForTransferObjectType/Input" name="input" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/UpdateTransferOperationForTransferObjectType/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/UpdateTransferOperationForTransferObjectType/Behaviour" behaviourType="UPDATE_INSTANCE" owner="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/ValidateUpdateTransferOperationForTransferObjectType" name="_validateUpdateInstanceRelationTest_TagContainerTransfer" binding="(esm/_irwSQIF2Ee-M3fhNedgt-g)/ValidateUpdateOperationForTransferObjectType">
+      <output xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/ValidateUpdateTransferOperationForTransferObjectType/Output" name="output" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/ValidateUpdateTransferOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/ValidateUpdateTransferOperationForTransferObjectType/Input" name="input" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/ValidateUpdateTransferOperationForTransferObjectType/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/ValidateUpdateTransferOperationForTransferObjectType/Behaviour" behaviourType="VALIDATE_UPDATE" owner="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/DeleteTransferOperationForTransferObjectType" name="_deleteInstanceRelationTest_TagContainerTransfer" binding="(esm/_irwSQIF2Ee-M3fhNedgt-g)/DeleteOperationForTransferObjectType">
+      <behaviour xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/DeleteTransferOperationForTransferObjectType/Behaviour" behaviourType="DELETE_INSTANCE" owner="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/SetReferenceTransferOperationForRelationFeature" name="_setReferenceManyAggregationAssociation" binding="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/SetReferenceOperationForRelationFeature">
+      <input xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/SetReferenceTransferOperationForRelationFeature/Input" name="input" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/SetReferenceTransferOperationForRelationFeature/Input/Cardinality" upper="-1"/>
+      </input>
+      <behaviour xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/SetReferenceTransferOperationForRelationFeature/Behaviour" behaviourType="SET_REFERENCE" owner="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/SetReferenceTransferOperationForRelationFeature" name="_setReferenceManyAssociationAssociation" binding="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/SetReferenceOperationForRelationFeature">
+      <input xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/SetReferenceTransferOperationForRelationFeature/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/SetReferenceTransferOperationForRelationFeature/Input/Cardinality" upper="-1"/>
+      </input>
+      <behaviour xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/SetReferenceTransferOperationForRelationFeature/Behaviour" behaviourType="SET_REFERENCE" owner="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/AddReferenceTransferOperationForRelationFeature" name="_addReferenceManyAggregationAssociation" binding="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/AddReferenceOperationForRelationFeature">
+      <input xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/AddReferenceTransferOperationForRelationFeature/Input" name="input" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/AddReferenceTransferOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
+      </input>
+      <behaviour xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/AddReferenceTransferOperationForRelationFeature/Behaviour" behaviourType="ADD_REFERENCE" owner="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/AddReferenceTransferOperationForRelationFeature" name="_addReferenceManyAssociationAssociation" binding="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/AddReferenceOperationForRelationFeature">
+      <input xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/AddReferenceTransferOperationForRelationFeature/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/AddReferenceTransferOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
+      </input>
+      <behaviour xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/AddReferenceTransferOperationForRelationFeature/Behaviour" behaviourType="ADD_REFERENCE" owner="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/RemoveReferenceTransferOperationForRelationFeature" name="_removeReferenceManyAggregationAssociation" binding="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/RemoveReferenceOperationForRelationFeature">
+      <input xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/RemoveReferenceTransferOperationForRelationFeature/Input" name="input" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/RemoveReferenceTransferOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
+      </input>
+      <behaviour xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/RemoveReferenceTransferOperationForRelationFeature/Behaviour" behaviourType="REMOVE_REFERENCE" owner="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/RemoveReferenceTransferOperationForRelationFeature" name="_removeReferenceManyAssociationAssociation" binding="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/RemoveReferenceOperationForRelationFeature">
+      <input xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/RemoveReferenceTransferOperationForRelationFeature/Input" name="input" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/RemoveReferenceTransferOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
+      </input>
+      <behaviour xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/RemoveReferenceTransferOperationForRelationFeature/Behaviour" behaviourType="REMOVE_REFERENCE" owner="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature" name="_getRangeReferenceManyAggregationAssociation" immutable="true">
+      <output xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Output" name="output" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Input" name="input" type="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/GetRangeInputType">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Behaviour" behaviourType="GET_RANGE" owner="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature" name="_getRangeReferenceManyAssociationAssociation" immutable="true">
+      <output xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Output" name="output" type="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Input" name="input" type="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/GetRangeInputType">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Behaviour" behaviourType="GET_RANGE" owner="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature" name="_getRangeReferenceManyTransient" immutable="true">
+      <output xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Output" name="output" type="(esm/_lIJlwM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Input" name="input" type="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/GetRangeInputType">
+        <cardinality xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/GetRangeReferenceTransferOperationForRelationFeature/Behaviour" behaviourType="GET_RANGE" owner="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/TransferObjectRelationFromRelationOrProperty"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/GetTemplateTransferOperation" name="_getTemplateTagContainerTransfer" immutable="true">
+      <output xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/GetTemplateTransferOperation/Output" name="output" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/GetTemplateTransferOperation/Output/Cardinality"/>
+      </output>
+      <behaviour xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/GetTemplateTransferOperation/Behaviour" owner="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ExportTransferOperationForRelation" name="_exportManyDerivedAggregationAssociation" binding="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ExportOperationForRelation">
+      <output xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ExportTransferOperationForRelation/Output" name="output" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ExportTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ExportTransferOperationForRelation/Input" name="input" type="(esm/_jAmqcM7wEe27c5LD4UmIwA)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ExportTransferOperationForRelation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/ExportTransferOperationForRelation/Behaviour" behaviourType="EXPORT" owner="(esm/_ThKFcIF4Ee-M3fhNedgt-g)/TransferObjectRelationFromRelationOrProperty"/>
+    </operations>
+  </elements>
+  <elements xsi:type="service:MappedTransferObjectType" xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType" name="TransferObjectH" entityType="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/EntityType">
+    <attributes xmi:id="(esm/_ifBRAISbEe-FwPSSWSnNlQ)/TransferAttributeForDefaultValue" name="_booleanAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANost87uEe27c5LD4UmIwA)/BooleanType" binding="(esm/_ifBRAISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue"/>
+    <attributes xmi:id="(esm/_ifHXoISbEe-FwPSSWSnNlQ)/TransferAttributeForDefaultValue" name="_dateAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANosuM7uEe27c5LD4UmIwA)/DateType" binding="(esm/_ifHXoISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue"/>
+    <attributes xmi:id="(esm/_ifLpEISbEe-FwPSSWSnNlQ)/TransferAttributeForDefaultValue" name="_doubleAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANostc7uEe27c5LD4UmIwA)/NumericType" binding="(esm/_ifLpEISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue"/>
+    <attributes xmi:id="(esm/_ifP6gISbEe-FwPSSWSnNlQ)/TransferAttributeForDefaultValue" name="_emailAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANosvs7uEe27c5LD4UmIwA)/StringType" binding="(esm/_ifP6gISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue"/>
+    <attributes xmi:id="(esm/_ifTk4ISbEe-FwPSSWSnNlQ)/TransferAttributeForDefaultValue" name="_intAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANostM7uEe27c5LD4UmIwA)/NumericType" binding="(esm/_ifTk4ISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue"/>
+    <attributes xmi:id="(esm/_ifXPQISbEe-FwPSSWSnNlQ)/TransferAttributeForDefaultValue" name="_stringAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANosss7uEe27c5LD4UmIwA)/StringType" binding="(esm/_ifXPQISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue"/>
+    <attributes xmi:id="(esm/_ifaSkISbEe-FwPSSWSnNlQ)/TransferAttributeForDefaultValue" name="_timestampAttr_default_RelationTest_TransferObjectH" dataType="(esm/_ANosuc7uEe27c5LD4UmIwA)/TimestampType" binding="(esm/_ifaSkISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue"/>
+    <attributes xmi:id="(esm/_ifBRAISbEe-FwPSSWSnNlQ)/TransferAttributeFromBound" name="booleanAttr" defaultValue="(esm/_ifBRAISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" dataType="(esm/_ANost87uEe27c5LD4UmIwA)/BooleanType" binding="(esm/__i3CYISVEe-3StqmnLiKDQ)/Attribute"/>
+    <attributes xmi:id="(esm/_ifHXoISbEe-FwPSSWSnNlQ)/TransferAttributeFromBound" name="dateAttr" required="true" defaultValue="(esm/_ifHXoISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" dataType="(esm/_ANosuM7uEe27c5LD4UmIwA)/DateType" binding="(esm/_HK-DQISWEe-3StqmnLiKDQ)/Attribute"/>
+    <attributes xmi:id="(esm/_ifLpEISbEe-FwPSSWSnNlQ)/TransferAttributeFromBound" name="doubleAttr" required="true" defaultValue="(esm/_ifLpEISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" dataType="(esm/_ANostc7uEe27c5LD4UmIwA)/NumericType" binding="(esm/_zNg2UISVEe-3StqmnLiKDQ)/Attribute"/>
+    <attributes xmi:id="(esm/_ifP6gISbEe-FwPSSWSnNlQ)/TransferAttributeFromBound" name="emailAttr" required="true" defaultValue="(esm/_ifP6gISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" dataType="(esm/_ANosvs7uEe27c5LD4UmIwA)/StringType" binding="(esm/_Do0LIISWEe-3StqmnLiKDQ)/Attribute"/>
+    <attributes xmi:id="(esm/_ifTk4ISbEe-FwPSSWSnNlQ)/TransferAttributeFromBound" name="intAttr" defaultValue="(esm/_ifTk4ISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" dataType="(esm/_ANostM7uEe27c5LD4UmIwA)/NumericType" binding="(esm/_u5mKEISVEe-3StqmnLiKDQ)/Attribute"/>
+    <attributes xmi:id="(esm/_ifXPQISbEe-FwPSSWSnNlQ)/TransferAttributeFromBound" name="stringAttr" defaultValue="(esm/_ifXPQISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" dataType="(esm/_ANosss7uEe27c5LD4UmIwA)/StringType" binding="(esm/_7ljfUISVEe-3StqmnLiKDQ)/Attribute"/>
+    <attributes xmi:id="(esm/_ifaSkISbEe-FwPSSWSnNlQ)/TransferAttributeFromBound" name="timestampAttr" required="true" defaultValue="(esm/_ifaSkISbEe-FwPSSWSnNlQ)/DataPropertyForTransferAttributeDefaultValue" dataType="(esm/_ANosuc7uEe27c5LD4UmIwA)/TimestampType" binding="(esm/_MvCv0ISWEe-3StqmnLiKDQ)/Attribute"/>
+    <attributes xmi:id="(esm/_c5Kd0KENEe-A9Ltfy2xjyA)/TransferAttributeFromBound" name="grade" dataType="(esm/_QjbFoKEMEe-A9Ltfy2xjyA)/EnumerationType" binding="(esm/_Fgmb8KENEe-A9Ltfy2xjyA)/Attribute"/>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/RefreshTransferOperationForTransferObjectType" name="_refreshInstanceRelationTest_TransferObjectH" binding="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/RefreshOperationForTransferObjectType">
+      <output xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/RefreshTransferOperationForTransferObjectType/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/RefreshTransferOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/RefreshTransferOperationForTransferObjectType/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/RefreshTransferOperationForTransferObjectType/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/RefreshTransferOperationForTransferObjectType/Behaviour" behaviourType="REFRESH" owner="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/UpdateTransferOperationForTransferObjectType" name="_updateInstanceRelationTest_TransferObjectH" binding="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/UpdateOperationForTransferObjectType">
+      <output xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/UpdateTransferOperationForTransferObjectType/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/UpdateTransferOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/UpdateTransferOperationForTransferObjectType/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/UpdateTransferOperationForTransferObjectType/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/UpdateTransferOperationForTransferObjectType/Behaviour" behaviourType="UPDATE_INSTANCE" owner="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/ValidateUpdateTransferOperationForTransferObjectType" name="_validateUpdateInstanceRelationTest_TransferObjectH" binding="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/ValidateUpdateOperationForTransferObjectType">
+      <output xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/ValidateUpdateTransferOperationForTransferObjectType/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/ValidateUpdateTransferOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/ValidateUpdateTransferOperationForTransferObjectType/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/ValidateUpdateTransferOperationForTransferObjectType/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/ValidateUpdateTransferOperationForTransferObjectType/Behaviour" behaviourType="VALIDATE_UPDATE" owner="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/DeleteTransferOperationForTransferObjectType" name="_deleteInstanceRelationTest_TransferObjectH" binding="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/DeleteOperationForTransferObjectType">
+      <behaviour xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/DeleteTransferOperationForTransferObjectType/Behaviour" behaviourType="DELETE_INSTANCE" owner="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/GetTemplateTransferOperation" name="_getTemplateTransferObjectH" immutable="true">
+      <output xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/GetTemplateTransferOperation/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/GetTemplateTransferOperation/Output/Cardinality"/>
+      </output>
+      <behaviour xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/GetTemplateTransferOperation/Behaviour" owner="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType"/>
+    </operations>
+  </elements>
+  <elements xsi:type="service:MappedTransferObjectType" xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType" name="InlineEditTransfer" entityType="(esm/_DMnesISTEe-3StqmnLiKDQ)/EntityType">
+    <relations xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/RangeTransferObjectRelation" name="_manyAggregationAssociation_range_RelationTest_InlineEditTransfer" binding="(esm/_ltILwISbEe-FwPSSWSnNlQ)/NavigationPropertyForTransferObjectRelationRange" target="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+      <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/RangeTransferObjectRelation/Cardinality" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/TransferObjectRelationFromRelationOrProperty" name="manyDerivedAggregationAssociation" binding="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/NavigationPropertyForTransferObjectRelationBinding" target="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType" embedded="true" embeddedUpdate="true" embeddedDelete="true">
+      <cardinality xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/TransferObjectRelationFromRelationOrProperty" name="manyDerivedAggregationComposition" binding="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/NavigationPropertyForTransferObjectRelationBinding" target="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType" embedded="true" embeddedUpdate="true" embeddedDelete="true">
+      <cardinality xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/TransferObjectRelationFromBoundToStoredOneWayRelationMember" name="manyAggregationAssociation" binding="(esm/_o7VmcISWEe-3StqmnLiKDQ)/AssociationEndWithoutPartner" range="(esm/_ltILwISbEe-FwPSSWSnNlQ)/NavigationPropertyForTransferObjectRelationRange" target="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType" embedded="true" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true">
+      <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/TransferObjectRelationFromBoundToStoredOneWayRelationMember" name="manyAggregationComposition" binding="(esm/_hyn3UISWEe-3StqmnLiKDQ)/Containment" target="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType" embedded="true" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true">
+      <cardinality xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <attributes xmi:id="(esm/_wtjMQISbEe-FwPSSWSnNlQ)/TransferAttributeFromBound" name="field" dataType="(esm/_ANosss7uEe27c5LD4UmIwA)/StringType" binding="(esm/_gTK2wISWEe-3StqmnLiKDQ)/Attribute"/>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ListTransferOperationForRelation" name="_listManyAggregationAssociation" deleteOnResult="true" updateOnResult="true" binding="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ListOperationForRelation">
+      <output xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_ltILwISbEe-FwPSSWSnNlQ)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ListTransferOperationForRelation" name="_listManyAggregationComposition" deleteOnResult="true" updateOnResult="true" binding="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ListOperationForRelation">
+      <output xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/ListTransferOperationForRelation" name="_listManyDerivedAggregationAssociation" deleteOnResult="true" updateOnResult="true" binding="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/ListOperationForRelation">
+      <output xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_LPW3AIScEe-FwPSSWSnNlQ)/TransferObjectRelationFromRelationOrProperty"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/ListTransferOperationForRelation" name="_listManyDerivedAggregationComposition" deleteOnResult="true" updateOnResult="true" binding="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/ListOperationForRelation">
+      <output xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_Ul5voIScEe-FwPSSWSnNlQ)/TransferObjectRelationFromRelationOrProperty"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CreateTransferOperationForRelationFeature" name="_createInstanceManyAggregationAssociation" deleteOnResult="true" updateOnResult="true" binding="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CreateOperationForRelationFeature">
+      <output xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CreateTransferOperationForRelationFeature/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CreateTransferOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CreateTransferOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CreateTransferOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/CreateTransferOperationForRelationFeature/Behaviour" behaviourType="CREATE_INSTANCE" owner="(esm/_ltILwISbEe-FwPSSWSnNlQ)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/CreateTransferOperationForRelationFeature" name="_createInstanceManyAggregationComposition" deleteOnResult="true" updateOnResult="true" binding="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/CreateOperationForRelationFeature">
+      <output xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/CreateTransferOperationForRelationFeature/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/CreateTransferOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/CreateTransferOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/CreateTransferOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/CreateTransferOperationForRelationFeature/Behaviour" behaviourType="CREATE_INSTANCE" owner="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ValidateCreateTransferOperationForRelationFeature" name="_validateCreateInstanceManyAggregationAssociation" binding="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ValidateCreateOperationForRelationFeature">
+      <output xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ValidateCreateTransferOperationForRelationFeature/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ValidateCreateTransferOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ValidateCreateTransferOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ValidateCreateTransferOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/ValidateCreateTransferOperationForRelationFeature/Behaviour" behaviourType="VALIDATE_CREATE" owner="(esm/_ltILwISbEe-FwPSSWSnNlQ)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ValidateCreateTransferOperationForRelationFeature" name="_validateCreateInstanceManyAggregationComposition" binding="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ValidateCreateOperationForRelationFeature">
+      <output xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ValidateCreateTransferOperationForRelationFeature/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ValidateCreateTransferOperationForRelationFeature/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ValidateCreateTransferOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ValidateCreateTransferOperationForRelationFeature/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/ValidateCreateTransferOperationForRelationFeature/Behaviour" behaviourType="VALIDATE_CREATE" owner="(esm/_qFX-YISbEe-FwPSSWSnNlQ)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/RefreshTransferOperationForTransferObjectType" name="_refreshInstanceRelationTest_InlineEditTransfer" binding="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/RefreshOperationForTransferObjectType">
+      <output xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/RefreshTransferOperationForTransferObjectType/Output" name="output" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/RefreshTransferOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/RefreshTransferOperationForTransferObjectType/Input" name="input" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/RefreshTransferOperationForTransferObjectType/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/RefreshTransferOperationForTransferObjectType/Behaviour" behaviourType="REFRESH" owner="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/UpdateTransferOperationForTransferObjectType" name="_updateInstanceRelationTest_InlineEditTransfer" binding="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/UpdateOperationForTransferObjectType">
+      <output xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/UpdateTransferOperationForTransferObjectType/Output" name="output" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/UpdateTransferOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/UpdateTransferOperationForTransferObjectType/Input" name="input" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/UpdateTransferOperationForTransferObjectType/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/UpdateTransferOperationForTransferObjectType/Behaviour" behaviourType="UPDATE_INSTANCE" owner="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/ValidateUpdateTransferOperationForTransferObjectType" name="_validateUpdateInstanceRelationTest_InlineEditTransfer" binding="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/ValidateUpdateOperationForTransferObjectType">
+      <output xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/ValidateUpdateTransferOperationForTransferObjectType/Output" name="output" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/ValidateUpdateTransferOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/ValidateUpdateTransferOperationForTransferObjectType/Input" name="input" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/ValidateUpdateTransferOperationForTransferObjectType/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/ValidateUpdateTransferOperationForTransferObjectType/Behaviour" behaviourType="VALIDATE_UPDATE" owner="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/DeleteTransferOperationForTransferObjectType" name="_deleteInstanceRelationTest_InlineEditTransfer" binding="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/DeleteOperationForTransferObjectType">
+      <behaviour xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/DeleteTransferOperationForTransferObjectType/Behaviour" behaviourType="DELETE_INSTANCE" owner="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/SetReferenceTransferOperationForRelationFeature" name="_setReferenceManyAggregationAssociation" binding="(esm/_ltILwISbEe-FwPSSWSnNlQ)/SetReferenceOperationForRelationFeature">
+      <input xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/SetReferenceTransferOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/SetReferenceTransferOperationForRelationFeature/Input/Cardinality" upper="-1"/>
+      </input>
+      <behaviour xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/SetReferenceTransferOperationForRelationFeature/Behaviour" behaviourType="SET_REFERENCE" owner="(esm/_ltILwISbEe-FwPSSWSnNlQ)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/AddReferenceTransferOperationForRelationFeature" name="_addReferenceManyAggregationAssociation" binding="(esm/_ltILwISbEe-FwPSSWSnNlQ)/AddReferenceOperationForRelationFeature">
+      <input xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/AddReferenceTransferOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/AddReferenceTransferOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
+      </input>
+      <behaviour xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/AddReferenceTransferOperationForRelationFeature/Behaviour" behaviourType="ADD_REFERENCE" owner="(esm/_ltILwISbEe-FwPSSWSnNlQ)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/RemoveReferenceTransferOperationForRelationFeature" name="_removeReferenceManyAggregationAssociation" binding="(esm/_ltILwISbEe-FwPSSWSnNlQ)/RemoveReferenceOperationForRelationFeature">
+      <input xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/RemoveReferenceTransferOperationForRelationFeature/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/RemoveReferenceTransferOperationForRelationFeature/Input/Cardinality" lower="1" upper="-1"/>
+      </input>
+      <behaviour xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/RemoveReferenceTransferOperationForRelationFeature/Behaviour" behaviourType="REMOVE_REFERENCE" owner="(esm/_ltILwISbEe-FwPSSWSnNlQ)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/GetRangeReferenceTransferOperationForRelationFeature" name="_getRangeReferenceManyAggregationAssociation" immutable="true">
+      <output xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/GetRangeReferenceTransferOperationForRelationFeature/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/GetRangeReferenceTransferOperationForRelationFeature/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/GetRangeReferenceTransferOperationForRelationFeature/Input" name="input" type="(esm/_ltILwISbEe-FwPSSWSnNlQ)/GetRangeInputType">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/GetRangeReferenceTransferOperationForRelationFeature/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/GetRangeReferenceTransferOperationForRelationFeature/Behaviour" behaviourType="GET_RANGE" owner="(esm/_ltILwISbEe-FwPSSWSnNlQ)/TransferObjectRelationFromBoundToStoredOneWayRelationMember"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/GetTemplateTransferOperation" name="_getTemplateInlineEditTransfer" immutable="true">
+      <output xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/GetTemplateTransferOperation/Output" name="output" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/GetTemplateTransferOperation/Output/Cardinality"/>
+      </output>
+      <behaviour xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/GetTemplateTransferOperation/Behaviour" owner="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType"/>
+    </operations>
+  </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="(esm/_dFu8kM7yEe27c5LD4UmIwA)/ActorTypeWithoutPrincipal" name="Actor">
     <relations xmi:id="(esm/_f9xgsM7yEe27c5LD4UmIwA)/AccessTransferObjectRelationWithoutBinding" name="transferObjectA" target="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true" access="true">
       <cardinality xmi:id="(esm/_f9xgsM7yEe27c5LD4UmIwA)/CardinalityForReferenceTypedElement" upper="-1"/>
@@ -1723,6 +2626,15 @@
     </relations>
     <relations xmi:id="(esm/_LJqi4BRHEe-4Zs34hN9s0A)/AccessTransferObjectRelationWithoutBinding" name="inlineSingleAssociations" target="(esm/_MrqzEBRFEe-4Zs34hN9s0A)/MappedTransferObjectType" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true" access="true">
       <cardinality xmi:id="(esm/_LJqi4BRHEe-4Zs34hN9s0A)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/AccessTransferObjectRelationWithoutBinding" name="tagContainerTransfer" target="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true" access="true">
+      <cardinality xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/AccessTransferObjectRelationWithoutBinding" name="inlineEditTransfer" target="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true" access="true">
+      <cardinality xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/CardinalityForReferenceTypedElement" upper="-1"/>
+    </relations>
+    <relations xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/AccessTransferObjectRelationWithoutBinding" name="transferObjectH" target="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true" access="true">
+      <cardinality xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/CardinalityForReferenceTypedElement" upper="-1"/>
     </relations>
     <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_dFu8kM7yEe27c5LD4UmIwA)/GetMetadataOperationForActorType" name="_metadata">
       <output xmi:id="(esm/_dFu8kM7yEe27c5LD4UmIwA)/GetMetadataOperationOutputParameterForActorType" name="output" type="(esm/_dFu8kM7yEe27c5LD4UmIwA)/MetadataType">
@@ -1793,6 +2705,33 @@
       </input>
       <behaviour xmi:id="(esm/_LJqi4BRHEe-4Zs34hN9s0A)/ListUnboundOperation/Behaviour" behaviourType="LIST" owner="(esm/_LJqi4BRHEe-4Zs34hN9s0A)/AccessTransferObjectRelationWithoutBinding"/>
     </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/ListUnboundOperation" name="_listTagContainerTransfer" deleteOnResult="true" updateOnResult="true">
+      <output xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/ListUnboundOperation/Output" name="output" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/ListUnboundOperation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/ListUnboundOperation/Input" name="input" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/ListUnboundOperation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/ListUnboundOperation/Behaviour" behaviourType="LIST" owner="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/AccessTransferObjectRelationWithoutBinding"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/ListUnboundOperation" name="_listInlineEditTransfer" deleteOnResult="true" updateOnResult="true">
+      <output xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/ListUnboundOperation/Output" name="output" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/ListUnboundOperation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/ListUnboundOperation/Input" name="input" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/ListUnboundOperation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/ListUnboundOperation/Behaviour" behaviourType="LIST" owner="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/AccessTransferObjectRelationWithoutBinding"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/ListUnboundOperation" name="_listTransferObjectH" deleteOnResult="true" updateOnResult="true">
+      <output xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/ListUnboundOperation/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/ListUnboundOperation/Output/Cardinality" upper="-1"/>
+      </output>
+      <input xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/ListUnboundOperation/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType">
+        <cardinality xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/ListUnboundOperation/Input/Cardinality"/>
+      </input>
+      <behaviour xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/ListUnboundOperation/Behaviour" behaviourType="LIST" owner="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/AccessTransferObjectRelationWithoutBinding"/>
+    </operations>
     <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_f9xgsM7yEe27c5LD4UmIwA)/CreateUnboundOperationForAccess" name="_createInstanceTransferObjectA" deleteOnResult="true" updateOnResult="true">
       <output xmi:id="(esm/_f9xgsM7yEe27c5LD4UmIwA)/CreateUnboundOperationForAccess/Output" name="output" type="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType">
         <cardinality xmi:id="(esm/_f9xgsM7yEe27c5LD4UmIwA)/CreateUnboundOperationForAccess/Output/Cardinality" lower="1"/>
@@ -1856,6 +2795,33 @@
       </input>
       <behaviour xmi:id="(esm/_LJqi4BRHEe-4Zs34hN9s0A)/CreateUnboundOperationForAccess/Behaviour" behaviourType="CREATE_INSTANCE" owner="(esm/_LJqi4BRHEe-4Zs34hN9s0A)/AccessTransferObjectRelationWithoutBinding"/>
     </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/CreateUnboundOperationForAccess" name="_createInstanceTagContainerTransfer" deleteOnResult="true" updateOnResult="true">
+      <output xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/CreateUnboundOperationForAccess/Output" name="output" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/CreateUnboundOperationForAccess/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/CreateUnboundOperationForAccess/Input" name="input" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/CreateUnboundOperationForAccess/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/CreateUnboundOperationForAccess/Behaviour" behaviourType="CREATE_INSTANCE" owner="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/AccessTransferObjectRelationWithoutBinding"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/CreateUnboundOperationForAccess" name="_createInstanceInlineEditTransfer" deleteOnResult="true" updateOnResult="true">
+      <output xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/CreateUnboundOperationForAccess/Output" name="output" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/CreateUnboundOperationForAccess/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/CreateUnboundOperationForAccess/Input" name="input" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/CreateUnboundOperationForAccess/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/CreateUnboundOperationForAccess/Behaviour" behaviourType="CREATE_INSTANCE" owner="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/AccessTransferObjectRelationWithoutBinding"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/CreateUnboundOperationForAccess" name="_createInstanceTransferObjectH" deleteOnResult="true" updateOnResult="true">
+      <output xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/CreateUnboundOperationForAccess/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/CreateUnboundOperationForAccess/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/CreateUnboundOperationForAccess/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/CreateUnboundOperationForAccess/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/CreateUnboundOperationForAccess/Behaviour" behaviourType="CREATE_INSTANCE" owner="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/AccessTransferObjectRelationWithoutBinding"/>
+    </operations>
     <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_f9xgsM7yEe27c5LD4UmIwA)/ValidateCreateUnboundOperationForAccess" name="_validateCreateInstanceTransferObjectA">
       <output xmi:id="(esm/_f9xgsM7yEe27c5LD4UmIwA)/ValidateCreateUnboundOperationForAccess/Output" name="output" type="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType">
         <cardinality xmi:id="(esm/_f9xgsM7yEe27c5LD4UmIwA)/ValidateCreateUnboundOperationForAccess/Output/Cardinality" lower="1"/>
@@ -1918,6 +2884,33 @@
         <cardinality xmi:id="(esm/_LJqi4BRHEe-4Zs34hN9s0A)/ValidateCreateUnboundOperationForAccess/Input/Cardinality" lower="1"/>
       </input>
       <behaviour xmi:id="(esm/_LJqi4BRHEe-4Zs34hN9s0A)/ValidateCreateUnboundOperationForAccess/Behaviour" behaviourType="VALIDATE_CREATE" owner="(esm/_LJqi4BRHEe-4Zs34hN9s0A)/AccessTransferObjectRelationWithoutBinding"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/ValidateCreateUnboundOperationForAccess" name="_validateCreateInstanceTagContainerTransfer">
+      <output xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/ValidateCreateUnboundOperationForAccess/Output" name="output" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/ValidateCreateUnboundOperationForAccess/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/ValidateCreateUnboundOperationForAccess/Input" name="input" type="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/ValidateCreateUnboundOperationForAccess/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/ValidateCreateUnboundOperationForAccess/Behaviour" behaviourType="VALIDATE_CREATE" owner="(esm/_0JzEMIF7Ee-M3fhNedgt-g)/AccessTransferObjectRelationWithoutBinding"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/ValidateCreateUnboundOperationForAccess" name="_validateCreateInstanceInlineEditTransfer">
+      <output xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/ValidateCreateUnboundOperationForAccess/Output" name="output" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/ValidateCreateUnboundOperationForAccess/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/ValidateCreateUnboundOperationForAccess/Input" name="input" type="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/ValidateCreateUnboundOperationForAccess/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/ValidateCreateUnboundOperationForAccess/Behaviour" behaviourType="VALIDATE_CREATE" owner="(esm/_rLuF8IScEe-FwPSSWSnNlQ)/AccessTransferObjectRelationWithoutBinding"/>
+    </operations>
+    <operations xsi:type="service:UnboundOperation" xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/ValidateCreateUnboundOperationForAccess" name="_validateCreateInstanceTransferObjectH">
+      <output xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/ValidateCreateUnboundOperationForAccess/Output" name="output" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/ValidateCreateUnboundOperationForAccess/Output/Cardinality" lower="1"/>
+      </output>
+      <input xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/ValidateCreateUnboundOperationForAccess/Input" name="input" type="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType">
+        <cardinality xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/ValidateCreateUnboundOperationForAccess/Input/Cardinality" lower="1"/>
+      </input>
+      <behaviour xmi:id="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/ValidateCreateUnboundOperationForAccess/Behaviour" behaviourType="VALIDATE_CREATE" owner="(esm/_Y7iNsIVNEe-Ng--IGS3fkQ)/AccessTransferObjectRelationWithoutBinding"/>
     </operations>
   </elements>
   <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_dFu8kM7yEe27c5LD4UmIwA)/MetadataType" name="_MetadataForActor">
@@ -2274,6 +3267,62 @@
           <cardinality xmi:id="(esm/_OYbsUBREEe-4Zs34hN9s0A)/RefreshTransferOperationForTransferObjectType/Input/Cardinality"/>
         </input>
         <behaviour xmi:id="(esm/_OYbsUBREEe-4Zs34hN9s0A)/RefreshTransferOperationForTransferObjectType/Behaviour" behaviourType="REFRESH" owner="(esm/_OYbsUBREEe-4Zs34hN9s0A)/DefaultMappedTransferObjectTypeForEntity"/>
+      </operations>
+    </elements>
+    <elements xsi:type="service:MappedTransferObjectType" xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity" name="EntityH" entityType="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/EntityType">
+      <attributes xmi:id="(esm/_Fgmb8KENEe-A9Ltfy2xjyA)/TransferAttributeForDefaultValue" name="_grade_default_RelationTest_EntityH" dataType="(esm/_QjbFoKEMEe-A9Ltfy2xjyA)/EnumerationType" binding="(esm/_Fgmb8KENEe-A9Ltfy2xjyA)/DataPropertyForTransferAttributeDefaultValue"/>
+      <attributes xmi:id="(esm/_u5mKEISVEe-3StqmnLiKDQ)/TransferAttributeFromAttributeForDefaultTransferObjectType" name="intAttr" dataType="(esm/_ANostM7uEe27c5LD4UmIwA)/NumericType" binding="(esm/_u5mKEISVEe-3StqmnLiKDQ)/Attribute"/>
+      <attributes xmi:id="(esm/_zNg2UISVEe-3StqmnLiKDQ)/TransferAttributeFromAttributeForDefaultTransferObjectType" name="doubleAttr" required="true" dataType="(esm/_ANostc7uEe27c5LD4UmIwA)/NumericType" binding="(esm/_zNg2UISVEe-3StqmnLiKDQ)/Attribute"/>
+      <attributes xmi:id="(esm/_7ljfUISVEe-3StqmnLiKDQ)/TransferAttributeFromAttributeForDefaultTransferObjectType" name="stringAttr" dataType="(esm/_ANosss7uEe27c5LD4UmIwA)/StringType" binding="(esm/_7ljfUISVEe-3StqmnLiKDQ)/Attribute"/>
+      <attributes xmi:id="(esm/__i3CYISVEe-3StqmnLiKDQ)/TransferAttributeFromAttributeForDefaultTransferObjectType" name="booleanAttr" dataType="(esm/_ANost87uEe27c5LD4UmIwA)/BooleanType" binding="(esm/__i3CYISVEe-3StqmnLiKDQ)/Attribute"/>
+      <attributes xmi:id="(esm/_Do0LIISWEe-3StqmnLiKDQ)/TransferAttributeFromAttributeForDefaultTransferObjectType" name="emailAttr" required="true" dataType="(esm/_ANosvs7uEe27c5LD4UmIwA)/StringType" binding="(esm/_Do0LIISWEe-3StqmnLiKDQ)/Attribute"/>
+      <attributes xmi:id="(esm/_HK-DQISWEe-3StqmnLiKDQ)/TransferAttributeFromAttributeForDefaultTransferObjectType" name="dateAttr" required="true" dataType="(esm/_ANosuM7uEe27c5LD4UmIwA)/DateType" binding="(esm/_HK-DQISWEe-3StqmnLiKDQ)/Attribute"/>
+      <attributes xmi:id="(esm/_MvCv0ISWEe-3StqmnLiKDQ)/TransferAttributeFromAttributeForDefaultTransferObjectType" name="timeStamp" required="true" dataType="(esm/_ANosuc7uEe27c5LD4UmIwA)/TimestampType" binding="(esm/_MvCv0ISWEe-3StqmnLiKDQ)/Attribute"/>
+      <attributes xmi:id="(esm/_Fgmb8KENEe-A9Ltfy2xjyA)/TransferAttributeFromAttributeForDefaultTransferObjectType" name="grade" defaultValue="(esm/_Fgmb8KENEe-A9Ltfy2xjyA)/DataPropertyForTransferAttributeDefaultValue" dataType="(esm/_QjbFoKEMEe-A9Ltfy2xjyA)/EnumerationType" binding="(esm/_Fgmb8KENEe-A9Ltfy2xjyA)/Attribute"/>
+      <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/RefreshTransferOperationForTransferObjectType" name="_refreshInstanceRelationTest_EntityH" binding="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/RefreshOperationForTransferObjectType">
+        <output xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/RefreshTransferOperationForTransferObjectType/Output" name="output" type="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+          <cardinality xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/RefreshTransferOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+        </output>
+        <input xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/RefreshTransferOperationForTransferObjectType/Input" name="input" type="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryCustomizerType">
+          <cardinality xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/RefreshTransferOperationForTransferObjectType/Input/Cardinality"/>
+        </input>
+        <behaviour xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/RefreshTransferOperationForTransferObjectType/Behaviour" behaviourType="REFRESH" owner="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity"/>
+      </operations>
+    </elements>
+    <elements xsi:type="service:MappedTransferObjectType" xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity" name="EntityI" entityType="(esm/_DMnesISTEe-3StqmnLiKDQ)/EntityType">
+      <relations xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberContainment" name="manyCompositionH" binding="(esm/_hyn3UISWEe-3StqmnLiKDQ)/Containment" target="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity" embedded="true">
+        <cardinality xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/CardinalityOfTransferObjectRelationForDefaultTransferObjectType" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberNotContainment" name="manyAssociationH" binding="(esm/_o7VmcISWEe-3StqmnLiKDQ)/AssociationEndWithoutPartner" target="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+        <cardinality xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/CardinalityOfTransferObjectRelationForDefaultTransferObjectType" upper="-1"/>
+      </relations>
+      <attributes xmi:id="(esm/_gTK2wISWEe-3StqmnLiKDQ)/TransferAttributeFromAttributeForDefaultTransferObjectType" name="field" dataType="(esm/_ANosss7uEe27c5LD4UmIwA)/StringType" binding="(esm/_gTK2wISWEe-3StqmnLiKDQ)/Attribute"/>
+      <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/ListTransferOperationForRelation" name="_listManyCompositionH" binding="(esm/_hyn3UISWEe-3StqmnLiKDQ)/ListOperationForRelation">
+        <output xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/ListTransferOperationForRelation/Output" name="output" type="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+          <cardinality xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+        </output>
+        <input xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/ListTransferOperationForRelation/Input" name="input" type="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryCustomizerType">
+          <cardinality xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/ListTransferOperationForRelation/Input/Cardinality"/>
+        </input>
+        <behaviour xmi:id="(esm/_hyn3UISWEe-3StqmnLiKDQ)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_hyn3UISWEe-3StqmnLiKDQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberContainment"/>
+      </operations>
+      <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/ListTransferOperationForRelation" name="_listManyAssociationH" binding="(esm/_o7VmcISWEe-3StqmnLiKDQ)/ListOperationForRelation">
+        <output xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/ListTransferOperationForRelation/Output" name="output" type="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+          <cardinality xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/ListTransferOperationForRelation/Output/Cardinality" upper="-1"/>
+        </output>
+        <input xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/ListTransferOperationForRelation/Input" name="input" type="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryCustomizerType">
+          <cardinality xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/ListTransferOperationForRelation/Input/Cardinality"/>
+        </input>
+        <behaviour xmi:id="(esm/_o7VmcISWEe-3StqmnLiKDQ)/ListTransferOperationForRelation/Behaviour" behaviourType="LIST" owner="(esm/_o7VmcISWEe-3StqmnLiKDQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberNotContainment"/>
+      </operations>
+      <operations xsi:type="service:BoundTransferOperation" xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/RefreshTransferOperationForTransferObjectType" name="_refreshInstanceRelationTest_EntityI" binding="(esm/_DMnesISTEe-3StqmnLiKDQ)/RefreshOperationForTransferObjectType">
+        <output xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/RefreshTransferOperationForTransferObjectType/Output" name="output" type="(esm/_DMnesISTEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity">
+          <cardinality xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/RefreshTransferOperationForTransferObjectType/Output/Cardinality" lower="1"/>
+        </output>
+        <input xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/RefreshTransferOperationForTransferObjectType/Input" name="input" type="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryCustomizerType">
+          <cardinality xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/RefreshTransferOperationForTransferObjectType/Input/Cardinality"/>
+        </input>
+        <behaviour xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/RefreshTransferOperationForTransferObjectType/Behaviour" behaviourType="REFRESH" owner="(esm/_DMnesISTEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity"/>
       </operations>
     </elements>
   </packages>
@@ -2861,6 +3910,202 @@
       <attributes xmi:id="(esm/_MrqzEBRFEe-4Zs34hN9s0A)/QueryCustomizerType/Mask" name="_mask" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedStringType"/>
       <attributes xmi:id="(esm/_MrqzEBRFEe-4Zs34hN9s0A)/QueryCustomizerType/InstanceId" name="_identifier" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedStringType"/>
     </elements>
+    <elements xsi:type="type:EnumerationType" xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryOrderingEnumeration" name="_OrderingAttributeTagContainerTransfer">
+      <members xmi:id="(esm/_shav0IF2Ee-M3fhNedgt-g)/QueryOrderingEnumerationMember" name="field"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryOrderingType" name="_OrderingTypeTagContainerTransfer" queryCustomizer="true">
+      <attributes xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryOrderingType/Attribute" name="attribute" required="true" dataType="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryOrderingEnumeration"/>
+      <attributes xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryOrderingType/Descending" name="descending" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedBooleanType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QuerySeekingType" name="_SeekTagContainerTransfer" queryCustomizer="true">
+      <relations xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QuerySeekingType/LastItem" name="lastItem" target="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType" embedded="true">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QuerySeekingType/LastItem/Cardinality"/>
+      </relations>
+      <attributes xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QuerySeekingType/Limit" name="limit" required="true" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedIntegerType"/>
+      <attributes xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QuerySeekingType/Offset" name="offset" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedIntegerType"/>
+      <attributes xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QuerySeekingType/Reverse" name="reverse" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedBooleanType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryCustomizerType" name="_QueryCustomizerTagContainerTransfer" queryCustomizer="true">
+      <relations xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryCustomizerType/OrderBy" name="_orderBy" target="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryOrderingType" embedded="true">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryCustomizerType/OrderBy/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryCustomizerType/Seek" name="_seek" target="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QuerySeekingType" embedded="true">
+        <cardinality xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryCustomizerType/Seek/Cardinality"/>
+      </relations>
+      <relations xmi:id="(esm/_shav0IF2Ee-M3fhNedgt-g)/QueryCustomizerAttribute" name="field" target="(esm/_ANosss7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_shav0IF2Ee-M3fhNedgt-g)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <attributes xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryCustomizerType/Mask" name="_mask" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedStringType"/>
+      <attributes xmi:id="(esm/_irwSQIF2Ee-M3fhNedgt-g)/QueryCustomizerType/InstanceId" name="_identifier" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedStringType"/>
+    </elements>
+    <elements xsi:type="type:EnumerationType" xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryOrderingEnumeration" name="_OrderingAttributeEntityH">
+      <members xmi:id="(esm/_u5mKEISVEe-3StqmnLiKDQ)/QueryOrderingEnumerationMember" name="intAttr"/>
+      <members xmi:id="(esm/_zNg2UISVEe-3StqmnLiKDQ)/QueryOrderingEnumerationMember" name="doubleAttr" ordinal="1"/>
+      <members xmi:id="(esm/_7ljfUISVEe-3StqmnLiKDQ)/QueryOrderingEnumerationMember" name="stringAttr" ordinal="2"/>
+      <members xmi:id="(esm/__i3CYISVEe-3StqmnLiKDQ)/QueryOrderingEnumerationMember" name="booleanAttr" ordinal="3"/>
+      <members xmi:id="(esm/_Do0LIISWEe-3StqmnLiKDQ)/QueryOrderingEnumerationMember" name="emailAttr" ordinal="4"/>
+      <members xmi:id="(esm/_HK-DQISWEe-3StqmnLiKDQ)/QueryOrderingEnumerationMember" name="dateAttr" ordinal="5"/>
+      <members xmi:id="(esm/_MvCv0ISWEe-3StqmnLiKDQ)/QueryOrderingEnumerationMember" name="timeStamp" ordinal="6"/>
+      <members xmi:id="(esm/_Fgmb8KENEe-A9Ltfy2xjyA)/QueryOrderingEnumerationMember" name="grade" ordinal="7"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryOrderingType" name="_OrderingTypeEntityH" queryCustomizer="true">
+      <attributes xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryOrderingType/Attribute" name="attribute" required="true" dataType="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryOrderingEnumeration"/>
+      <attributes xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryOrderingType/Descending" name="descending" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedBooleanType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QuerySeekingType" name="_SeekEntityH" queryCustomizer="true">
+      <relations xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QuerySeekingType/LastItem" name="lastItem" target="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity" embedded="true">
+        <cardinality xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QuerySeekingType/LastItem/Cardinality"/>
+      </relations>
+      <attributes xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QuerySeekingType/Limit" name="limit" required="true" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedIntegerType"/>
+      <attributes xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QuerySeekingType/Offset" name="offset" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedIntegerType"/>
+      <attributes xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QuerySeekingType/Reverse" name="reverse" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedBooleanType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryCustomizerType" name="_QueryCustomizerEntityH" queryCustomizer="true">
+      <relations xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryCustomizerType/OrderBy" name="_orderBy" target="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryOrderingType" embedded="true">
+        <cardinality xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryCustomizerType/OrderBy/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryCustomizerType/Seek" name="_seek" target="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QuerySeekingType" embedded="true">
+        <cardinality xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryCustomizerType/Seek/Cardinality"/>
+      </relations>
+      <relations xmi:id="(esm/_u5mKEISVEe-3StqmnLiKDQ)/QueryCustomizerAttribute" name="intAttr" target="(esm/_ANostM7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_u5mKEISVEe-3StqmnLiKDQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_zNg2UISVEe-3StqmnLiKDQ)/QueryCustomizerAttribute" name="doubleAttr" target="(esm/_ANostc7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_zNg2UISVEe-3StqmnLiKDQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_7ljfUISVEe-3StqmnLiKDQ)/QueryCustomizerAttribute" name="stringAttr" target="(esm/_ANosss7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_7ljfUISVEe-3StqmnLiKDQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/__i3CYISVEe-3StqmnLiKDQ)/QueryCustomizerAttribute" name="booleanAttr" target="(esm/_ANost87uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/__i3CYISVEe-3StqmnLiKDQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_Do0LIISWEe-3StqmnLiKDQ)/QueryCustomizerAttribute" name="emailAttr" target="(esm/_ANosvs7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_Do0LIISWEe-3StqmnLiKDQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_HK-DQISWEe-3StqmnLiKDQ)/QueryCustomizerAttribute" name="dateAttr" target="(esm/_ANosuM7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_HK-DQISWEe-3StqmnLiKDQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_MvCv0ISWEe-3StqmnLiKDQ)/QueryCustomizerAttribute" name="timeStamp" target="(esm/_ANosuc7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_MvCv0ISWEe-3StqmnLiKDQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_Fgmb8KENEe-A9Ltfy2xjyA)/QueryCustomizerAttribute" name="grade" target="(esm/_QjbFoKEMEe-A9Ltfy2xjyA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_Fgmb8KENEe-A9Ltfy2xjyA)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <attributes xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryCustomizerType/Mask" name="_mask" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedStringType"/>
+      <attributes xmi:id="(esm/_-VqW0ISSEe-3StqmnLiKDQ)/QueryCustomizerType/InstanceId" name="_identifier" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedStringType"/>
+    </elements>
+    <elements xsi:type="type:EnumerationType" xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryOrderingEnumeration" name="_OrderingAttributeEntityI">
+      <members xmi:id="(esm/_gTK2wISWEe-3StqmnLiKDQ)/QueryOrderingEnumerationMember" name="field"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryOrderingType" name="_OrderingTypeEntityI" queryCustomizer="true">
+      <attributes xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryOrderingType/Attribute" name="attribute" required="true" dataType="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryOrderingEnumeration"/>
+      <attributes xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryOrderingType/Descending" name="descending" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedBooleanType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QuerySeekingType" name="_SeekEntityI" queryCustomizer="true">
+      <relations xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QuerySeekingType/LastItem" name="lastItem" target="(esm/_DMnesISTEe-3StqmnLiKDQ)/DefaultMappedTransferObjectTypeForEntity" embedded="true">
+        <cardinality xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QuerySeekingType/LastItem/Cardinality"/>
+      </relations>
+      <attributes xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QuerySeekingType/Limit" name="limit" required="true" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedIntegerType"/>
+      <attributes xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QuerySeekingType/Offset" name="offset" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedIntegerType"/>
+      <attributes xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QuerySeekingType/Reverse" name="reverse" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedBooleanType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryCustomizerType" name="_QueryCustomizerEntityI" queryCustomizer="true">
+      <relations xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryCustomizerType/OrderBy" name="_orderBy" target="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryOrderingType" embedded="true">
+        <cardinality xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryCustomizerType/OrderBy/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryCustomizerType/Seek" name="_seek" target="(esm/_DMnesISTEe-3StqmnLiKDQ)/QuerySeekingType" embedded="true">
+        <cardinality xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryCustomizerType/Seek/Cardinality"/>
+      </relations>
+      <relations xmi:id="(esm/_gTK2wISWEe-3StqmnLiKDQ)/QueryCustomizerAttribute" name="field" target="(esm/_ANosss7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_gTK2wISWEe-3StqmnLiKDQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <attributes xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryCustomizerType/Mask" name="_mask" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedStringType"/>
+      <attributes xmi:id="(esm/_DMnesISTEe-3StqmnLiKDQ)/QueryCustomizerType/InstanceId" name="_identifier" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedStringType"/>
+    </elements>
+    <elements xsi:type="type:EnumerationType" xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryOrderingEnumeration" name="_OrderingAttributeTransferObjectH">
+      <members xmi:id="(esm/_ifBRAISbEe-FwPSSWSnNlQ)/QueryOrderingEnumerationMember" name="booleanAttr"/>
+      <members xmi:id="(esm/_ifHXoISbEe-FwPSSWSnNlQ)/QueryOrderingEnumerationMember" name="dateAttr" ordinal="1"/>
+      <members xmi:id="(esm/_ifLpEISbEe-FwPSSWSnNlQ)/QueryOrderingEnumerationMember" name="doubleAttr" ordinal="2"/>
+      <members xmi:id="(esm/_ifP6gISbEe-FwPSSWSnNlQ)/QueryOrderingEnumerationMember" name="emailAttr" ordinal="3"/>
+      <members xmi:id="(esm/_ifTk4ISbEe-FwPSSWSnNlQ)/QueryOrderingEnumerationMember" name="intAttr" ordinal="4"/>
+      <members xmi:id="(esm/_ifXPQISbEe-FwPSSWSnNlQ)/QueryOrderingEnumerationMember" name="stringAttr" ordinal="5"/>
+      <members xmi:id="(esm/_ifaSkISbEe-FwPSSWSnNlQ)/QueryOrderingEnumerationMember" name="timestampAttr" ordinal="6"/>
+      <members xmi:id="(esm/_c5Kd0KENEe-A9Ltfy2xjyA)/QueryOrderingEnumerationMember" name="grade" ordinal="7"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryOrderingType" name="_OrderingTypeTransferObjectH" queryCustomizer="true">
+      <attributes xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryOrderingType/Attribute" name="attribute" required="true" dataType="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryOrderingEnumeration"/>
+      <attributes xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryOrderingType/Descending" name="descending" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedBooleanType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QuerySeekingType" name="_SeekTransferObjectH" queryCustomizer="true">
+      <relations xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QuerySeekingType/LastItem" name="lastItem" target="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/MappedTransferObjectType" embedded="true">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QuerySeekingType/LastItem/Cardinality"/>
+      </relations>
+      <attributes xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QuerySeekingType/Limit" name="limit" required="true" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedIntegerType"/>
+      <attributes xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QuerySeekingType/Offset" name="offset" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedIntegerType"/>
+      <attributes xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QuerySeekingType/Reverse" name="reverse" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedBooleanType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType" name="_QueryCustomizerTransferObjectH" queryCustomizer="true">
+      <relations xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType/OrderBy" name="_orderBy" target="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryOrderingType" embedded="true">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType/OrderBy/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType/Seek" name="_seek" target="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QuerySeekingType" embedded="true">
+        <cardinality xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType/Seek/Cardinality"/>
+      </relations>
+      <relations xmi:id="(esm/_ifBRAISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute" name="booleanAttr" target="(esm/_ANost87uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_ifBRAISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_ifHXoISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute" name="dateAttr" target="(esm/_ANosuM7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_ifHXoISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_ifLpEISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute" name="doubleAttr" target="(esm/_ANostc7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_ifLpEISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_ifP6gISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute" name="emailAttr" target="(esm/_ANosvs7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_ifP6gISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_ifTk4ISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute" name="intAttr" target="(esm/_ANostM7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_ifTk4ISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_ifXPQISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute" name="stringAttr" target="(esm/_ANosss7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_ifXPQISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_ifaSkISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute" name="timestampAttr" target="(esm/_ANosuc7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_ifaSkISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_c5Kd0KENEe-A9Ltfy2xjyA)/QueryCustomizerAttribute" name="grade" target="(esm/_QjbFoKEMEe-A9Ltfy2xjyA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_c5Kd0KENEe-A9Ltfy2xjyA)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <attributes xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType/Mask" name="_mask" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedStringType"/>
+      <attributes xmi:id="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType/InstanceId" name="_identifier" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedStringType"/>
+    </elements>
+    <elements xsi:type="type:EnumerationType" xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryOrderingEnumeration" name="_OrderingAttributeInlineEditTransfer">
+      <members xmi:id="(esm/_wtjMQISbEe-FwPSSWSnNlQ)/QueryOrderingEnumerationMember" name="field"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryOrderingType" name="_OrderingTypeInlineEditTransfer" queryCustomizer="true">
+      <attributes xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryOrderingType/Attribute" name="attribute" required="true" dataType="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryOrderingEnumeration"/>
+      <attributes xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryOrderingType/Descending" name="descending" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedBooleanType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QuerySeekingType" name="_SeekInlineEditTransfer" queryCustomizer="true">
+      <relations xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QuerySeekingType/LastItem" name="lastItem" target="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType" embedded="true">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QuerySeekingType/LastItem/Cardinality"/>
+      </relations>
+      <attributes xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QuerySeekingType/Limit" name="limit" required="true" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedIntegerType"/>
+      <attributes xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QuerySeekingType/Offset" name="offset" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedIntegerType"/>
+      <attributes xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QuerySeekingType/Reverse" name="reverse" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedBooleanType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryCustomizerType" name="_QueryCustomizerInlineEditTransfer" queryCustomizer="true">
+      <relations xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryCustomizerType/OrderBy" name="_orderBy" target="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryOrderingType" embedded="true">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryCustomizerType/OrderBy/Cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryCustomizerType/Seek" name="_seek" target="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QuerySeekingType" embedded="true">
+        <cardinality xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryCustomizerType/Seek/Cardinality"/>
+      </relations>
+      <relations xmi:id="(esm/_wtjMQISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute" name="field" target="(esm/_ANosss7uEe27c5LD4UmIwA)/QueryFilterType" embedded="true">
+        <cardinality xmi:id="(esm/_wtjMQISbEe-FwPSSWSnNlQ)/QueryCustomizerAttribute/Cardinality" upper="-1"/>
+      </relations>
+      <attributes xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryCustomizerType/Mask" name="_mask" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedStringType"/>
+      <attributes xmi:id="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/QueryCustomizerType/InstanceId" name="_identifier" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/AutoGeneratedStringType"/>
+    </elements>
     <elements xsi:type="type:EnumerationType" xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/StringOperationEnumeration" name="_StringOperation">
       <members xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/StringOperationEnumeration/LessThan" name="lessThan"/>
       <members xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/StringOperationEnumeration/GreaterThan" name="greaterThan" ordinal="1"/>
@@ -2874,6 +4119,49 @@
     <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_ANosss7uEe27c5LD4UmIwA)/QueryFilterType" name="_FilterByString" queryCustomizer="true">
       <attributes xmi:id="(esm/_ANosss7uEe27c5LD4UmIwA)/QueryFilterType/Operator" name="operator" required="true" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/StringOperationEnumeration"/>
       <attributes xmi:id="(esm/_ANosss7uEe27c5LD4UmIwA)/QueryFilterType/Value" name="value" required="true" dataType="(esm/_ANosss7uEe27c5LD4UmIwA)/StringType"/>
+    </elements>
+    <elements xsi:type="type:EnumerationType" xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/NumericOperationEnumeration" name="_NumericOperation">
+      <members xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/NumericOperationEnumeration/LessThan" name="lessThan"/>
+      <members xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/NumericOperationEnumeration/GreaterThan" name="greaterThan" ordinal="1"/>
+      <members xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/NumericOperationEnumeration/LessOrEqual" name="lessOrEqual" ordinal="2"/>
+      <members xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/NumericOperationEnumeration/GreaterOrEqual" name="greaterOrEqual" ordinal="3"/>
+      <members xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/NumericOperationEnumeration/Equal" name="equal" ordinal="4"/>
+      <members xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/NumericOperationEnumeration/NotEqual" name="notEqual" ordinal="5"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_ANostM7uEe27c5LD4UmIwA)/QueryFilterType" name="_FilterByInteger" queryCustomizer="true">
+      <attributes xmi:id="(esm/_ANostM7uEe27c5LD4UmIwA)/QueryFilterType/Operator" name="operator" required="true" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/NumericOperationEnumeration"/>
+      <attributes xmi:id="(esm/_ANostM7uEe27c5LD4UmIwA)/QueryFilterType/Value" name="value" required="true" dataType="(esm/_ANostM7uEe27c5LD4UmIwA)/NumericType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_ANostc7uEe27c5LD4UmIwA)/QueryFilterType" name="_FilterByDouble" queryCustomizer="true">
+      <attributes xmi:id="(esm/_ANostc7uEe27c5LD4UmIwA)/QueryFilterType/Operator" name="operator" required="true" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/NumericOperationEnumeration"/>
+      <attributes xmi:id="(esm/_ANostc7uEe27c5LD4UmIwA)/QueryFilterType/Value" name="value" required="true" dataType="(esm/_ANostc7uEe27c5LD4UmIwA)/NumericType"/>
+    </elements>
+    <elements xsi:type="type:EnumerationType" xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/BooleanOperationEnumeration" name="_BooleanOperation">
+      <members xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/BooleanOperationEnumeration/Equals" name="equals"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_ANost87uEe27c5LD4UmIwA)/QueryFilterType" name="_FilterByBoolean" queryCustomizer="true">
+      <attributes xmi:id="(esm/_ANost87uEe27c5LD4UmIwA)/QueryFilterType/Operator" name="operator" required="true" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/BooleanOperationEnumeration"/>
+      <attributes xmi:id="(esm/_ANost87uEe27c5LD4UmIwA)/QueryFilterType/Value" name="value" required="true" dataType="(esm/_ANost87uEe27c5LD4UmIwA)/BooleanType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_ANosvs7uEe27c5LD4UmIwA)/QueryFilterType" name="_FilterByEmail" queryCustomizer="true">
+      <attributes xmi:id="(esm/_ANosvs7uEe27c5LD4UmIwA)/QueryFilterType/Operator" name="operator" required="true" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/StringOperationEnumeration"/>
+      <attributes xmi:id="(esm/_ANosvs7uEe27c5LD4UmIwA)/QueryFilterType/Value" name="value" required="true" dataType="(esm/_ANosvs7uEe27c5LD4UmIwA)/StringType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_ANosuM7uEe27c5LD4UmIwA)/QueryFilterType" name="_FilterByDate" queryCustomizer="true">
+      <attributes xmi:id="(esm/_ANosuM7uEe27c5LD4UmIwA)/QueryFilterType/Operator" name="operator" required="true" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/NumericOperationEnumeration"/>
+      <attributes xmi:id="(esm/_ANosuM7uEe27c5LD4UmIwA)/QueryFilterType/Value" name="value" required="true" dataType="(esm/_ANosuM7uEe27c5LD4UmIwA)/DateType"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_ANosuc7uEe27c5LD4UmIwA)/QueryFilterType" name="_FilterByTimestamp" queryCustomizer="true">
+      <attributes xmi:id="(esm/_ANosuc7uEe27c5LD4UmIwA)/QueryFilterType/Operator" name="operator" required="true" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/NumericOperationEnumeration"/>
+      <attributes xmi:id="(esm/_ANosuc7uEe27c5LD4UmIwA)/QueryFilterType/Value" name="value" required="true" dataType="(esm/_ANosuc7uEe27c5LD4UmIwA)/TimestampType"/>
+    </elements>
+    <elements xsi:type="type:EnumerationType" xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/EnumerationOperationEnumeration" name="_EnumerationOperation">
+      <members xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/EnumerationOperationEnumeration/Equals" name="equals"/>
+      <members xmi:id="(esm/_ANossM7uEe27c5LD4UmIwA)/EnumerationOperationEnumeration/NotEquals" name="notEquals" ordinal="1"/>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_QjbFoKEMEe-A9Ltfy2xjyA)/QueryFilterType" name="_FilterByGrade" queryCustomizer="true">
+      <attributes xmi:id="(esm/_QjbFoKEMEe-A9Ltfy2xjyA)/QueryFilterType/Operator" name="operator" required="true" dataType="(esm/_ANossM7uEe27c5LD4UmIwA)/EnumerationOperationEnumeration"/>
+      <attributes xmi:id="(esm/_QjbFoKEMEe-A9Ltfy2xjyA)/QueryFilterType/Value" name="value" required="true" dataType="(esm/_QjbFoKEMEe-A9Ltfy2xjyA)/EnumerationType"/>
     </elements>
     <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/GetRangeInputType" name="_GetRangeInputTransferObjectAManyAssociationAssociation">
       <relations xmi:id="(esm/_fK52IM7uEe27c5LD4UmIwA)/GetRangeInputType/Owner" name="owner" target="(esm/_WfVNIM7uEe27c5LD4UmIwA)/MappedTransferObjectType" embedded="true">
@@ -2929,6 +4217,38 @@
       </relations>
       <relations xmi:id="(esm/_gEY7QBRFEe-4Zs34hN9s0A)/GetRangeInputType/QueryCustomizer" name="queryCustomizer" target="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/QueryCustomizerType" embedded="true">
         <cardinality xmi:id="(esm/_gEY7QBRFEe-4Zs34hN9s0A)/GetRangeInputType/QueryCustomizer/Cardinality"/>
+      </relations>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/GetRangeInputType" name="_GetRangeInputTagContainerTransferManyAggregationAssociation">
+      <relations xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/GetRangeInputType/Owner" name="owner" target="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType" embedded="true">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/GetRangeInputType/Owner/Cardinality"/>
+      </relations>
+      <relations xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/GetRangeInputType/QueryCustomizer" name="queryCustomizer" target="(esm/_jAmqcM7wEe27c5LD4UmIwA)/QueryCustomizerType" embedded="true">
+        <cardinality xmi:id="(esm/_eeHXsIF3Ee-M3fhNedgt-g)/GetRangeInputType/QueryCustomizer/Cardinality"/>
+      </relations>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/GetRangeInputType" name="_GetRangeInputTagContainerTransferManyAssociationAssociation">
+      <relations xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/GetRangeInputType/Owner" name="owner" target="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType" embedded="true">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/GetRangeInputType/Owner/Cardinality"/>
+      </relations>
+      <relations xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/GetRangeInputType/QueryCustomizer" name="queryCustomizer" target="(esm/_ZVpS8M7uEe27c5LD4UmIwA)/QueryCustomizerType" embedded="true">
+        <cardinality xmi:id="(esm/_vbQOQIF3Ee-M3fhNedgt-g)/GetRangeInputType/QueryCustomizer/Cardinality"/>
+      </relations>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/GetRangeInputType" name="_GetRangeInputTagContainerTransferManyTransient">
+      <relations xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/GetRangeInputType/Owner" name="owner" target="(esm/_irwSQIF2Ee-M3fhNedgt-g)/MappedTransferObjectType" embedded="true">
+        <cardinality xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/GetRangeInputType/Owner/Cardinality"/>
+      </relations>
+      <relations xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/GetRangeInputType/QueryCustomizer" name="queryCustomizer" target="(esm/_lIJlwM7wEe27c5LD4UmIwA)/QueryCustomizerType" embedded="true">
+        <cardinality xmi:id="(esm/_4f4QcIF3Ee-M3fhNedgt-g)/GetRangeInputType/QueryCustomizer/Cardinality"/>
+      </relations>
+    </elements>
+    <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/GetRangeInputType" name="_GetRangeInputInlineEditTransferManyAggregationAssociation">
+      <relations xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/GetRangeInputType/Owner" name="owner" target="(esm/_VXlgsISbEe-FwPSSWSnNlQ)/MappedTransferObjectType" embedded="true">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/GetRangeInputType/Owner/Cardinality"/>
+      </relations>
+      <relations xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/GetRangeInputType/QueryCustomizer" name="queryCustomizer" target="(esm/_Tz45UISbEe-FwPSSWSnNlQ)/QueryCustomizerType" embedded="true">
+        <cardinality xmi:id="(esm/_ltILwISbEe-FwPSSWSnNlQ)/GetRangeInputType/QueryCustomizer/Cardinality"/>
       </relations>
     </elements>
   </packages>

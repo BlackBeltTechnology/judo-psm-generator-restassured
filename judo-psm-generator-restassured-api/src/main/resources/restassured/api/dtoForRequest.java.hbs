@@ -11,7 +11,6 @@ package {{ namedElementApiPackageName self }};
 public class {{ classNameForRequest self }} {
 
     {{# each (allEmbeddedOrMappedRelation self) as | relation | }}
-    {{# unless (mappedRelationIsAssociation relation)}}
     private {{{ relationTargetTypeDefinitionForRequest relation }}} {{ safeName relation.name }};
 
     public {{{ relationTargetTypeDefinitionForRequest relation  }}} get{{ relation.name.firstToUpperCase }}() {
@@ -22,27 +21,25 @@ public class {{ classNameForRequest self }} {
         this.{{ safeName relation.name }} = {{ safeName relation.name }};
         return this;
     }
-    {{/ unless }}
+
     {{/ each }}
 
     {{# each self.attributes as | attribute | }}
     {{# unless (isRequestAttribute attribute) }}
-
     private {{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }};
 
     public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}() {
         return this.{{ safeName attribute.name }};
     };
+
     public {{ classNameForRequest self }} set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }}) {
         this.{{ safeName attribute.name }} = {{ safeName attribute.name }};
         return this;
     };
-
     {{/ unless }}
     {{/ each }}
 
 {{# if (isMapped self) }}
-
 
     private String __identifier;
 

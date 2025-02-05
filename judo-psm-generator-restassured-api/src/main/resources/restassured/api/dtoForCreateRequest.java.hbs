@@ -23,8 +23,8 @@ public class {{ classNameForCreateRequest self }} {
 {{/ if }}
 
     {{# each (allEmbeddedOrMappedRelationForCreate self) as | relation | }}
-    {{# if (mappedRelationIsAssociation relation)}}
-    private {{{ relationTargetTypeDefinitionForCreateRequest relation}}} {{ safeName relation.name }};
+    {{# unless (mappedRelationIsAssociation relation) }}
+    private {{{ relationTargetTypeDefinitionForCreateRequest relation }}} {{ safeName relation.name }};
 
     public {{{ relationTargetTypeDefinitionForCreateRequest relation }}} get{{ relation.name.firstToUpperCase }}() {
         return this.{{ safeName relation.name }};
@@ -45,7 +45,7 @@ public class {{ classNameForCreateRequest self }} {
         this.{{ safeName relation.name }} = {{ safeName relation.name }};
         return this;
     }
-    {{/ if }}
+    {{/ unless }}
     {{/ each }}
 
     {{# each self.attributes as | attribute | }}

@@ -10,23 +10,18 @@ package {{ namedElementApiPackageName self }};
 @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
 public class {{ classNameForResponse self }} {
 
-{{# if (isMapped self) }}
-{{/ if }}
-
     {{# each (allEmbeddedOrMappedRelation self) as | relation | }}
-    {{# unless (mappedRelationIsAssociation relation)}}
-
     private {{{ relationTargetTypeDefinitionForResponse relation }}} {{ safeName relation.name }};
 
     public {{{ relationTargetTypeDefinitionForResponse relation }}} get{{ safeName relation.name.firstToUpperCase }}() {
         return this.{{ safeName relation.name }};
     }
 
-    public {{ classNameForResponse self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForResponse relation true }}} {{ safeName relation.name }}) {
+    public {{ classNameForResponse self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForResponse relation }}} {{ safeName relation.name }}) {
         this.{{ safeName relation.name }} = {{ safeName relation.name }};
         return this;
     }
-    {{/ unless }}
+
     {{/ each }}
 
     {{# each self.attributes as | attribute | }}
@@ -36,6 +31,7 @@ public class {{ classNameForResponse self }} {
     public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}() {
         return this.{{ safeName attribute.name }};
     };
+
     public {{ classNameForResponse self }} set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }}) {
         this.{{ safeName attribute.name }} = {{ safeName attribute.name }};
         return this;
