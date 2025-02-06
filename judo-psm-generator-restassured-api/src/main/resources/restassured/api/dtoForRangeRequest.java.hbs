@@ -1,0 +1,40 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementApiPackageName self }};
+
+{{# if (hasDocumentation self) }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
+{{/ if  }}
+@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+public class {{ classNameForRangeRequest self }} {
+
+    {{# each self.relations as | relation | }}
+    private {{{ relationTargetTypeDefinitionForResponse relation }}} {{ safeName relation.name }};
+
+    public {{{ relationTargetTypeDefinitionForResponse relation  }}} get{{ relation.name.firstToUpperCase }}() {
+        return this.{{ safeName relation.name }};
+    }
+
+    public {{ classNameForRangeRequest self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForResponse relation }}} {{ safeName relation.name }}) {
+        this.{{ safeName relation.name }} = {{ safeName relation.name }};
+        return this;
+    }
+    {{/ each }}
+
+    {{# each self.attributes as | attribute | }}
+
+    private {{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }};
+
+    public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}() {
+        return this.{{ safeName attribute.name }};
+    };
+
+    public {{ classNameForRangeRequest self }} set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }}) {
+        this.{{ safeName attribute.name }} = {{ safeName attribute.name }};
+        return this;
+    };
+    {{/ each }}
+
+}

@@ -1,0 +1,122 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementApiPackageName self }};
+
+{{# if (hasDocumentation self) }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
+{{/ if  }}
+@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+public class {{ classNameForResponse self }} {
+
+    {{# each (allEmbeddedOrMappedRelation self) as | relation | }}
+    private {{{ relationTargetTypeDefinitionForResponse relation }}} {{ safeName relation.name }};
+
+    public {{{ relationTargetTypeDefinitionForResponse relation }}} get{{ safeName relation.name.firstToUpperCase }}() {
+        return this.{{ safeName relation.name }};
+    }
+
+    public {{ classNameForResponse self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForResponse relation }}} {{ safeName relation.name }}) {
+        this.{{ safeName relation.name }} = {{ safeName relation.name }};
+        return this;
+    }
+
+    {{/ each }}
+
+    {{# each self.attributes as | attribute | }}
+    {{# unless (isResponseAttribute attribute) }}
+    private {{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }};
+
+    public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}() {
+        return this.{{ safeName attribute.name }};
+    }
+
+    public {{ classNameForResponse self }} set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }}) {
+        this.{{ safeName attribute.name }} = {{ safeName attribute.name }};
+        return this;
+    }
+    {{/ unless }}
+    {{/ each }}
+
+{{# if (isMapped self) }}
+
+    private Boolean __deleteable;
+
+    public Boolean get__deleteable() {
+        return this.__deleteable;
+    }
+
+    public {{ classNameForResponse self }} set__deleteable(boolean __deleteable) {
+        this.__deleteable = __deleteable;
+        return this;
+    }
+
+    private Boolean __updateable;
+
+    public Boolean get__updateable() {
+        return this.__updateable;
+    }
+
+    public {{ classNameForResponse self }} set__updateable(boolean __updateable) {
+        this.__updateable = __updateable;
+        return this;
+    }
+
+    private String __entityType;
+
+    public String get__entityType() {
+        return this.__entityType;
+    }
+
+    public {{ classNameForResponse self }} set__entityType(String __entityType) {
+        this.__entityType = __entityType;
+        return this;
+    }
+
+    private String __identifier;
+
+    public String get__identifier() {
+        return this.__identifier;
+    }
+
+    public {{ classNameForResponse self }} set__identifier(String __identifier) {
+        this.__identifier = __identifier;
+        return this;
+    }
+
+    private String __signedIdentifier;
+
+    public String get__signedIdentifier() {
+        return this.__signedIdentifier;
+    }
+
+    public {{ classNameForResponse self }} set__signedIdentifier(String __signedIdentifier) {
+        this.__signedIdentifier = __signedIdentifier;
+        return this;
+    }
+
+    private Integer __version;
+
+    public Integer get__version() {
+        return this.__version;
+    }
+
+    public {{ classNameForResponse self }} set__version(Integer __version) {
+        this.__version = __version;
+        return this;
+    }
+
+    private String __referenceId;
+
+    public String get__referenceId() {
+        return this.__referenceId;
+    }
+
+    public {{ classNameForResponse self }} set__referenceId(String __referenceId) {
+        this.__referenceId = __referenceId;
+        return this;
+    }
+
+{{/ if }}
+}
