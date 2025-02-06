@@ -172,6 +172,21 @@ public class Test {
         System.out.println(transferObjectAResponse.getSingleAggregationAssociation().getField());
         System.out.println(transferObjectAResponse.getSingleAggregationComposition().getField());
 
+        transferObjectA = apiClient.relationTestTransferObjectA();
+        transferA = transferObjectA.refreshInstanceRelationTestTransferObjectA();
+        transferA.xJudoSignedIdentifierHeader(transferObjectAResponse.get__signedIdentifier());
+        queryCustomizerTransferObjectA = new QueryCustomizerTransferObjectA()
+                .set_mask("{field,manyAggregationAssociation{field},manyAggregationComposition{field},singleAggregationAssociation{field},singleAggregationComposition{field}}");
+        transferA.body(queryCustomizerTransferObjectA);
+        transferObjectAResponse = transferA.execute();
+
+        System.out.println("========================================================================");
+        System.out.println(transferObjectAResponse.getField());
+        System.out.println(transferObjectAResponse.getManyAggregationAssociation().get().get(0).getField());
+        System.out.println(transferObjectAResponse.getManyAggregationComposition().get().get(0).getField());
+        System.out.println(transferObjectAResponse.getSingleAggregationAssociation().getField());
+        System.out.println(transferObjectAResponse.getSingleAggregationComposition().getField());
+
     }
 
 }

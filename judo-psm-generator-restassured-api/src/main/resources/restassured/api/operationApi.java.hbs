@@ -16,36 +16,41 @@ import java.util.function.Supplier;
 import static io.restassured.http.Method.GET;
 import static io.restassured.http.Method.POST;
 
+/**
+ * The {@link {{ self.className }} } class is responsible for managing API requests related to "{{ self.className }}".
+ * It provides methods for customizing and building request specifications
+ * and interacting with endpoints.
+ */
 public class {{ self.className }} {
     private Supplier<RequestSpecBuilder> reqSpecSupplier;
     private Consumer<RequestSpecBuilder> reqSpecCustomizer;
 
     /**
-    * Constructs an {@link {{ self.className }} } instance with the given {@code reqSpecSupplier}.
-    *
-    * @param reqSpecSupplier A {@link java.util.function.Supplier } of {@link io.restassured.builder.RequestSpecBuilder }
-    */
+     * Constructs an {@link {{ self.className }} } instance with the given {@code reqSpecSupplier}.
+     *
+     * @param reqSpecSupplier A {@link java.util.function.Supplier } of {@link io.restassured.builder.RequestSpecBuilder }
+     */
     private {{ self.className }}(Supplier<RequestSpecBuilder> reqSpecSupplier) {
         this.reqSpecSupplier = reqSpecSupplier;
     }
 
     /**
-    * Factory method for creating a new instance of {@link {{ self.className }} } with the provided
-    * request specification supplier.
-    *
-    * @param reqSpecSupplier A {@link java.util.function.Supplier } of {@link io.restassured.builder.RequestSpecBuilder }
-    * @return a new instance of {@link {{ self.className }} }
-    */
+     * Factory method for creating a new instance of {@link {{ self.className }} } with the provided
+     * request specification supplier.
+     *
+     * @param reqSpecSupplier A {@link java.util.function.Supplier } of {@link io.restassured.builder.RequestSpecBuilder }
+     * @return a new instance of {@link {{ self.className }} }
+     */
     public static {{ self.className }} {{ self.className.firstToLower }}(Supplier<RequestSpecBuilder> reqSpecSupplier) {
         return new {{ self.className }}(reqSpecSupplier);
     }
 
     /**
-    * Creates and returns a new {@link io.restassured.builder.RequestSpecBuilder } instance.
-    * If a {@code reqSpecCustomizer} is provided, it is applied to the request specification.
-    *
-    * @return a newly created {@link io.restassured.builder.RequestSpecBuilder } instance
-    */
+     * Creates and returns a new {@link io.restassured.builder.RequestSpecBuilder } instance.
+     * If a {@code reqSpecCustomizer} is provided, it is applied to the request specification.
+     *
+     * @return a newly created {@link io.restassured.builder.RequestSpecBuilder } instance
+     */
     private RequestSpecBuilder createReqSpec() {
         RequestSpecBuilder reqSpec = reqSpecSupplier.get();
         if(reqSpecCustomizer != null) {
@@ -54,12 +59,24 @@ public class {{ self.className }} {
         return reqSpec;
     }
 
+    /**
+     * Customizes the request specification with the provided {@code reqSpecCustomizer}
+     * and returns the updated {@code Actor} instance.
+     *
+     * @param reqSpecCustomizer a consumer function to modify the request specification
+     * @return the current {@link {{ self.className }} } instance with the updated specification
+     */
     public {{ self.className }} reqSpec(Consumer<RequestSpecBuilder> reqSpecCustomizer) {
         this.reqSpecCustomizer = reqSpecCustomizer;
         return this;
     }
 
 {{# each self.operations as | operation | }}
+    /**
+     * Returns a {@link {{ createClassNameFromOperationName operation }} } instance, which allows you to invoke the {@code {{ operation.name }} } operation.
+     *
+     * @return a new instance of {@link {{ createClassNameFromOperationName operation }} }
+     */
     public {{ createClassNameFromOperationName operation }} {{ getOperationMethodName operation }}() {
         return new {{ createClassNameFromOperationName operation }}(createReqSpec());
     }
@@ -67,6 +84,11 @@ public class {{ self.className }} {
 {{/ each }}
 
 {{# each self.operations as | operation | }}
+    /**
+     * The {{ createClassNameFromOperationName operation }} class is responsible invoke the {@code {{ operation.name }} }.
+     * It provides methods for customizing headers, request body, {@link io.restassured.builder.ResponseSpecBuilder } and
+     * executing API call.
+     */
     public static class {{ createClassNameFromOperationName operation }} {
 
         {{# if operation.isStatelessAndHasNoInputParameter }}
@@ -82,6 +104,12 @@ public class {{ self.className }} {
         public RequestSpecBuilder reqSpec;
         public ResponseSpecBuilder respSpec;
 
+        /**
+         * Constructs a new {@link {{ createClassNameFromOperationName operation }} } instance with the given {@link io.restassured.builder.RequestSpecBuilder }.
+         * Sets default headers.
+         *
+         * @param reqSpec {@link io.restassured.builder.RequestSpecBuilder }
+         */
         public {{ createClassNameFromOperationName operation }}(RequestSpecBuilder reqSpec) {
             this.reqSpec = reqSpec;
             reqSpec.setContentType("application/json");
@@ -91,28 +119,60 @@ public class {{ self.className }} {
 
         {{# if operation.output }}
         {{# if operation.output.isMany }}
+        /**
+         * Executes the {{ operation.name }} API request and returns the response mapped to a {@link java.util.List } of the specified
+         * {@link {{ getOperationOutputFQNameForResponse operation }} } type using the provided handler function.
+         *
+         * @param handler a {@link java.util.function.Function } to handle the response and map it to a {@link java.util.List } of the desired type
+         * @return a {@link java.util.List } of the mapped {@link {{ getOperationOutputFQNameForResponse operation }} } object
+         */
         public java.util.List<{{ getOperationOutputFQNameForResponse operation }}> execute(java.util.function.Function<Response, java.util.List<{{ getOperationOutputFQNameForResponse operation }}>> handler) {
             return handler.apply(executeAndReturnAsResponse());
         }
 
+        /**
+         * Executes the {{ operation.name }} API request and returns the response mapped to a {@link java.util.List } of {@link {{ getOperationOutputFQNameForResponse operation }} }.
+         *
+         * @return a list of the mapped {@link {{ getOperationOutputFQNameForResponse operation }} } object
+         */
         public java.util.List<{{ getOperationOutputFQNameForResponse operation }}> execute() {
             return executeAndReturnAsResponse().as(new TypeRef<java.util.List<{{ getOperationOutputFQNameForResponse operation }}>>() {});
         }
         {{ else }}
+        /**
+         * Executes the {{ operation.name }} API request and returns the response mapped to the specified
+         * {@link {{ getOperationOutputFQNameForResponse operation }} } type using the provided handler function.
+         *
+         * @param handler a {@link java.util.function.Function } to handle the response and map it to the desired type
+         * @return the mapped {@link {{ getOperationOutputFQNameForResponse operation }} } object
+         */
         public {{ getOperationOutputFQNameForResponse operation }} execute(java.util.function.Function<Response, {{ getOperationOutputFQNameForResponse operation }}> handler) {
             return handler.apply(executeAndReturnAsResponse());
         }
 
+        /**
+         * Executes the {{ operation.name }} API request and returns the response mapped to the {@link {{ getOperationOutputFQNameForResponse operation }} }.
+         *
+         * @return the mapped {@link {{ getOperationOutputFQNameForResponse operation }} } object
+         */
         public {{ getOperationOutputFQNameForResponse operation }} execute() {
             return executeAndReturnAsResponse().as({{ getOperationOutputFQNameForResponse operation }}.class);
         }
         {{/ if }}
 
+        /**
+         * Executes the {{ operation.name }} API request and returns the raw response.
+         *
+         * @return the raw {@link io.restassured.response.Response } object
+         */
         public Response executeAndReturnAsResponse() {
             return RestAssured.given().spec(reqSpec.build()).expect().spec(respSpec.build()).when().request(REQ_METHOD, REQ_URI);
         }
 
         {{ else }}
+        /**
+         * Executes the {{ operation.name }} API request.
+         */
         public void execute(java.util.function.Consumer<Response> handler) {
             handler.accept(RestAssured.given().spec(reqSpec.build()).expect().spec(respSpec.build()).when().request(REQ_METHOD, REQ_URI));
         }
@@ -120,11 +180,23 @@ public class {{ self.className }} {
 
         {{# if operation.input }}
         {{# if operation.isCreateOperation }}
-        public {{ createClassNameFromOperationName operation }} body({{# if operation.input.isMany }}java.util.List<{{/if}}{{ getOperationInputFQNameForCreateRequest operation }}{{# if operation.input.isMany }}>{{/ if }} requestBody) {
+        /**
+         * Sets the response body of the request.
+         *
+         * @param requestBody the request body that will be included in the request payload.
+         * @return the current {@link {{ createClassNameFromOperationName operation }} } instance with the updated header
+         */
+        public {{ createClassNameFromOperationName operation }} body({{# if operation.input.isMany }}java.util.List<{{/ if }}{{ getOperationInputFQNameForCreateRequest operation }}{{# if operation.input.isMany }}>{{/ if }} requestBody) {
             reqSpec.setBody(requestBody);
             return this;
         }
         {{ else }}
+        /**
+         * Sets the response body of the request.
+         *
+         * @param requestBody the request body that will be included in the request payload.
+         * @return the current {@link {{ createClassNameFromOperationName operation }} } instance with the updated header
+         */
         public {{ createClassNameFromOperationName operation }} body({{# if operation.input.isMany }}java.util.List<{{/ if }}{{ getOperationInputFQName operation }}{{# if operation.input.isMany }}>{{/ if }} requestBody) {
             reqSpec.setBody(requestBody);
             return this;
@@ -132,26 +204,56 @@ public class {{ self.className }} {
         {{/ if }}
         {{/ if }}
 
+        /**
+         * Adds the X_JUDO_COUNT_RECORDS_HEADER header to the request specification.
+         *
+         * @param xJudoCountRecords the value for X_JUDO_COUNT_RECORDS_HEADER header
+         * @return the current {@link {{ createClassNameFromOperationName operation }} } instance with the updated header
+         */
         public {{ createClassNameFromOperationName operation }} xJudoCountRecordsHeader(String xJudoCountRecords) {
             reqSpec.addHeader(X_JUDO_COUNT_RECORDS_HEADER, xJudoCountRecords);
             return this;
         }
 
+        /**
+         * Adds the X_JUDO_MASK_HEADER header to the request specification.
+         *
+         * @param xJudoCountRecords the value for X_JUDO_MASK_HEADER header
+         * @return the current {@link {{ createClassNameFromOperationName operation }} } instance with the updated header
+         */
         public {{ createClassNameFromOperationName operation }} xJudoMaskHeader(String xJudoMask) {
             reqSpec.addHeader(X_JUDO_MASK_HEADER, xJudoMask);
             return this;
         }
 
+        /**
+         * Adds the X_JUDO_SIGNED_IDENTIFIER_HEADER header to the request specification.
+         *
+         * @param xJudoCountRecords the value for X_JUDO_SIGNED_IDENTIFIER_HEADER header
+         * @return the current {@link {{ createClassNameFromOperationName operation }} } instance with the updated header
+         */
         public {{ createClassNameFromOperationName operation }} xJudoSignedIdentifierHeader(String xJudoSignedIdentifier) {
             reqSpec.addHeader(X_JUDO_SIGNED_IDENTIFIER_HEADER, xJudoSignedIdentifier);
             return this;
         }
 
+        /**
+         * Customizes the request specification with the provided {@link java.util.function.Consumer }.
+         *
+         * @param reqSpecCustomizer a {@link java.util.function.Consumer } to modify the request specification
+         * @return the current {@link {{ createClassNameFromOperationName operation }} } instance with the updated specification
+         */
         public {{ createClassNameFromOperationName operation }} reqSpec(java.util.function.Consumer<RequestSpecBuilder> reqSpecCustomizer) {
             reqSpecCustomizer.accept(reqSpec);
             return this;
         }
 
+        /**
+         * Customizes the response specification with the provided {@link java.util.function.Consumer }.
+         *
+         * @param respSpecCustomizer a {@link java.util.function.Consumer } to modify the response specification
+         * @return the current {@code {{ createClassNameFromOperationName operation }} } instance with the updated specification
+         */
         public {{ createClassNameFromOperationName operation }} respSpec(java.util.function.Consumer<ResponseSpecBuilder> respSpecCustomizer) {
             respSpecCustomizer.accept(respSpec);
             return this;

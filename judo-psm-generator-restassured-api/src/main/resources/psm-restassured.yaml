@@ -5,9 +5,9 @@ templates:
     factoryExpression: "#allTransferObject(#model)"
     actorTypeBased: false
 
-  - name: dtoForResponse.java
+  - name: dto.java
     pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #classNameForResponse(#self) + '.java'"
-    templateName: restassured/api/dtoForResponse.java.hbs
+    templateName: restassured/api/dto.java.hbs
     factoryExpression: "#allTransferObject(#model)"
     actorTypeBased: false
 
