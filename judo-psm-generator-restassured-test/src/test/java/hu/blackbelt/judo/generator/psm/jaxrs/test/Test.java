@@ -1,23 +1,16 @@
 package hu.blackbelt.judo.generator.psm.jaxrs.test;
 
-import hu.blackbelt.judo.psm.generator.restassured.test.api.applicationselectiontest.UserForActorWithRealm;
-import hu.blackbelt.judo.psm.generator.restassured.test.api.applicationselectiontest.UserForActorWithRealmCreateRequest;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest.TransferObjectA;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest.TransferObjectACreateRequest;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest.TransferObjectC;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest.TransferObjectECreateRequest;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest._extension.QueryCustomizerTransferObjectA;
-import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.applicationselectiontest.ActorWithRealm;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.relationtest.Actor;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.relationtest.helpers.ApiClient;
-import io.restassured.filter.log.LogDetail;
-import io.restassured.response.Response;
 import org.junit.jupiter.api.Disabled;
 
 import java.util.List;
 import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class Test {
 
