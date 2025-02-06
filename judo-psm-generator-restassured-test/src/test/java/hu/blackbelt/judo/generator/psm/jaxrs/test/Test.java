@@ -113,6 +113,7 @@ public class Test {
 ////        System.out.println(resp2.getBody().prettyPrint());
 //    }
 
+    @Disabled
     @org.junit.jupiter.api.Test
     public void test3() {
 
@@ -201,6 +202,7 @@ public class Test {
         updateInstanceRelationTestTransferObjectA.body(transferObjectAResponse
                 .setManyAggregationAssociation(Optional.of(transferObjectCs)));
 
+        updateInstanceRelationTestTransferObjectA.xJudoSignedIdentifierHeader(transferObjectAResponse.get__signedIdentifier());
         transferObjectAResponse = updateInstanceRelationTestTransferObjectA.execute();
 
         System.out.println("========================================================================");
@@ -212,6 +214,7 @@ public class Test {
         System.out.println(transferObjectAResponse.getSingleAggregationComposition().getField());
 
         hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.relationtest.TransferObjectA.UnsetReferenceSingleAggregationAssociation singleAggregationAssociation = transferObjectA.unsetReferenceSingleAggregationAssociation();
+        singleAggregationAssociation.xJudoSignedIdentifierHeader(transferObjectAResponse.get__signedIdentifier());
         singleAggregationAssociation.execute();
 
         transferA.xJudoSignedIdentifierHeader(transferObjectAResponse.get__signedIdentifier());
@@ -228,7 +231,8 @@ public class Test {
         System.out.println(transferObjectAResponse.getSingleAggregationAssociation());
         System.out.println(transferObjectAResponse.getSingleAggregationComposition().getField());
 
-
+        updateInstanceRelationTestTransferObjectA = transferObjectA.updateInstanceRelationTestTransferObjectA();
+        updateInstanceRelationTestTransferObjectA.xJudoSignedIdentifierHeader(transferObjectAResponse.get__signedIdentifier());
         updateInstanceRelationTestTransferObjectA.body(transferObjectAResponse
                 .setSingleAggregationAssociation(new TransferObjectC().setField("mukodik a letrehozas")));
 //                .setManyAggregationAssociation(Optional.of(transferObjectCs)));

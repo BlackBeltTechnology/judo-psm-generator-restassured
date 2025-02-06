@@ -56,7 +56,7 @@ public class {{ self.className }} {
         if(reqSpecCustomizer != null) {
             reqSpecCustomizer.accept(reqSpec);
         }
-        return reqSpec;
+        return new RequestSpecBuilder().addRequestSpecification(reqSpec.build());
     }
 
     /**
