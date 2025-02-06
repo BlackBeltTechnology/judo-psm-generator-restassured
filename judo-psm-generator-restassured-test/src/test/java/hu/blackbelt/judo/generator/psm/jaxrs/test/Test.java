@@ -1,19 +1,27 @@
 package hu.blackbelt.judo.generator.psm.jaxrs.test;
 
+import hu.blackbelt.judo.psm.generator.restassured.test.api.applicationselectiontest.UserForActorWithRealm;
+import hu.blackbelt.judo.psm.generator.restassured.test.api.applicationselectiontest.UserForActorWithRealmCreateRequest;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest.TransferObjectA;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest.TransferObjectACreateRequest;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest.TransferObjectC;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest.TransferObjectECreateRequest;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.relationtest._extension.QueryCustomizerTransferObjectA;
+import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.applicationselectiontest.ActorWithRealm;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.relationtest.Actor;
 import hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.relationtest.helpers.ApiClient;
+import io.restassured.filter.log.LogDetail;
+import io.restassured.response.Response;
+import org.junit.jupiter.api.Disabled;
 
 import java.util.List;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 public class Test {
 
-//    @Disabled
+
 //    @org.junit.jupiter.api.Test
 //    public void test() throws JsonProcessingException {
 //        JSON json = new JSON();
@@ -104,15 +112,13 @@ public class Test {
 ////        System.out.println("resp2:");
 ////        System.out.println(resp2.getBody().prettyPrint());
 //    }
-//
-//    @org.junit.jupiter.api.Test
-//    public void test3() {
-//        hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.applicationselectiontest.helpers.ApiClient apiClient = hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.applicationselectiontest.helpers.ApiClient.api(new hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.applicationselectiontest.helpers.ApiClient.Config());
-//        apiClient.authToActorWithRealm(hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.applicationselectiontest.helpers.ApiClient.PASSWORD, "user1@test.hu", "user1@test.hu");
-//        hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.applicationselectiontest.helpers.DefaultApi defaultApi = apiClient._defaultActorWithRealm();
-//
-//    }
 
+    @org.junit.jupiter.api.Test
+    public void test3() {
+
+    }
+
+    @Disabled
     @org.junit.jupiter.api.Test
     public void testRelationTest() {
         ApiClient apiClient = ApiClient.api(ApiClient.Config.apiConfig());
@@ -155,6 +161,8 @@ public class Test {
         System.out.println(transferObjectAResponse.getSingleAggregationAssociation().getField());
         System.out.println(transferObjectAResponse.getSingleAggregationComposition().getField());
 
+        String aSignedIdentifier = transferObjectAResponse.get__signedIdentifier();
+
         body = new TransferObjectACreateRequest()
                 .setField("New Transfer B")
                 .setManyAggregationAssociation(Optional.of(List.of(transferObjectAResponse.getManyAggregationAssociation().get().get(0))))
@@ -187,6 +195,53 @@ public class Test {
         System.out.println(transferObjectAResponse.getSingleAggregationAssociation().getField());
         System.out.println(transferObjectAResponse.getSingleAggregationComposition().getField());
 
+        hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.relationtest.TransferObjectA.UpdateInstanceRelationTestTransferObjectA updateInstanceRelationTestTransferObjectA = transferObjectA.updateInstanceRelationTestTransferObjectA();
+        List<TransferObjectC> transferObjectCs = transferObjectAResponse.getManyAggregationAssociation().get();
+        transferObjectCs.add(new TransferObjectC().setField("new transfer list c"));
+        updateInstanceRelationTestTransferObjectA.body(transferObjectAResponse
+                .setManyAggregationAssociation(Optional.of(transferObjectCs)));
+
+        transferObjectAResponse = updateInstanceRelationTestTransferObjectA.execute();
+
+        System.out.println("========================================================================");
+        System.out.println(transferObjectAResponse.getField());
+        System.out.println(transferObjectAResponse.getManyAggregationAssociation().get().get(0).getField());
+        System.out.println(transferObjectAResponse.getManyAggregationAssociation().get().get(1).getField());
+        System.out.println(transferObjectAResponse.getManyAggregationComposition().get().get(0).getField());
+        System.out.println(transferObjectAResponse.getSingleAggregationAssociation().getField());
+        System.out.println(transferObjectAResponse.getSingleAggregationComposition().getField());
+
+        hu.blackbelt.judo.psm.generator.restassured.test.api.restassured.relationtest.TransferObjectA.UnsetReferenceSingleAggregationAssociation singleAggregationAssociation = transferObjectA.unsetReferenceSingleAggregationAssociation();
+        singleAggregationAssociation.execute();
+
+        transferA.xJudoSignedIdentifierHeader(transferObjectAResponse.get__signedIdentifier());
+        queryCustomizerTransferObjectA = new QueryCustomizerTransferObjectA()
+                .set_mask("{field,manyAggregationAssociation{field},manyAggregationComposition{field},singleAggregationAssociation{field},singleAggregationComposition{field}}");
+        transferA.body(queryCustomizerTransferObjectA);
+        transferObjectAResponse = transferA.execute();
+
+        System.out.println("========================================================================");
+        System.out.println(transferObjectAResponse.getField());
+        System.out.println(transferObjectAResponse.getManyAggregationAssociation().get().get(0).getField());
+        System.out.println(transferObjectAResponse.getManyAggregationAssociation().get().get(1).getField());
+        System.out.println(transferObjectAResponse.getManyAggregationComposition().get().get(0).getField());
+        System.out.println(transferObjectAResponse.getSingleAggregationAssociation());
+        System.out.println(transferObjectAResponse.getSingleAggregationComposition().getField());
+
+
+        updateInstanceRelationTestTransferObjectA.body(transferObjectAResponse
+                .setSingleAggregationAssociation(new TransferObjectC().setField("mukodik a letrehozas")));
+//                .setManyAggregationAssociation(Optional.of(transferObjectCs)));
+
+        transferObjectAResponse = updateInstanceRelationTestTransferObjectA.execute();
+
+        System.out.println("========================================================================");
+        System.out.println(transferObjectAResponse.getField());
+        System.out.println(transferObjectAResponse.getManyAggregationAssociation().get().get(0).getField());
+        System.out.println(transferObjectAResponse.getManyAggregationAssociation().get().get(1).getField());
+        System.out.println(transferObjectAResponse.getManyAggregationComposition().get().get(0).getField());
+        System.out.println(transferObjectAResponse.getSingleAggregationAssociation().getField());
+        System.out.println(transferObjectAResponse.getSingleAggregationComposition().getField());
     }
 
 }

@@ -172,9 +172,18 @@ public class {{ self.className }} {
         {{ else }}
         /**
          * Executes the {{ operation.name }} API request.
+         *
+         * @param handler a {@link java.util.function.Consumer } to handle the response
          */
         public void execute(java.util.function.Consumer<Response> handler) {
             handler.accept(RestAssured.given().spec(reqSpec.build()).expect().spec(respSpec.build()).when().request(REQ_METHOD, REQ_URI));
+        }
+
+        /**
+         * Executes the {{ operation.name }} API request.
+         */
+        public void execute() {
+            RestAssured.given().spec(reqSpec.build()).expect().spec(respSpec.build()).when().request(REQ_METHOD, REQ_URI);
         }
         {{/ if }}
 

@@ -30,12 +30,12 @@ public class {{ classNameForResponse self }} {
 
     public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}() {
         return this.{{ safeName attribute.name }};
-    };
+    }
 
     public {{ classNameForResponse self }} set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }}) {
         this.{{ safeName attribute.name }} = {{ safeName attribute.name }};
         return this;
-    };
+    }
     {{/ unless }}
     {{/ each }}
 
