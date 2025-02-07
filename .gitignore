@@ -6,3 +6,5 @@ target/
 transaction-logs/
 .flattened-pom.xml
 .DS_Store
+/judo-psm-generator-restassured-test/src/test/java/hu/blackbelt/judo/generator/psm/jaxrs/test/Test.java
+/judo-psm-generator-restassured-test/src/test/java/hu/blackbelt/judo/generator/psm/jaxrs/test/SerializationTest.java.default
