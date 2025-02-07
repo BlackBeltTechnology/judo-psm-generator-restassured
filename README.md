@@ -1,1 +1,0 @@
-# judo-psm-generator-restassured
