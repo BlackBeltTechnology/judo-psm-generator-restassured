@@ -1,0 +1,35 @@
+{{> fragment.header.hbs }}
+
+package {{ apiHelpersPackageName model }};
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import io.restassured.mapper.ObjectMapper;
+import io.restassured.mapper.ObjectMapperDeserializationContext;
+import io.restassured.mapper.ObjectMapperSerializationContext;
+
+public class JacksonObjectMapper implements ObjectMapper {
+
+    private JSON json;
+
+    private JacksonObjectMapper() {
+        this.json = new JSON();
+    }
+
+    public static JacksonObjectMapper get() {
+        return new JacksonObjectMapper();
+    }
+
+    @Override
+    public Object deserialize(ObjectMapperDeserializationContext context) {
+        try {
+            return json.deserializeJackson(context.getDataToDeserialize().asString(), context.getType());
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public Object serialize(ObjectMapperSerializationContext context) {
+        return json.serializeJackson(context.getObjectToSerialize());
+    }
+}
