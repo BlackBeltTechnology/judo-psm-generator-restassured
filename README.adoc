@@ -1,4 +1,4 @@
-# judo-psm-generator-jaxrs
+# judo-psm-generator-restassured
 
 PSM based JUDO Jakarta RESTful Web Services Java generator
 
@@ -21,7 +21,7 @@ It can be used as:
         <revision>1.0.0-SNAPSHOT</revision>
         <maven>3.9.4</maven>
 
-        <judo-psm-generator-jaxrs>1.0.0</judo-psm-generator-jaxrs>
+        <judo-psm-generator-restassured-version>1.0.0</judo-psm-generator-restassured-version>
         <judo-meta-psm-version>1.1.0</judo-meta-psm-version>
     </properties>
 
@@ -40,7 +40,7 @@ It can be used as:
                         </goals>
                         <configuration>
                             <uris>
-                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-restassured-api:${project.version}</uri>
+                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-restassured-api:${judo-psm-generator-restassured-version}</uri>
                             </uris>
                             <type>psm-restassured</type>
                             <contextAccessor>hu.blackbelt.judo.psm.generator.restassured.api.StoredVariableHelper</contextAccessor>
