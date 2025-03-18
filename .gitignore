@@ -1,0 +1,10 @@
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+.idea/
+**/*.iml
+transaction-logs/
+.flattened-pom.xml
+.DS_Store
+/judo-psm-generator-restassured-test/src/test/java/hu/blackbelt/judo/generator/psm/restassured/test/Test.java
+/judo-psm-generator-restassured-test/src/test/java/hu/blackbelt/judo/generator/psm/restassured/test/SerializationTest.java.default

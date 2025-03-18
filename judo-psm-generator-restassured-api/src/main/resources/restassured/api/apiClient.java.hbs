@@ -1,0 +1,188 @@
+{{> fragment.header.hbs }}
+
+package {{ apiHelpersPackageName model }};
+
+import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.response.Response;
+
+import java.util.function.Supplier;
+
+import static io.restassured.config.ObjectMapperConfig.objectMapperConfig;
+import static io.restassured.config.RestAssuredConfig.config;
+import static io.restassured.RestAssured.given;
+
+/**
+ * The {@code ApiClient} class is a utility class responsible for handling authentication
+ * and configuring the base settings for API requests.
+ */
+public class ApiClient {
+
+    public static final String CLIENT_ID = "client_id";
+    public static final String USERNAME = "username";
+    public static final String PASSWORD = "password";
+    public static final String GRANT_TYPE = "grant_type";
+    public static final String CONTENT_TYPE_AUTHENTICATION = "application/x-www-form-urlencoded";
+    public static final String CONTENT_TYPE = "Content-Type";
+    public static final String X_JUDO_COUNT_RECORDS_HEADER = "X-Judo-CountRecords";
+    public static final String X_JUDO_MASK_HEADER = "X-Judo-Mask";
+    public static final String X_JUDO_SIGNED_IDENTIFIER_HEADER = "X-Judo-SignedIdentifier";
+
+{{# each (allAccessPointActor model) as |actor| }}
+    /**
+     * Base URL for actor {{ actor.name }}
+     */
+    public static final String BASE_URL_{{ actor.name.camelCaseToConstantCase.toUpperCase }} = "{{ getBaseUrl }}/api/{{ namedElementRestPath actor }}/{{ className actor }}";
+
+    {{# if actor.getRealm }}
+    /**
+     * Authentication URL for actor {{ actor.name }}
+     */
+    public static final String AUTHENTICATION_URL_{{ actor.name.camelCaseToConstantCase.toUpperCase }} = "{{ getAuthenticationBaseUrl }}/auth/realms/{{ actor.getRealm }}/protocol/openid-connect/token";
+    {{/ if }}
+{{/ each }}
+
+    private final Config config;
+
+    /**
+     * Private constructor to initialize the ApiClient with the given configuration.
+     *
+     * @param config The configuration object that contains the settings for the ApiClient.
+     *               This object is used to set up the client with the appropriate parameters.
+     */
+    private ApiClient(Config config) {
+        this.config = config;
+    }
+
+    /**
+     * Static method to create an instance of ApiClient using the provided configuration.
+     *
+     * @param config The configuration object used to initialize the ApiClient.
+     * @return An instance of ApiClient initialized with the provided configuration.
+     */
+    public static ApiClient api(Config config) {
+        return new ApiClient(config);
+    }
+
+{{# each (allAccessPointActor model) as |actor| }}
+
+    {{# if actor.getRealm }}
+    /**
+     * Authenticates a user to the {{ actor.name }} application using the provided credentials.
+     * The response includes an access token that is used for subsequent requests.
+     *
+     * @param grantType The grant type to be used for authentication.
+     * @param userName The username for authentication.
+     * @param password The password for authentication.
+     */
+    public void authTo{{ actor.name.firstToUpper }}(
+                     final String grantType,
+                     final String userName,
+                     final String password) {
+
+        Response response = given()
+                .contentType(CONTENT_TYPE_AUTHENTICATION)
+                .formParam(CLIENT_ID, "{{ model.name }}-{{ actor.name }}")
+                .formParam(USERNAME, userName)
+                .formParam(PASSWORD, password)
+                .formParam(GRANT_TYPE, grantType)
+                .when()
+                .post(AUTHENTICATION_URL_{{ actor.name.camelCaseToConstantCase.toUpperCase }});
+
+        String accessToken = response.jsonPath().getString("access_token");
+
+        RequestSpecBuilder requestSpecBuilder = config.reqSpecSupplier.get();
+        config.reqSpecSupplier = () -> requestSpecBuilder.addHeader("Authorization", "Bearer " + accessToken);
+    }
+
+    /**
+     * Authenticates a user to the {{ actor.name }} application using the provided credentials.
+     * The response includes an access token that is used for subsequent requests.
+     *
+     * @param baseUrl The base URL of the authentication endpoint.
+     * @param grantType The grant type to be used for authentication.
+     * @param userName The username for authentication.
+     * @param password The password for authentication.
+     */
+    public void authTo{{ actor.name.firstToUpper }}(
+        final String authenticationBaseUrl,
+        final String grantType,
+        final String userName,
+        final String password) {
+
+        Response response = given()
+        .contentType(CONTENT_TYPE_AUTHENTICATION)
+        .formParam(CLIENT_ID, "{{ model.name }}-{{ actor.name }}")
+        .formParam(USERNAME, userName)
+        .formParam(PASSWORD, password)
+        .formParam(GRANT_TYPE, grantType)
+        .when()
+        .post(authenticationBaseUrl);
+
+        String accessToken = response.jsonPath().getString("access_token");
+
+        RequestSpecBuilder requestSpecBuilder = config.reqSpecSupplier.get();
+        config.reqSpecSupplier = () -> requestSpecBuilder.addHeader("Authorization", "Bearer " + accessToken);
+    }
+    {{/ if }}
+{{/ each }}
+
+{{# each (allExposedTransferObjectWithOperation model) as |transfer| }}
+    {{# with (getAccessPointOfTransferObject model transfer) as |actor| }}
+    /**
+     * Add the base URL of {@code {{ actor.name }} } to the RequestSpecBuilder.
+     *
+     * @return A new instance of {@link {{ namedElementApiRestAssuredPackageName transfer }}.{{ transfer.className }} }.
+     */
+    public {{ namedElementApiRestAssuredPackageName transfer }}.{{ transfer.className }} {{ transfer.namedElementLogicalNameWithoutSeparators.firstToLower }}() {
+        RequestSpecBuilder requestSpecBuilder = config.reqSpecSupplier.get();
+        config.reqSpecSupplier = () -> requestSpecBuilder.setBaseUri(BASE_URL_{{ actor.name.camelCaseToConstantCase.toUpperCase }});
+        return {{ namedElementApiRestAssuredPackageName transfer }}.{{ transfer.className }}.{{ transfer.className.firstToLower }}(config.reqSpecSupplier);
+    }
+
+    /**
+     * Add the base URL of {@code {{ actor.name }} } to the RequestSpecBuilder.
+     *
+     * @param baseUrl The base URL to be set for the request specification.
+     * @return A new instance of {@link {{ namedElementApiRestAssuredPackageName transfer }}.{{ transfer.className }} }.
+     */
+    public {{ namedElementApiRestAssuredPackageName transfer }}.{{ transfer.className }} {{ transfer.namedElementLogicalNameWithoutSeparators.firstToLower }}(String baseUrl) {
+        RequestSpecBuilder requestSpecBuilder = config.reqSpecSupplier.get();
+        config.reqSpecSupplier = () -> requestSpecBuilder.setBaseUri(baseUrl);
+        return {{ namedElementApiRestAssuredPackageName transfer }}.{{ transfer.className }}.{{ transfer.className.firstToLower }}(config.reqSpecSupplier);
+    }
+
+    {{/with}}
+{{/each}}
+
+
+    /**
+     * The Config class is used to configure the ApiClient's request specifications.
+     */
+    public static class Config {
+        private Supplier<RequestSpecBuilder> reqSpecSupplier = () -> new RequestSpecBuilder()
+                .setUrlEncodingEnabled(false)
+                .setConfig(config()
+                            .objectMapperConfig(objectMapperConfig().defaultObjectMapper(JacksonObjectMapper.get()))
+                            .headerConfig((io.restassured.config.HeaderConfig.headerConfig().overwriteHeadersWithName(X_JUDO_COUNT_RECORDS_HEADER, X_JUDO_MASK_HEADER, X_JUDO_SIGNED_IDENTIFIER_HEADER, CONTENT_TYPE))));
+
+        /**
+         * Sets the request specification supplier.
+         *
+         * @param supplier The {@link java.util.function.Supplier } of {@link io.restassured.builder.RequestSpecBuilder } to be used for request configuration.
+         * @return The {@code Config} instance with the updated supplier.
+         */
+        public Config reqSpecSupplier(Supplier<RequestSpecBuilder> supplier) {
+            this.reqSpecSupplier = supplier;
+            return this;
+        }
+
+        /**
+         * Static method to create a new instance of {@code Config}.
+         *
+         * @return A new instance of {@code Config}.
+         */
+        public static Config apiConfig() {
+            return new Config();
+        }
+    }
+}

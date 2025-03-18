@@ -1,0 +1,67 @@
+package {{ namedElementApiPackageName self }};
+
+{{# if (hasDocumentation self) }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
+{{/ if  }}
+@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+public class {{ classNameForCreateRequest self }} {
+
+{{# if (isMapped self) }}
+
+    private String __referenceId;
+
+    public String get__referenceId() {
+        return this.__referenceId;
+    }
+
+    public {{ classNameForCreateRequest self }} set__referenceId(String __referenceId) {
+        this.__referenceId = __referenceId;
+        return this;
+    }
+{{/ if }}
+
+    {{# each (allEmbeddedOrMappedRelationForCreate self) as | relation | }}
+    {{# unless (mappedRelationIsAssociation relation) }}
+    private {{{ relationTargetTypeDefinitionForCreateRequest relation }}} {{ safeName relation.name }};
+
+    public {{{ relationTargetTypeDefinitionForCreateRequest relation }}} get{{ relation.name.firstToUpperCase }}() {
+        return this.{{ safeName relation.name }};
+    }
+
+    public {{ classNameForCreateRequest self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForCreateRequest relation }}} {{ safeName relation.name }}) {
+        this.{{ safeName relation.name }} = {{ safeName relation.name }};
+        return this;
+    }
+    {{ else }}
+    private {{{ relationTargetTypeDefinitionForResponse relation }}} {{ safeName relation.name }};
+
+    public {{{ relationTargetTypeDefinitionForResponse relation }}} get{{ relation.name.firstToUpperCase }}() {
+        return this.{{ safeName relation.name }};
+    }
+
+    public {{ classNameForCreateRequest self }} set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinitionForResponse relation  }}} {{ safeName relation.name }}) {
+        this.{{ safeName relation.name }} = {{ safeName relation.name }};
+        return this;
+    }
+    {{/ unless }}
+    {{/ each }}
+
+    {{# each self.attributes as | attribute | }}
+    {{# unless (isRequestAttribute attribute) }}
+
+    private {{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }};
+
+    public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}() {
+        return this.{{ safeName attribute.name }};
+    }
+
+    public {{ classNameForCreateRequest self }} set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ safeName attribute.name }}) {
+        this.{{ safeName attribute.name }} = {{ safeName attribute.name }};
+        return this;
+    };
+
+    {{/ unless }}
+    {{/ each }}
+}
