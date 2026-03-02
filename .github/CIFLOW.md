@@ -38,7 +38,7 @@ gitGraph
     commit id: "bugfix"
     checkout release/1.0-beta1
     merge bugfix/JNG-3
-    checkout main
+    checkout master
     merge release/1.0-beta1 tag: "v1.0"
     checkout develop
     commit id: "dev-3"
