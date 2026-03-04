@@ -22,6 +22,14 @@ Key facts:
 - [judo-psm-generator-restassured-api/pom.xml](judo-psm-generator-restassured-api/pom.xml): Generator module — 8 helper classes and 11 Handlebars templates that produce REST Assured client code from PSM models
 - [judo-psm-generator-restassured-test/pom.xml](judo-psm-generator-restassured-test/pom.xml): Integration test module — feeds PSM model files into the generator and verifies the output compiles
 
+## Depends on
+
+- [judo-meta-psm](../../models/judo-meta-psm): models/judo-meta-psm
+- [judo-dao-api](../../runtime/judo-dao-api): runtime/judo-dao-api
+- [judo-dispatcher-api](../../runtime/judo-dispatcher-api): runtime/judo-dispatcher-api
+- [judo-generator-commons](../../runtime/judo-generator-commons): runtime/judo-generator-commons
+- [judo-sdk-common](../../runtime/judo-sdk-common): runtime/judo-sdk-common
+
 ## Optional
 
 - [.github/workflows/build.yml](.github/workflows/build.yml): Main CI pipeline — build, test, deploy, tag, release
