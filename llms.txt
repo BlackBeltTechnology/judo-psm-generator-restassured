@@ -1,0 +1,38 @@
+# JUDO PSM Generator REST Assured
+
+> A code generator that produces type-safe REST Assured test API client code from JUDO Platform Specific Model (PSM) definitions.
+
+Key facts:
+- Java 21, Maven 3.9.4+ with Maven Wrapper
+- 2 modules: generator API (helpers + templates) and integration tests
+- Handlebars templates driven by `@TemplateHelper`-annotated Java helper classes
+- Generates DTOs, operation API wrappers, enumerations, and JSON serialization utilities from EMF-based PSM models
+- Part of the JUDO platform by BlackBelt Technology
+- License: Eclipse Public License 2.0 (EPL-2.0)
+
+## Docs
+
+- [README.md](README.md): Project overview, usage example, module structure, and dependency graph
+- [AGENTS.md](AGENTS.md): Developer guide with architecture, build commands, coding conventions, and key configuration
+- [CONTRIBUTING.md](CONTRIBUTING.md): Development setup, build commands, and PR guidelines
+- [.github/CIFLOW.md](.github/CIFLOW.md): Branching strategy, versioning policy, and CI/CD workflow diagrams
+
+## Modules
+
+- [judo-psm-generator-restassured-api/pom.xml](judo-psm-generator-restassured-api/pom.xml): Generator module — 8 helper classes and 11 Handlebars templates that produce REST Assured client code from PSM models
+- [judo-psm-generator-restassured-test/pom.xml](judo-psm-generator-restassured-test/pom.xml): Integration test module — feeds PSM model files into the generator and verifies the output compiles
+
+## Depends on
+
+- [judo-meta-psm](../../models/judo-meta-psm): PSM metamodel — foundational platform-specific data model
+- [judo-dao-api](../../runtime/judo-dao-api): Core DAO interfaces for CRUD, query, navigation, and validation
+- [judo-dispatcher-api](../../runtime/judo-dispatcher-api): Dispatcher API contracts for routing API calls to runtime actions
+- [judo-generator-commons](../../runtime/judo-generator-commons): Handlebars template-based code generation framework
+- [judo-sdk-common](../../runtime/judo-sdk-common): Base classes for generated SDK — entity identity, DAO base, and query filters
+
+## Optional
+
+- [.github/workflows/build.yml](.github/workflows/build.yml): Main CI pipeline — build, test, deploy, tag, release
+- [.github/workflows/release.yml](.github/workflows/release.yml): Release workflow — creates release and version-increment PRs
+- [LICENSE.txt](LICENSE.txt): Eclipse Public License 2.0 license text
+- [pom.xml](pom.xml): Parent POM — dependency versions, plugin management, profiles
