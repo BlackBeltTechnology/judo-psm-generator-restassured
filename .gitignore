@@ -8,3 +8,8 @@ transaction-logs/
 .DS_Store
 /judo-psm-generator-restassured-test/src/test/java/hu/blackbelt/judo/generator/psm/restassured/test/Test.java
 /judo-psm-generator-restassured-test/src/test/java/hu/blackbelt/judo/generator/psm/restassured/test/SerializationTest.java.default
+.claude/commands/opsx
+.claude/skills/openspec-*.md
+.gemini
+.opencode
+.agent
