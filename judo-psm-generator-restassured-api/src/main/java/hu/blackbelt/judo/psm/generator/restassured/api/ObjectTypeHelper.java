@@ -20,7 +20,7 @@ package hu.blackbelt.judo.psm.generator.restassured.api;
  * #L%
  */
 
-import com.github.jknack.handlebars.internal.lang3.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
