@@ -143,7 +143,6 @@ Triggered on push to `master`. Creates a GitHub release with auto-generated chan
 
 | Workflow | Purpose |
 |----------|---------|
-| `build-dependabot.yml` | Handles Dependabot pull requests |
 | `bump-version.yml` | Version bumping utility |
 | `delete-old-draft-releases.yml` | Cleans up stale draft releases |
 | `jira-description-to-pr.yml` | Copies JIRA ticket description into PR body |
