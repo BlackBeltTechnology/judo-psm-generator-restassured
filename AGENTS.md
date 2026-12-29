@@ -167,7 +167,7 @@ bundled `mvnw`).
 - **REST Assured 4.0.0** — the generated client's HTTP layer
 - **Jackson 2.17.2** / **Gson 2.11.0** — JSON serialization in generated code
 - **Google Guava 30.0** — `LoadingCache` for performance-critical lookups
-- **Lombok 1.18.34** — used in the helper classes
+- **Lombok 1.18.48** — used in the helper classes
 
 ### JUDO platform dependencies
 - `judo-meta-psm` (1.3.0) — PSM metamodel and generator Maven plugin
@@ -180,7 +180,7 @@ bundled `mvnw`).
 
 ### Build & quality
 - **Maven 3.9.4+** with wrapper, **JUnit 5.9.2** / JUnit 4.13, **Hamcrest 2.2**,
-  **JaCoCo 0.8.12**, **SonarQube** (sonar.judo.technology),
+  **JaCoCo 0.8.16**, **SonarQube** (sonar.judo.technology),
   **maven-bundle-plugin 5.1.2**, **flatten-maven-plugin 1.1.0**
 
 ## Template authoring contracts
